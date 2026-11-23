@@ -7,12 +7,11 @@ import CTA from "@/components/CTA";
 import { motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { getDictionary } from "@/i18n/getDictionary";
-import { Locale, nonDefaultLocales } from "@/i18n/config";
+import { Locale, getLocaleFromPathname } from "@/i18n/config";
 
 export default function FaqClient() {
   const pathname = usePathname();
-  const seg = pathname ? pathname.split("/")[1] : "";
-  const currentLocale: Locale = seg && (nonDefaultLocales as readonly string[]).includes(seg) ? (seg as Locale) : "en";
+  const currentLocale: Locale = getLocaleFromPathname(pathname);
   const dict = getDictionary(currentLocale);
   const faqSec = dict.home.faqSection;
 
@@ -34,9 +33,9 @@ export default function FaqClient() {
             </span>
 
             <h1 className="text-balance text-[40px] font-semibold leading-[1.04] tracking-[-0.04em] text-[var(--lp-ink)] sm:text-[54px] lg:text-[64px]">
-              Frequently Asked{" "}
+              {(faqSec as any).headingLine1 || faqSec.heading || "Frequently Asked"}{" "}
               <span className="text-[var(--lp-muted)]">
-                Questions.
+                {(faqSec as any).headingLine2 || "Questions."}
               </span>
             </h1>
 

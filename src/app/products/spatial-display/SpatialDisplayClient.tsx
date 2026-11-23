@@ -28,7 +28,7 @@ import {
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { getDictionary } from "@/i18n/getDictionary";
-import { Locale, nonDefaultLocales, getLocalizedPath } from "@/i18n/config";
+import { Locale, getLocaleFromPathname, getLocalizedPath } from "@/i18n/config";
 
 const spatialFeatures = [
   {
@@ -244,11 +244,118 @@ const faqsList = [
   },
 ];
 
+const LOCALIZED_SPATIAL_FAQS: Record<Locale, { q: string; a: string }[]> = {
+  en: faqsList,
+  zh: [
+    {
+      q: "什么是裸眼 3D 空间显示屏 (Spatial Display)？",
+      a: "Spatial Display 是一种裸眼 3D 显示技术，利用空间光场光学技术直接向观众呈现逼真的体积视觉深度，无需佩戴 3D 眼镜或头显。HS Global AI 的空间显示屏无缝连接 DIHUAVA AI 数字人平台，带来沉浸式交互体验。",
+    },
+    {
+      q: "空间显示屏真的完全不需要佩戴 3D 眼镜吗？",
+      a: "是的。空间显示屏采用柱状透镜光场光学面板，结合高精度实时人眼追踪传感器，直接向观众双眼呈现自然的立体 3D 深度感，完全摆脱任何特殊眼镜或 AR/VR 头显设备。",
+    },
+    {
+      q: "商业部署支持哪些显示屏尺寸？",
+      a: "空间显示屏提供 6 种标准商用尺寸：32 英寸、43 英寸、55 英寸、65 英寸、75 英寸和 86 英寸 4K Ultra HD 高清触控屏。",
+    },
+    {
+      q: "DIHUAVA AI 软件如何与空间显示屏协同工作？",
+      a: "空间显示屏作为物理硬件载体提供 3D 体积视觉呈现，而 DIHUAVA 作为软件智能大脑，在屏幕上实时运行 AI 数字人交互、语音识别、本地文档 RAG 检索以及多语言对话。",
+    },
+    {
+      q: "空间显示屏与 3D 全息显示柜有什么主要区别？",
+      a: "空间显示屏是 6 cm 超薄裸眼 3D 光场屏幕面板，适合壁挂或立式展屏；而全息显示柜 (Hologram Box) 是真人 1:1 比例的全息玻璃舱体。两款硬件均无缝搭载 DIHUAVA 端侧 AI 软件引擎。",
+    },
+    {
+      q: "空间显示屏适合部署在哪些企业级场景？",
+      a: "空间显示屏专为高客流商业环境打造，包括奢侈品零售展厅、企业总部大堂、医院智能导医、教学实训室、高端酒店礼宾前台、博物馆与公共展厅。",
+    },
+  ],
+  ru: [
+    {
+      q: "Что такое Spatial Display (пространственный дисплей)?",
+      a: "Spatial Display — это технология 3D-экрана без очков, использующая световую оптику для создания объемной глубины без гарнитур. Дисплей безупречно интегрируется с платформой цифровых людей DIHUAVA.",
+    },
+    {
+      q: "Действительно ли очки не требуются?",
+      a: "Да. Технология светового поля в сочетании с высокоскоростным оптическим трекингом взгляда направляет стереоскопическое изображение прямо в глаза зрителя без 3D-очков или шлемов.",
+    },
+    {
+      q: "Какие размеры доступны для заказа?",
+      a: "Spatial Display доступен в 6 диагоналях: 32\", 43\", 55\", 65\", 75\" и 86\" с сенсорной панелью 4K Ultra HD.",
+    },
+    {
+      q: "Как ПО DIHUAVA работает со Spatial Display?",
+      a: "Дисплей служит физическим оптическим носителем, а DIHUAVA — интеллектуальным ядром, обеспечивающим диалог с цифровым человеком, распознавание речи, локальный RAG и синхронизацию губ.",
+    },
+    {
+      q: "В чем разница между Spatial Display и 3D Голокубом?",
+      a: "Spatial Display — это ультратонкий экран 6 см для настенного или стоечного монтажа, а Голокуб — это объемный стеклянный бокс в человеческий рост 1:1. Оба устройства работают на движке DIHUAVA.",
+    },
+    {
+      q: "Где применяется Spatial Display в бизнесе?",
+      a: "Идеально подходит для ритейла, автосалонов, лобби корпораций, навигации в клиниках, образовательных центров и интерактивных музеев.",
+    },
+  ],
+  es: [
+    {
+      q: "¿Qué es una Pantalla Espacial (Spatial Display)?",
+      a: "Spatial Display es una tecnología de pantalla 3D sin gafas que utiliza óptica de campo de luz para presentar profundidad visual volumétrica sin gafas ni visores. Se integra a la perfección con los humanos digitales de DIHUAVA.",
+    },
+    {
+      q: "¿Es una pantalla verdaderamente sin gafas?",
+      a: "Sí. Combina óptica de campo de luz lenticular y seguimiento ocular en tiempo real para proyectar una visión estereoscópica 3D natural directamente a los ojos del espectador sin necesidad de visores.",
+    },
+    {
+      q: "¿Qué tamaños están disponibles?",
+      a: "Está disponible en seis tamaños comerciales: paneles táctiles 4K Ultra HD de 32, 43, 55, 65, 75 y 86 pulgadas.",
+    },
+    {
+      q: "¿Cómo se integra el software DIHUAVA con Spatial Display?",
+      a: "Spatial Display proporciona el soporte visual 3D físico, mientras que DIHUAVA actúa como el cerebro de IA para el avatar conversacional, reconocimiento de voz, RAG local y traducción multilingüe.",
+    },
+    {
+      q: "¿Cuál es la diferencia entre Spatial Display y la Caja Holográfica?",
+      a: "Spatial Display es una pantalla plana 3D ultradelgada de 6 cm, mientras que la Caja Holográfica es una cabina de cristal para avatares a escala 1:1 de cuerpo entero. Ambas plataformas utilizan el motor DIHUAVA.",
+    },
+    {
+      q: "¿Dónde se puede desplegar en entornos corporativos?",
+      a: "En escaparates de comercio minorista, recepciones corporativas, orientación hospitalaria, aulas interactivas, conserjerías de hoteles y exposiciones públicas.",
+    },
+  ],
+  fr: [
+    {
+      q: "Qu'est-ce qu'un Écran Spatial (Spatial Display) ?",
+      a: "Spatial Display est une technologie d'affichage 3D sans lunettes utilisant l'optique de champ de lumière pour offrir une profondeur visuelle volumétrique saisissante. Elle s'associe nativement aux humains digitaux DIHUAVA.",
+    },
+    {
+      q: "L'écran fonctionne-t-il réellement sans lunettes ?",
+      a: "Oui. Il associe des microlentilles optiques et un capteur de suivi oculaire en temps réel pour délivrer une perception 3D stéréoscopique naturelle directement aux yeux des spectateurs, sans casque ni lunettes.",
+    },
+    {
+      q: "Quelles sont les dimensions disponibles pour le déploiement ?",
+      a: "Spatial Display est disponible en 6 formats : écrans tactiles 4K Ultra HD de 32, 43, 55, 65, 75 et 86 pouces.",
+    },
+    {
+      q: "Comment le logiciel DIHUAVA s'intègre-t-il à l'Écran Spatial ?",
+      a: "L'Écran Spatial constitue la couche matérielle volumétrique 3D, tandis que DIHUAVA fournit l'intelligence IA : avatars interactifs, reconnaissance vocale, RAG de documents locaux et dialogues multilingues.",
+    },
+    {
+      q: "Quelle différence entre l'Écran Spatial et la Boîte Holographique ?",
+      a: "L'Écran Spatial est un panneau 3D ultra-fin de 6 cm, tandis que la Boîte Holographique est une vitrine en verre pour avatars grandeur nature 1:1. Les deux s'appuient sur le moteur DIHUAVA.",
+    },
+    {
+      q: "Où peut-il être déployé en entreprise ?",
+      a: "Boutiques et retail de prestige, halls d'entreprises, accueil hospitalier, musées, universités et salons d'exposition à fort passage.",
+    },
+  ],
+};
+
 export default function SpatialDisplayClient() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const pathname = usePathname();
-  const seg = pathname ? pathname.split("/")[1] : "";
-  const currentLocale: Locale = seg && (nonDefaultLocales as readonly string[]).includes(seg) ? (seg as Locale) : "en";
+  const currentLocale = getLocaleFromPathname(pathname);
   const dict = getDictionary(currentLocale);
   const sPage = (dict as any).spatialPage || {};
   const lPath = (path: string) => getLocalizedPath(path, currentLocale);
@@ -273,6 +380,7 @@ export default function SpatialDisplayClient() {
     description: val.description,
   }));
   const localizedComparison = sPage.comparisonRows || comparisonData;
+  const localizedFaqs = LOCALIZED_SPATIAL_FAQS[currentLocale] || faqsList;
 
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -974,18 +1082,19 @@ export default function SpatialDisplayClient() {
         <div className="mx-auto max-w-4xl">
           <div className="text-center mb-16">
             <span className="text-xs font-bold tracking-[0.2em] text-[var(--lp-accent)] uppercase">
-              Frequently Asked Questions
+              {sPage.faqBadge || "Frequently Asked Questions"}
             </span>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--lp-ink)] sm:text-5xl">
-              Spatial Display FAQs
+              {sPage.faqTitle || "Spatial Display FAQs"}
             </h2>
             <p className="mt-4 max-w-2xl mx-auto text-base leading-[1.7] text-[var(--lp-ink-2)]">
-              Essential answers regarding Spatial Display technology, glasses-free 3D optics, available sizes, and DIHUAVA AI integration.
+              {sPage.faqDescription ||
+                "Essential answers regarding Spatial Display technology, glasses-free 3D optics, available sizes, and DIHUAVA AI integration."}
             </p>
           </div>
 
           <div className="space-y-4">
-            {faqsList.map((faq, index) => {
+            {localizedFaqs.map((faq: any, index: number) => {
               const isOpen = openFaq === index;
               return (
                 <div

@@ -3,6 +3,7 @@ import { getLocalizedAlternates } from "@/i18n/config";
 import Script from "next/script";
 import { Manrope } from "next/font/google";
 import ScrollProgressAndGlow from "@/components/ScrollProgressAndGlow";
+import ChatbotWidget from "@/components/ChatbotWidget";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -199,6 +200,7 @@ export default function RootLayout({
 
         <ScrollProgressAndGlow />
         {children}
+        <ChatbotWidget />
       </body>
     </html>
   );

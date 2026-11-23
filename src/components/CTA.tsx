@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRight, FileText, Sparkles } from "lucide-react";
-import { Locale, nonDefaultLocales, getLocalizedPath } from "@/i18n/config";
-import { getDictionary } from "@/i18n/getDictionary";
+import { Locale, getLocaleFromPathname, getLocalizedPath } from "@/i18n/config";
 
 interface CTAProps {
   badgeText?: string;
@@ -17,6 +16,50 @@ interface CTAProps {
   secondaryButtonHref?: string;
 }
 
+const LOCALIZED_CTA: Record<Locale, {
+  badge: string;
+  title: string;
+  description: string;
+  primaryBtn: string;
+  secondaryBtn: string;
+}> = {
+  en: {
+    badge: "Enterprise Deployment & Pilots",
+    title: "Ready to deploy your digital workforce?",
+    description: "Deploy interactive 3D digital humans and air-gapped on-device AI kiosks across retail stores, hospitals, and enterprise lobbies for consistent 24/7 customer guidance.",
+    primaryBtn: "Schedule Private Architecture Pilot",
+    secondaryBtn: "Download Domain Case Studies",
+  },
+  zh: {
+    badge: "企业级部署与试点项目",
+    title: "准备好部署您的企业专属数字员工了吗？",
+    description: "在零售门店、医院大厅和企业接待处部署交互式 3D 数字人与物理隔离端侧 AI 智能终端，提供全天候 24/7 统一高品质客户指引。",
+    primaryBtn: "预约专属架构私享试点",
+    secondaryBtn: "下载行业真实落地案例",
+  },
+  ru: {
+    badge: "Корпоративное внедрение и пилоты",
+    title: "Готовы развернуть цифровой персонал в компании?",
+    description: "Внедряйте интерактивных 3D цифровых людей и автономные ИИ-терминалы в ритейле, медицинских центрах и корпоративных офисах для круглосуточного обслуживания клиентов.",
+    primaryBtn: "Запросить пилотный проект архитектуры",
+    secondaryBtn: "Скачать кейсы отраслевых внедрений",
+  },
+  es: {
+    badge: "Despliegue Empresarial y Pilotos",
+    title: "¿Listo para desplegar su fuerza laboral digital?",
+    description: "Implemente humanos digitales 3D interactivos y quioscos de IA aislados en tiendas minoristas, hospitales y recepciones corporativas para una atención al cliente continua 24/7.",
+    primaryBtn: "Programar Piloto de Arquitectura Privada",
+    secondaryBtn: "Descargar Casos de Estudio por Sector",
+  },
+  fr: {
+    badge: "Déploiement Entreprise & Pilotes",
+    title: "Prêt à déployer votre force de travail numérique ?",
+    description: "Déployez des humains virtuels 3D interactifs et des bornes IA isolées sur site dans vos magasins, hôpitaux et accueils d'entreprise pour un guidage client continu 24/7.",
+    primaryBtn: "Planifier un Pilote d'Architecture Privé",
+    secondaryBtn: "Télécharger les Études de Cas Métier",
+  },
+};
+
 export default function CTA({
   badgeText,
   title,
@@ -28,17 +71,15 @@ export default function CTA({
   secondaryButtonHref = "/contact/download-center",
 }: CTAProps) {
   const pathname = usePathname();
-  const seg = pathname ? pathname.split("/")[1] : "";
-  const currentLocale: Locale =
-    seg && (nonDefaultLocales as readonly string[]).includes(seg) ? (seg as Locale) : "en";
-  const dict = getDictionary(currentLocale);
+  const currentLocale = getLocaleFromPathname(pathname);
   const lPath = (path: string) => getLocalizedPath(path, currentLocale);
+  const loc = LOCALIZED_CTA[currentLocale] || LOCALIZED_CTA.en;
 
-  const finalBadgeText = badgeText || "Enterprise Deployment & Pilots";
-  const finalTitle = title || "Ready to deploy your digital workforce?";
-  const finalDescription =
-    description ||
-    "Deploy interactive 3D digital humans and air-gapped on-device AI kiosks across retail stores, hospitals, and enterprise lobbies for consistent 24/7 customer guidance.";
+  const finalBadgeText = badgeText || loc.badge;
+  const finalTitle = title || loc.title;
+  const finalDescription = description || loc.description;
+  const finalPrimaryBtn = primaryButtonText || loc.primaryBtn;
+  const finalSecondaryBtn = secondaryButtonText || loc.secondaryBtn;
 
   return (
     <section
@@ -73,7 +114,7 @@ export default function CTA({
                 href={lPath(primaryButtonHref)}
                 className="group/btn w-full sm:w-auto inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-7 text-sm sm:text-[15px] font-bold text-[var(--lp-ink)] shadow-[0_2px_12px_rgba(255,255,255,0.18)] transition-all duration-150 hover:bg-neutral-100 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
               >
-                <span>{primaryButtonText || "Schedule Private Architecture Pilot"}</span>
+                <span>{finalPrimaryBtn}</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 ease-out group-hover/btn:translate-x-1 shrink-0" />
               </Link>
 
@@ -82,7 +123,7 @@ export default function CTA({
                 className="group/btn2 w-full sm:w-auto inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white/10 px-6 text-sm sm:text-[15px] font-semibold text-white !text-white border border-white/20 backdrop-blur-md shadow-xs transition-all duration-150 hover:bg-white/15 hover:border-white/30 hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
               >
                 <FileText className="h-4 w-4 text-white !text-white transition-colors group-hover/btn2:text-white shrink-0" />
-                <span>{secondaryButtonText || "Download Domain Case Studies"}</span>
+                <span>{finalSecondaryBtn}</span>
               </Link>
             </div>
           </div>

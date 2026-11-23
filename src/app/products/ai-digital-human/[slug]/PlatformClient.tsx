@@ -7,7 +7,8 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { useParams, usePathname } from "next/navigation";
 import { useState } from "react";
-import { Locale, nonDefaultLocales, getLocalizedPath } from "@/i18n/config";
+import { Locale, getLocaleFromPathname, getLocalizedPath } from "@/i18n/config";
+import { getDictionary } from "@/i18n/getDictionary";
 import {
   UserCheck,
   FileText,
@@ -843,11 +844,146 @@ function renderFormattedText(text: string, lPath: (p: string) => string) {
   });
 }
 
+const LOCALIZED_PLATFORM_UI: Record<Locale, {
+  requestDemo: string;
+  downloadWhitepaper: string;
+  engineeringStandards: string;
+  standardsList: string[];
+  technicalCapabilities: string;
+  microFeaturesTitle: string;
+  workflowBreakdown: string;
+  howItWorksTitle: string;
+  deploymentPrerequisites: string;
+  inputRequirementsTitle: string;
+  compatibleHardwareEnclosures: string;
+  compatibleText1: string;
+  hologramLink: string;
+  compatibleText2: string;
+  spatialLink: string;
+  exploreNextFeature: string;
+}> = {
+  en: {
+    requestDemo: "Request Architecture Demo",
+    downloadWhitepaper: "Download Whitepaper (PDF)",
+    engineeringStandards: "Engineering Standards",
+    standardsList: [
+      "100% On-Device GPU Processing (Zero Cloud Latency)",
+      "Deterministic Low-Latency Lip-Sync Precision",
+      "100% On-Device Data Residency & Zero Cloud Transmission",
+      "24/7 Continuous Commercial Hardware Reliability",
+    ],
+    technicalCapabilities: "Technical Capabilities",
+    microFeaturesTitle: "Micro-Features & Engineering Detail",
+    workflowBreakdown: "Workflow Breakdown",
+    howItWorksTitle: "How It Works End-to-End",
+    deploymentPrerequisites: "Deployment Prerequisites",
+    inputRequirementsTitle: "Input Requirements Checklist",
+    compatibleHardwareEnclosures: "Compatible Hardware Enclosures",
+    compatibleText1: "Compatible with standalone touchscreen kiosks,",
+    hologramLink: "3D Hologram Boxes",
+    compatibleText2: ", and",
+    spatialLink: "Glasses-Free Spatial Displays",
+    exploreNextFeature: "Explore Next Feature",
+  },
+  zh: {
+    requestDemo: "预约专属架构实机演示",
+    downloadWhitepaper: "下载技术白皮书 (PDF)",
+    engineeringStandards: "企业工程标准",
+    standardsList: [
+      "100% 端侧本地 GPU 运算（零云端延迟）",
+      "确定性超低延迟高精度唇形同步",
+      "100% 本地数据驻留与零云端传输",
+      "7x24 小时不间断商用硬件高可靠性",
+    ],
+    technicalCapabilities: "技术能力",
+    microFeaturesTitle: "核心微特性与工程细节",
+    workflowBreakdown: "工作流程拆解",
+    howItWorksTitle: "端到端完整运行机制",
+    deploymentPrerequisites: "部署前置条件",
+    inputRequirementsTitle: "部署输入要求清单",
+    compatibleHardwareEnclosures: "兼容硬件设备形态",
+    compatibleText1: "可完美适配独立触控智能终端、",
+    hologramLink: "3D 全息显示舱",
+    compatibleText2: "以及",
+    spatialLink: "裸眼 3D 空间显示屏",
+    exploreNextFeature: "探索下一个核心功能",
+  },
+  ru: {
+    requestDemo: "Запросить демо архитектуры",
+    downloadWhitepaper: "Скачать технический документ (PDF)",
+    engineeringStandards: "Инженерные стандарты",
+    standardsList: [
+      "100% обработка на локальном GPU (без задержек облака)",
+      "Высокоточная синхронизация губ с минимальной задержкой",
+      "100% локальное хранение данных без передачи в облако",
+      "Круглосуточная надежность коммерческого оборудования 24/7",
+    ],
+    technicalCapabilities: "Технические возможности",
+    microFeaturesTitle: "Микро-функции и инженерные детали",
+    workflowBreakdown: "Этапы рабочего процесса",
+    howItWorksTitle: "Как это работает от начала до конца",
+    deploymentPrerequisites: "Требования к развертыванию",
+    inputRequirementsTitle: "Чек-лист требований к исходным данным",
+    compatibleHardwareEnclosures: "Совместимое аппаратное оборудование",
+    compatibleText1: "Совместимо с сенсорными киосками,",
+    hologramLink: "3D-голографическими боксами",
+    compatibleText2: "и",
+    spatialLink: "пространственными 3D-экранами",
+    exploreNextFeature: "Изучить следующую функцию",
+  },
+  es: {
+    requestDemo: "Solicitar demo de arquitectura",
+    downloadWhitepaper: "Descargar informe técnico (PDF)",
+    engineeringStandards: "Estándares de ingeniería",
+    standardsList: [
+      "Procesamiento 100% en GPU local (cero latencia en la nube)",
+      "Sincronización labial determinista de baja latencia",
+      "100% residencia local de datos y cero transmisión a la nube",
+      "Fiabilidad continua de hardware comercial 24/7",
+    ],
+    technicalCapabilities: "Capacidades técnicas",
+    microFeaturesTitle: "Microcaracterísticas y detalles de ingeniería",
+    workflowBreakdown: "Desglose del flujo de trabajo",
+    howItWorksTitle: "Cómo funciona de principio a fin",
+    deploymentPrerequisites: "Requisitos previos de despliegue",
+    inputRequirementsTitle: "Lista de verificación de requisitos de entrada",
+    compatibleHardwareEnclosures: "Carcasas de hardware compatibles",
+    compatibleText1: "Compatible con quioscos táctiles independientes,",
+    hologramLink: "Cabinas holográficas 3D",
+    compatibleText2: "y",
+    spatialLink: "Pantallas espaciales sin gafas",
+    exploreNextFeature: "Explorar siguiente función",
+  },
+  fr: {
+    requestDemo: "Demander une démo d'architecture",
+    downloadWhitepaper: "Télécharger le livre blanc (PDF)",
+    engineeringStandards: "Normes d'ingénierie",
+    standardsList: [
+      "Traitement 100% GPU sur l'appareil (zéro latence cloud)",
+      "Synchronisation labiale déterministe à faible latence",
+      "100% souveraineté locale des données & zéro fuite cloud",
+      "Fiabilité matérielle commerciale continue 24/7",
+    ],
+    technicalCapabilities: "Capacités techniques",
+    microFeaturesTitle: "Micro-fonctionnalités & détails d'ingénierie",
+    workflowBreakdown: "Détail du flux de travail",
+    howItWorksTitle: "Fonctionnement de bout en bout",
+    deploymentPrerequisites: "Conditions préalables au déploiement",
+    inputRequirementsTitle: "Liste des prérequis d'entrée",
+    compatibleHardwareEnclosures: "Enceintes matérielles compatibles",
+    compatibleText1: "Compatible avec bornes tactiles autonomes,",
+    hologramLink: "Boîtiers holographiques 3D",
+    compatibleText2: "et",
+    spatialLink: "Écrans spatiaux sans lunettes",
+    exploreNextFeature: "Explorer la fonctionnalité suivante",
+  },
+};
+
 export default function PlatformClient({ initialSlug }: { initialSlug?: string }) {
   const params = useParams();
   const pathname = usePathname();
-  const seg = pathname ? pathname.split("/")[1] : "";
-  const currentLocale: Locale = seg && (nonDefaultLocales as readonly string[]).includes(seg) ? (seg as Locale) : "en";
+  const currentLocale = getLocaleFromPathname(pathname);
+  const dict = getDictionary(currentLocale);
   const lPath = (path: string) => getLocalizedPath(path, currentLocale);
   const rawSlug = (params?.slug as string) || initialSlug || "";
 
@@ -867,6 +1003,10 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
   const canonicalSlug = slugMap[rawSlug] || rawSlug;
   const data = platformData[canonicalSlug];
 
+  const capLoc = (dict.capabilityPages as any)?.[canonicalSlug] || {};
+  const genLoc = (dict.capabilityPages as any)?.general || {};
+  const slugUI = LOCALIZED_PLATFORM_UI[currentLocale] || LOCALIZED_PLATFORM_UI.en;
+
   const [activeVideoId, setActiveVideoId] = useState<string | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
@@ -875,14 +1015,18 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
       <main className="min-h-screen bg-[var(--lp-bg)] text-[var(--lp-ink)] selection:bg-[var(--lp-accent)] selection:text-white">
         <Header />
         <div className="flex flex-col items-center justify-center min-h-[70vh] px-6 text-center">
-          <h1 className="text-4xl font-bold text-[var(--lp-ink)] sm:text-5xl">Feature Page Not Found</h1>
-          <p className="mt-4 text-[var(--lp-muted)]">The platform capability page you are looking for does not exist.</p>
+          <h1 className="text-4xl font-bold text-[var(--lp-ink)] sm:text-5xl">
+            {genLoc.notFoundTitle || "Feature Page Not Found"}
+          </h1>
+          <p className="mt-4 text-[var(--lp-muted)]">
+            {genLoc.notFoundDesc || "The platform capability page you are looking for does not exist."}
+          </p>
           <Link
             href={lPath("/products/ai-digital-human")}
             className="mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full border border-[var(--lp-line)] bg-[var(--lp-card)] px-6 text-sm sm:text-[15px] font-semibold text-[var(--lp-ink)] shadow-xs transition-all hover:bg-[var(--lp-tile)] active:scale-[0.98] cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" />
-            <span>Return to DIHUAVA Platform Overview</span>
+            <span>{genLoc.returnOverview || "Return to DIHUAVA Platform Overview"}</span>
           </Link>
         </div>
         <Footer />
@@ -904,13 +1048,13 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
               href={lPath("/products/ai-digital-human")}
               className="inline-flex items-center gap-2 text-xs font-medium text-[var(--lp-muted)] hover:text-[var(--lp-ink)] transition-colors"
             >
-              <ChevronLeft className="w-4 h-4" /> Return to DIHUAVA Platform Overview
+              <ChevronLeft className="w-4 h-4" /> {genLoc.returnOverview || "Return to DIHUAVA Platform Overview"}
             </Link>
             <Link
               href={lPath(`/products/ai-digital-human/${data.slug}`)}
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--lp-ink)] border border-[var(--lp-line)] bg-[var(--lp-card)] px-3 py-1 rounded-full shadow-2xs transition-colors hover:bg-[var(--lp-tile)]"
             >
-              <span>Platform Specs Brief</span>
+              <span>{genLoc.viewSpecs || "Platform Specs Brief"}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -926,20 +1070,20 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--lp-accent)]" />
               </span>
               <span className="text-[12px] font-semibold uppercase tracking-wider text-[var(--lp-ink-2)]">
-                {data.badge}
+                {capLoc.badge || data.badge}
               </span>
             </div>
 
             <h1 className="text-balance text-[40px] font-semibold leading-[1.04] tracking-[-0.04em] text-[var(--lp-ink)] sm:text-[54px] lg:text-[64px]">
-              {data.title}
+              {capLoc.title || data.title}
             </h1>
 
             <p className="mt-4 text-lg font-semibold text-[var(--lp-accent)] max-w-3xl">
-              {data.subtitle}
+              {capLoc.subtitle || data.subtitle}
             </p>
 
             <p className="mt-5 text-[16px] leading-[1.65] text-[var(--lp-ink-2)] sm:text-[18px] max-w-3xl">
-              {data.description}
+              {capLoc.description || data.description}
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row items-center gap-3">
@@ -947,14 +1091,14 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
                 href={lPath("/contact")}
                 className="group inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[var(--lp-ink)] px-6 text-sm sm:text-[15px] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_1px_2px_rgba(17,17,19,0.24)] transition-all hover:bg-[#2A2A2F] active:scale-[0.98] cursor-pointer"
               >
-                <span>Request Architecture Demo</span>
+                <span>{slugUI.requestDemo}</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
                 href={lPath("/contact/download-center")}
                 className="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[var(--lp-line)] bg-white px-6 text-sm sm:text-[15px] font-semibold text-[var(--lp-ink)] shadow-xs transition-all hover:bg-[var(--lp-tile)] active:scale-[0.98] cursor-pointer"
               >
-                <span>Download Whitepaper (PDF)</span>
+                <span>{slugUI.downloadWhitepaper}</span>
               </Link>
             </div>
           </motion.div>
@@ -985,10 +1129,10 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
           <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-7">
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--lp-accent)]">
-                Deep Dive Architecture
+                {genLoc.overviewTitle || "Deep Dive Architecture"}
               </span>
               <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--lp-ink)] md:text-4xl">
-                {data.overviewHeading}
+                {capLoc.overviewHeading || data.overviewHeading}
               </h2>
               <div className="mt-6 space-y-4 text-base leading-relaxed text-[var(--lp-ink-2)]">
                 {data.overviewParagraphs.map((p, i) => (
@@ -1001,25 +1145,15 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
               <div className="rounded-[28px] border border-[var(--lp-line)] bg-[var(--lp-card)] p-8 shadow-xs">
                 <h3 className="text-lg font-bold text-[var(--lp-ink)] mb-4 flex items-center gap-2">
                   <ShieldCheck className="w-5 h-5 text-emerald-600" />
-                  Engineering Standards
+                  {slugUI.engineeringStandards}
                 </h3>
                 <ul className="space-y-3.5 text-xs leading-6 text-[var(--lp-ink-2)]">
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>100% On-Device GPU Processing (Zero Cloud Latency)</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>Deterministic Low-Latency Lip-Sync Precision</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>100% On-Device Data Residency &amp; Zero Cloud Transmission</span>
-                  </li>
-                  <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                    <span>24/7 Continuous Commercial Hardware Reliability</span>
-                  </li>
+                  {slugUI.standardsList.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
                 </ul>
               </div>
             </div>
@@ -1033,10 +1167,10 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
           <div className="mx-auto max-w-[1200px]">
             <div className="text-center max-w-3xl mx-auto mb-12">
               <span className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--lp-accent)]">
-                Interactive Demonstrations
+                {genLoc.videosTitle || "Interactive Demonstrations"}
               </span>
               <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--lp-ink)] md:text-4xl">
-                Feature Demonstration Videos
+                {genLoc.videosTitle || "Feature Demonstration Videos"}
               </h2>
               <p className="mt-3 text-sm text-[var(--lp-ink-2)]">
                 Select a demonstration below to inspect local-first execution.
@@ -1102,10 +1236,10 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
         <div className="mx-auto max-w-[1200px]">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--lp-accent)]">
-              Technical Capabilities
+              {slugUI.technicalCapabilities}
             </span>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--lp-ink)] md:text-4xl">
-              Micro-Features &amp; Engineering Detail
+              {slugUI.microFeaturesTitle}
             </h2>
           </div>
 
@@ -1133,10 +1267,10 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
         <div className="mx-auto max-w-[1200px]">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--lp-accent)]">
-              Workflow Breakdown
+              {slugUI.workflowBreakdown}
             </span>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--lp-ink)] md:text-4xl">
-              How It Works End-to-End
+              {genLoc.howItWorksTitle || slugUI.howItWorksTitle}
             </h2>
           </div>
 
@@ -1160,10 +1294,10 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
         <div className="mx-auto max-w-5xl">
           <div className="text-center mb-12">
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--lp-accent)]">
-              Deployment Prerequisites
+              {slugUI.deploymentPrerequisites}
             </span>
             <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[var(--lp-ink)] sm:text-4xl">
-              Input Requirements Checklist
+              {genLoc.inputTitle || slugUI.inputRequirementsTitle}
             </h2>
           </div>
 
@@ -1196,7 +1330,7 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
             Target Deployments
           </span>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--lp-ink)] sm:text-4xl">
-            Primary Industry Applications
+            {genLoc.useCasesTitle || "Primary Industry Applications"}
           </h2>
 
           <div className="mt-10 grid gap-4 sm:grid-cols-2 text-left">
@@ -1212,22 +1346,22 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
           <div className="mt-8 rounded-2xl border border-[var(--lp-line)] bg-[var(--lp-card)] p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-left shadow-2xs">
             <div>
               <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--lp-accent-ink)] block">
-                Compatible Hardware Enclosures
+                {slugUI.compatibleHardwareEnclosures}
               </span>
               <p className="mt-1 text-xs sm:text-sm text-[var(--lp-ink-2)] leading-relaxed">
-                Compatible with standalone touchscreen kiosks,{" "}
+                {slugUI.compatibleText1}{" "}
                 <Link
                   href={lPath("/products/holographic-display")}
                   className="font-semibold text-[var(--lp-ink)] underline decoration-[var(--lp-line)] underline-offset-4 hover:text-[var(--lp-accent)] transition-colors"
                 >
-                  3D Hologram Boxes
+                  {slugUI.hologramLink}
                 </Link>
-                , and{" "}
+                {slugUI.compatibleText2}{" "}
                 <Link
                   href={lPath("/products/spatial-display")}
                   className="font-semibold text-[var(--lp-ink)] underline decoration-[var(--lp-line)] underline-offset-4 hover:text-[var(--lp-accent)] transition-colors"
                 >
-                  Glasses-Free Spatial Displays
+                  {slugUI.spatialLink}
                 </Link>
                 .
               </p>
@@ -1237,7 +1371,7 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
                 href={lPath("/products/holographic-display")}
                 className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--lp-accent-ink)] hover:underline"
               >
-                <span>Holographic Display</span>
+                <span>{slugUI.hologramLink}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
               <span className="text-[var(--lp-line)]">|</span>
@@ -1245,7 +1379,7 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
                 href={lPath("/products/spatial-display")}
                 className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--lp-accent-ink)] hover:underline"
               >
-                <span>Spatial Display</span>
+                <span>{slugUI.spatialLink}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -1258,10 +1392,10 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
         <div className="mx-auto max-w-4xl">
           <div className="text-center mb-12">
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-[var(--lp-accent)]">
-              Feature Insights
+              FAQ
             </span>
             <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[var(--lp-ink)] sm:text-4xl">
-              Frequently Asked Questions
+              {genLoc.faqTitle || "Frequently Asked Questions"}
             </h2>
           </div>
 
@@ -1301,10 +1435,10 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
       <section className="relative bg-[var(--lp-tile)] px-6 py-16">
         <div className="mx-auto max-w-4xl text-center">
           <span className="text-xs text-[var(--lp-muted)] uppercase tracking-widest font-semibold">
-            NEXT PLATFORM CAPABILITY
+            {genLoc.nextFeatureTitle || "NEXT PLATFORM CAPABILITY"}
           </span>
           <h3 className="mt-2 text-2xl font-bold text-[var(--lp-ink)] md:text-3xl">
-            {data.nextFeatureName}
+            {capLoc.nextFeatureName || data.nextFeatureName}
           </h3>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <Link
@@ -1312,13 +1446,13 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
               className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-[var(--lp-line)] bg-[var(--lp-card)] px-6 text-sm sm:text-[15px] font-semibold text-[var(--lp-ink)] shadow-xs transition-all hover:bg-[var(--lp-tile)] active:scale-[0.98] cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
-              <span>Back to DIHUAVA Platform Overview</span>
+              <span>{genLoc.returnOverview || "Back to DIHUAVA Platform Overview"}</span>
             </Link>
             <Link
               href={lPath(`/products/ai-digital-human/${data.nextFeatureSlug}`)}
               className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[var(--lp-ink)] px-6 text-sm sm:text-[15px] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_1px_2px_rgba(17,17,19,0.24)] transition-all hover:bg-[#2A2A2F] active:scale-[0.98] cursor-pointer"
             >
-              <span>Explore Next Feature</span>
+              <span>{slugUI.exploreNextFeature}</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

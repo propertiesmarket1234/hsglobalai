@@ -9,6 +9,7 @@ import { ArrowRight, BookOpen, Sparkles, ChevronLeft } from "lucide-react";
 import { blogPosts } from "@/data/blogPosts";
 import { getDictionary } from "@/i18n/getDictionary";
 import { Locale, nonDefaultLocales, getLocalizedPath } from "@/i18n/config";
+import { LOCALIZED_ARTICLES } from "@/components/LatestInsights";
 
 export const dynamicParams = true;
 
@@ -160,6 +161,16 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
   const post = blogPosts.find(
     (item) => String(item.slug).trim() === String(slug).trim()
   );
+
+  const artLoc = post
+    ? (LOCALIZED_ARTICLES[currentLocale] && LOCALIZED_ARTICLES[currentLocale][post.id]) || {
+        category: post.category,
+        title: post.title,
+        snippet: post.snippet,
+        readTime: post.readTime,
+        tag: post.tags[0] || post.category,
+      }
+    : null;
 
   if (!post) {
     return (
@@ -315,7 +326,7 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
               {bPage.breadcrumbHub || "Blog Hub"}
             </Link>
             <span>/</span>
-            <span className="text-[var(--lp-ink)] font-semibold">{post.category}</span>
+            <span className="text-[var(--lp-ink)] font-semibold">{artLoc?.category || post.category}</span>
           </div>
 
           {/* Category Badge */}
@@ -325,13 +336,13 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
               <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--lp-accent)]" />
             </span>
             <span className="text-[12px] font-semibold uppercase tracking-wider text-[var(--lp-ink-2)]">
-              {post.category}
+              {artLoc?.category || post.category}
             </span>
           </div>
 
           {/* H1 Title */}
           <h1 className="text-3xl font-semibold tracking-[-0.03em] text-[var(--lp-ink)] sm:text-5xl lg:text-[54px] leading-[1.12]">
-            {post.title}
+            {artLoc?.title || post.title}
           </h1>
 
           {/* Metadata Bar */}
@@ -342,7 +353,7 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
             <span>•</span>
             <time className="">{post.date}</time>
             <span>•</span>
-            <span className="text-[var(--lp-ink)]">{post.readTime}</span>
+            <span className="text-[var(--lp-ink)]">{artLoc?.readTime || post.readTime}</span>
           </div>
 
           {/* Hero Banner Image */}
@@ -677,32 +688,40 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
             </div>
 
             <div className="grid gap-6 md:grid-cols-3">
-              {relatedPosts.map((rel) => (
-                <Link
-                  key={rel.id}
-                  href={lPath(`/blog/${rel.slug}`)}
-                  className="group relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-[var(--lp-line)] bg-[var(--lp-card)] p-6 shadow-xs hover:shadow-md transition-all"
-                >
-                  <div>
-                    <span className="text-[11px] font-semibold text-[var(--lp-accent)] uppercase tracking-wider">
-                      {rel.category}
-                    </span>
-                    <h4 className="mt-2 text-base font-bold text-[var(--lp-ink)] group-hover:text-[var(--lp-accent)] transition-colors line-clamp-2">
-                      {rel.title}
-                    </h4>
-                    <p className="mt-2 text-xs text-[var(--lp-ink-2)] line-clamp-2 leading-relaxed">
-                      {rel.snippet}
-                    </p>
-                  </div>
-                  <div className="mt-6 pt-4 border-t border-[var(--lp-line)] flex items-center justify-between text-xs text-[var(--lp-muted)]">
-                    <span className="">{rel.readTime}</span>
-                    <span className="text-[var(--lp-ink)] font-semibold group-hover:text-[var(--lp-accent)] group-hover:translate-x-1 transition-all inline-flex items-center gap-1">
-                      <span>{bPage.readShort || "Read"}</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </span>
-                  </div>
-                </Link>
-              ))}
+              {relatedPosts.map((rel) => {
+                const relLoc = (LOCALIZED_ARTICLES[currentLocale] && LOCALIZED_ARTICLES[currentLocale][rel.id]) || {
+                  category: rel.category,
+                  title: rel.title,
+                  snippet: rel.snippet,
+                  readTime: rel.readTime,
+                };
+                return (
+                  <Link
+                    key={rel.id}
+                    href={lPath(`/blog/${rel.slug}`)}
+                    className="group relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-[var(--lp-line)] bg-[var(--lp-card)] p-6 shadow-xs hover:shadow-md transition-all"
+                  >
+                    <div>
+                      <span className="text-[11px] font-semibold text-[var(--lp-accent)] uppercase tracking-wider">
+                        {relLoc.category}
+                      </span>
+                      <h4 className="mt-2 text-base font-bold text-[var(--lp-ink)] group-hover:text-[var(--lp-accent)] transition-colors line-clamp-2">
+                        {relLoc.title}
+                      </h4>
+                      <p className="mt-2 text-xs text-[var(--lp-ink-2)] line-clamp-2 leading-relaxed">
+                        {relLoc.snippet}
+                      </p>
+                    </div>
+                    <div className="mt-6 pt-4 border-t border-[var(--lp-line)] flex items-center justify-between text-xs text-[var(--lp-muted)]">
+                      <span className="">{relLoc.readTime}</span>
+                      <span className="text-[var(--lp-ink)] font-semibold group-hover:text-[var(--lp-accent)] group-hover:translate-x-1 transition-all inline-flex items-center gap-1">
+                        <span>{bPage.readShort || "Read"}</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })}
             </div>
           </div>
         )}

@@ -18,17 +18,158 @@ import {
   FileCheck2,
 } from "lucide-react";
 import { getDictionary } from "@/i18n/getDictionary";
-import { Locale, nonDefaultLocales, getLocalizedPath } from "@/i18n/config";
+import { Locale, getLocaleFromPathname, getLocalizedPath } from "@/i18n/config";
+
+const LOCALIZED_PRODUCTS_UI: Record<
+  Locale,
+  {
+    badge: string;
+    title: string;
+    allHardware: string;
+    specSheets: string;
+    flagshipBadge: string;
+    flagshipSpecBadge: string;
+    flagshipTags: string[];
+    exploreDihuava: string;
+    downloadSoftwareSpecs: string;
+    gpuPill: string;
+    langsPill: string;
+    ragStrip: string;
+    airgapPill: string;
+    hologramSpecBadge: string;
+    spatialSpecBadge: string;
+    tryOnSpecBadge: string;
+    specsBtn: string;
+  }
+> = {
+  en: {
+    badge: "Product Ecosystem",
+    title: "Software intelligence meets volumetric display hardware.",
+    allHardware: "All Hardware",
+    specSheets: "Spec Sheets",
+    flagshipBadge: "Flagship AI Software Platform",
+    flagshipSpecBadge: "On-Device AI Suite · 29+ Langs",
+    flagshipTags: [
+      "100% Offline by Default",
+      "Sub-200ms Voice Synthesis",
+      "On-Device Document RAG",
+      "29+ Global & 7 Indian Regional Languages",
+    ],
+    exploreDihuava: "Explore DIHUAVA Platform",
+    downloadSoftwareSpecs: "Download Software Specs",
+    gpuPill: "100% On-Premise GPU",
+    langsPill: "29+ Global Languages",
+    ragStrip: "RAG Search · Speech Lip-Sync · Kiosk Display",
+    airgapPill: "● Air-Gapped Ready",
+    hologramSpecBadge: "55\" / 65\" / 75\" / 86\" Volumetric",
+    spatialSpecBadge: "6 cm Slim · 32\"–86\" 4K Touch",
+    tryOnSpecBadge: "Smart Mirrors & Kiosk Optics",
+    specsBtn: "Specs",
+  },
+  zh: {
+    badge: "产品生态矩阵",
+    title: "智能软件系统赋能立体容积显示硬件。",
+    allHardware: "全部硬件产品",
+    specSheets: "下载技术规格书",
+    flagshipBadge: "旗舰级 AI 软件平台",
+    flagshipSpecBadge: "端侧AI套件 · 29+种全球语言",
+    flagshipTags: [
+      "默认 100% 离线运行",
+      "小于 200ms 语音合成响应",
+      "端侧文档知识库 RAG",
+      "29+ 全球语言与 7 种印度区域语言",
+    ],
+    exploreDihuava: "了解 DIHUAVA 平台",
+    downloadSoftwareSpecs: "下载软件技术白皮书",
+    gpuPill: "100% 本地端侧 GPU",
+    langsPill: "29+ 种全球语言",
+    ragStrip: "RAG 检索 · 语音唇形同步 · 终端交互呈现",
+    airgapPill: "● 支持物理隔离部署",
+    hologramSpecBadge: "55 / 65 / 75 / 86寸 立体全息",
+    spatialSpecBadge: "6cm超薄 · 32至86寸 4K触控",
+    tryOnSpecBadge: "智能试衣镜与展厅光学",
+    specsBtn: "规格参数",
+  },
+  ru: {
+    badge: "Экосистема продуктов",
+    title: "Интеллект программного обеспечения и объемные дисплеи.",
+    allHardware: "Все устройства",
+    specSheets: "Спецификации",
+    flagshipBadge: "Флагманская ИИ-платформа",
+    flagshipSpecBadge: "Локальный ИИ · 29+ языков",
+    flagshipTags: [
+      "100% оффлайн по умолчанию",
+      "Синтез речи < 200 мс",
+      "Локальный RAG по документам",
+      "29+ мировых и 7 региональных языков",
+    ],
+    exploreDihuava: "Подробнее о DIHUAVA",
+    downloadSoftwareSpecs: "Скачать спецификации ПО",
+    gpuPill: "100% локальный GPU",
+    langsPill: "29+ языков мира",
+    ragStrip: "RAG-поиск · Синхронизация губ · Дисплей киоска",
+    airgapPill: "● Поддержка полной изоляции",
+    hologramSpecBadge: "55\" / 65\" / 75\" / 86\" объемный",
+    spatialSpecBadge: "Толщина 6 см · 32\"–86\" 4K тачскрин",
+    tryOnSpecBadge: "Умные зеркала и оптика",
+    specsBtn: "Характеристики",
+  },
+  es: {
+    badge: "Ecosistema de productos",
+    title: "La inteligencia de software se une al hardware volumétrico.",
+    allHardware: "Todo el hardware",
+    specSheets: "Hojas de especificaciones",
+    flagshipBadge: "Plataforma de software de IA insignia",
+    flagshipSpecBadge: "Suite de IA en dispositivo · 29+ idiomas",
+    flagshipTags: [
+      "100% offline por defecto",
+      "Síntesis de voz sub-200ms",
+      "RAG de documentos en el dispositivo",
+      "29+ idiomas globales y 7 regionales",
+    ],
+    exploreDihuava: "Explorar plataforma DIHUAVA",
+    downloadSoftwareSpecs: "Descargar especificaciones de software",
+    gpuPill: "GPU 100% local",
+    langsPill: "29+ idiomas globales",
+    ragStrip: "Búsqueda RAG · Sincronización labial · Pantalla de quiosco",
+    airgapPill: "● Listo para entorno aislado",
+    hologramSpecBadge: "55\" / 65\" / 75\" / 86\" volumétrico",
+    spatialSpecBadge: "6 cm ultrafina · 32\"–86\" 4K táctil",
+    tryOnSpecBadge: "Espejos inteligentes y óptica",
+    specsBtn: "Especificaciones",
+  },
+  fr: {
+    badge: "Écosystème de produits",
+    title: "L'intelligence logicielle rencontre le matériel d'affichage volumétrique.",
+    allHardware: "Tous les équipements",
+    specSheets: "Fiches techniques",
+    flagshipBadge: "Plateforme logicielle IA phare",
+    flagshipSpecBadge: "Suite IA locale · 29+ langues",
+    flagshipTags: [
+      "100% hors ligne par défaut",
+      "Synthèse vocale sous 200ms",
+      "RAG documentaire sur l'appareil",
+      "29+ langues mondiales et 7 régionales",
+    ],
+    exploreDihuava: "Découvrir la plateforme DIHUAVA",
+    downloadSoftwareSpecs: "Télécharger les specs du logiciel",
+    gpuPill: "GPU 100% local",
+    langsPill: "29+ langues mondiales",
+    ragStrip: "Recherche RAG · Synchronisation labiale · Borne interactive",
+    airgapPill: "● Prêt pour réseau isolé",
+    hologramSpecBadge: "55\" / 65\" / 75\" / 86\" volumétrique",
+    spatialSpecBadge: "6 cm d'épaisseur · 32\"–86\" 4K tactile",
+    tryOnSpecBadge: "Miroirs intelligents et optique",
+    specsBtn: "Spécifications",
+  },
+};
 
 export default function Products() {
   const pathname = usePathname();
-  const seg = pathname ? pathname.split("/")[1] : "";
-  const currentLocale: Locale =
-    seg && (nonDefaultLocales as readonly string[]).includes(seg)
-      ? (seg as Locale)
-      : "en";
+  const currentLocale = getLocaleFromPathname(pathname);
   const dict = getDictionary(currentLocale);
   const fp = dict.home.featuredProducts;
+  const pLoc = LOCALIZED_PRODUCTS_UI[currentLocale] || LOCALIZED_PRODUCTS_UI.en;
   const shouldReduceMotion = useReducedMotion();
 
   const lPath = (path: string) => getLocalizedPath(path, currentLocale);
@@ -38,16 +179,11 @@ export default function Products() {
     id: "01",
     title: fp.items.dihuava.title,
     category: fp.items.dihuava.category,
-    specBadge: "On-Device AI Suite · 29+ Langs",
+    specBadge: pLoc.flagshipSpecBadge,
     description: fp.items.dihuava.description,
     imageSrc: "/products/digital-humans/digital-human-dashboard.jpg",
     imageAlt: "DIHUAVA AI Digital Human Software Control Platform",
-    tags: [
-      "100% Offline by Default",
-      "Sub-200ms Voice Synthesis",
-      "On-Device Document RAG",
-      "29+ Global & 7 Indian Regional Languages",
-    ],
+    tags: pLoc.flagshipTags,
     href: lPath("/products/ai-digital-human"),
   };
 
@@ -57,7 +193,7 @@ export default function Products() {
       id: "02",
       title: fp.items.hologramBox.title,
       category: fp.items.hologramBox.category,
-      specBadge: "55\" / 65\" / 75\" / 86\" Volumetric",
+      specBadge: pLoc.hologramSpecBadge,
       description: fp.items.hologramBox.description,
       icon: Box,
       iconColor: "text-cyan-400",
@@ -74,7 +210,7 @@ export default function Products() {
       id: "03",
       title: fp.items.spatialDisplay.title,
       category: fp.items.spatialDisplay.category,
-      specBadge: "6 cm Slim · 32\"–86\" 4K Touch",
+      specBadge: pLoc.spatialSpecBadge,
       description: fp.items.spatialDisplay.description,
       icon: Layers,
       iconColor: "text-cyan-400",
@@ -87,7 +223,7 @@ export default function Products() {
       id: "04",
       title: fp.items.virtualTryOn.title,
       category: fp.items.virtualTryOn.category,
-      specBadge: "Smart Mirrors & Kiosk Optics",
+      specBadge: pLoc.tryOnSpecBadge,
       description: fp.items.virtualTryOn.description,
       icon: Tv,
       iconColor: "text-[var(--lp-accent)]",
@@ -120,11 +256,11 @@ export default function Products() {
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--lp-card)] border border-[var(--lp-line)] shadow-xs mb-3.5">
               <span className="w-2 h-2 rounded-full bg-[var(--lp-accent)]" />
               <span className="text-[11px] font-semibold tracking-wider text-[var(--lp-muted)] uppercase">
-                Product Ecosystem
+                {pLoc.badge}
               </span>
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-[var(--lp-ink)] leading-[1.12]">
-              Software intelligence meets volumetric display hardware.
+              {pLoc.title}
             </h2>
           </div>
 
@@ -133,14 +269,14 @@ export default function Products() {
               href={lPath("/products")}
               className="group inline-flex h-10 items-center justify-center gap-2 rounded-full bg-[var(--lp-ink)] px-5 text-xs sm:text-sm font-semibold text-white shadow-xs transition-all hover:bg-[#2A2A2F]"
             >
-              <span>{fp.viewAllProducts || "All Hardware"}</span>
+              <span>{pLoc.allHardware}</span>
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
             </Link>
             <Link
               href={lPath("/contact/download-center")}
               className="group inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[var(--lp-line)] bg-white px-5 text-xs sm:text-sm font-semibold text-[var(--lp-ink)] shadow-xs transition-all hover:bg-[var(--lp-card)]"
             >
-              <span>{fp.exploreDownloads || "Spec Sheets"}</span>
+              <span>{pLoc.specSheets}</span>
               <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>
@@ -164,7 +300,7 @@ export default function Products() {
                   <div className="flex flex-wrap items-center gap-2.5 mb-4">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-[rgba(255,90,31,0.08)] border border-[rgba(255,90,31,0.2)] px-3 py-1 text-xs font-semibold text-[var(--lp-accent)]">
                       <Sparkles className="h-3.5 w-3.5" />
-                      <span>Flagship AI Software Platform</span>
+                      <span>{pLoc.flagshipBadge}</span>
                     </span>
                     <span className="rounded-full bg-[var(--lp-tile)] border border-[var(--lp-line)] px-2.5 py-1 text-[11px] font-mono text-[var(--lp-muted)]">
                       {flagship.id}
@@ -199,7 +335,7 @@ export default function Products() {
                     href={flagship.href}
                     className="group/link inline-flex h-11 items-center gap-2 rounded-full bg-[var(--lp-ink)] px-6 text-sm font-semibold text-white shadow-xs transition-all hover:bg-[#2A2A2F] active:scale-[0.98]"
                   >
-                    <span>Explore DIHUAVA Platform</span>
+                    <span>{pLoc.exploreDihuava}</span>
                     <ArrowRight className="h-4 w-4 transition-transform group-hover/link:translate-x-1" />
                   </Link>
 
@@ -208,7 +344,7 @@ export default function Products() {
                     className="inline-flex h-11 items-center gap-1.5 rounded-full border border-[var(--lp-line)] bg-[var(--lp-tile)] px-5 text-xs sm:text-sm font-semibold text-[var(--lp-ink)] hover:bg-white hover:border-[var(--lp-line-strong)] transition-all"
                   >
                     <FileCheck2 className="h-4 w-4 text-[var(--lp-muted)]" />
-                    <span>Download Software Specs</span>
+                    <span>{pLoc.downloadSoftwareSpecs}</span>
                   </Link>
                 </div>
               </div>
@@ -229,23 +365,23 @@ export default function Products() {
                   <div className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/75 px-3 py-1 backdrop-blur-md">
                     <Cpu className="h-3.5 w-3.5 text-cyan-400" />
                     <span className="text-[11px] font-semibold text-white">
-                      100% On-Premise GPU
+                      {pLoc.gpuPill}
                     </span>
                   </div>
 
                   <div className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/75 px-3 py-1 backdrop-blur-md">
                     <Globe className="h-3.5 w-3.5 text-[var(--lp-accent)]" />
                     <span className="text-[11px] font-semibold text-white">
-                      29+ Global Languages
+                      {pLoc.langsPill}
                     </span>
                   </div>
 
                   <div className="absolute inset-x-3 bottom-3 flex items-center justify-between rounded-xl border border-white/15 bg-black/80 px-3.5 py-2 backdrop-blur-md text-white text-xs">
                     <span className="font-medium text-neutral-300">
-                      RAG Search · Speech Lip-Sync · Kiosk Display
+                      {pLoc.ragStrip}
                     </span>
                     <span className="text-emerald-400 font-mono text-[11px]">
-                      ● Air-Gapped Ready
+                      {pLoc.airgapPill}
                     </span>
                   </div>
                 </div>
@@ -321,7 +457,7 @@ export default function Products() {
                       href={product.href}
                       className="group/link inline-flex h-8 items-center gap-1 px-3 rounded-full border border-[var(--lp-line)] bg-[var(--lp-tile)] text-xs font-semibold text-[var(--lp-ink)] hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)] hover:bg-white transition-all active:scale-[0.98] shrink-0"
                     >
-                      <span>Specs</span>
+                      <span>{pLoc.specsBtn}</span>
                       <ArrowRight className="h-3 w-3 transition-transform group-hover/link:translate-x-0.5" />
                     </Link>
                   </div>

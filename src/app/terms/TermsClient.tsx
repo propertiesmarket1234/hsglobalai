@@ -5,13 +5,12 @@ import Footer from "@/components/Footer";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { getDictionary } from "@/i18n/getDictionary";
-import { Locale, nonDefaultLocales } from "@/i18n/config";
+import { Locale, getLocaleFromPathname } from "@/i18n/config";
 import { FileText } from "lucide-react";
 
 export default function TermsClient() {
   const pathname = usePathname();
-  const seg = pathname ? pathname.split("/")[1] : "";
-  const currentLocale: Locale = seg && (nonDefaultLocales as readonly string[]).includes(seg) ? (seg as Locale) : "en";
+  const currentLocale = getLocaleFromPathname(pathname);
   const dict = getDictionary(currentLocale);
   const tPage = (dict as any).termsPage || {};
   const sec = tPage.sections || {};

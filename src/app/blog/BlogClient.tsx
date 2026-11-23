@@ -11,7 +11,8 @@ import { motion } from "framer-motion";
 import { Search, ArrowRight, Sparkles, BookOpen, Clock } from "lucide-react";
 import { blogPosts } from "@/data/blogPosts";
 import { getDictionary } from "@/i18n/getDictionary";
-import { Locale, nonDefaultLocales, getLocalizedPath } from "@/i18n/config";
+import { Locale, getLocaleFromPathname, getLocalizedPath } from "@/i18n/config";
+import { LOCALIZED_ARTICLES } from "@/components/LatestInsights";
 
 const englishCategories = [
   "All",
@@ -29,11 +30,7 @@ const englishCategories = [
 
 export default function BlogClient() {
   const pathname = usePathname();
-  const seg = pathname ? pathname.split("/")[1] : "";
-  const currentLocale: Locale =
-    seg && (nonDefaultLocales as readonly string[]).includes(seg)
-      ? (seg as Locale)
-      : "en";
+  const currentLocale = getLocaleFromPathname(pathname);
   const dict = getDictionary(currentLocale);
   const bPage = dict.blogPage;
 
@@ -52,6 +49,14 @@ export default function BlogClient() {
     () => blogPosts.find((p) => p.featured) ?? blogPosts[0],
     []
   );
+
+  const featuredArtLoc = (LOCALIZED_ARTICLES[currentLocale] && LOCALIZED_ARTICLES[currentLocale][featuredPost.id]) || {
+    category: featuredPost.category,
+    readTime: featuredPost.readTime,
+    title: featuredPost.title,
+    snippet: featuredPost.snippet,
+    tag: featuredPost.tags[0] || featuredPost.category,
+  };
 
   const filteredPosts = useMemo(() => {
     return blogPosts.filter((post) => {
@@ -165,11 +170,11 @@ export default function BlogClient() {
                           </span>
                         </span>
                         <span className="rounded-full bg-[var(--lp-tile)] px-3 py-1 text-xs font-semibold text-[var(--lp-ink-2)] border border-[var(--lp-line)]">
-                          {featuredPost.category}
+                          {featuredArtLoc.category}
                         </span>
-                        <span className="inline-flex items-center gap-1 text-xs text-[var(--lp-muted)]">
+                        <span className="inline-flex items-center gap-1 text-xs text-[var(--lp-muted)] font-medium">
                           <Clock className="h-3 w-3" />
-                          {featuredPost.readTime}
+                          {featuredArtLoc.readTime}
                         </span>
                         <span className="text-xs text-[var(--lp-muted)]">
                           • {featuredPost.date}
@@ -177,11 +182,11 @@ export default function BlogClient() {
                       </div>
 
                       <h2 className="mt-4 text-2xl sm:text-3xl font-semibold tracking-[-0.02em] leading-[1.2] text-[var(--lp-ink)] group-hover:text-[var(--lp-accent)] transition-colors">
-                        {featuredPost.title}
+                        {featuredArtLoc.title}
                       </h2>
 
                       <p className="mt-3 max-w-2xl text-[15px] leading-[1.7] text-[var(--lp-ink-2)]">
-                        {featuredPost.snippet}
+                        {featuredArtLoc.snippet}
                       </p>
                     </div>
 
@@ -244,49 +249,58 @@ export default function BlogClient() {
             </div>
           ) : (
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {filteredPosts.map((post, idx) => (
-                <motion.div
-                  key={post.id}
-                  initial={{ opacity: 0, y: 15 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: Math.min(idx * 0.04, 0.24) }}
-                  className="h-full"
-                >
-                  <Link
-                    href={lPath(`/blog/${post.slug}`)}
-                    className="group flex h-full flex-col justify-between overflow-hidden rounded-[24px] border border-[var(--lp-line)] bg-[var(--lp-card)] p-5 sm:p-6 shadow-xs hover:-translate-y-1 hover:shadow-[var(--lp-shadow-card)] transition-all duration-300"
+              {filteredPosts.map((post, idx) => {
+                const artLoc = (LOCALIZED_ARTICLES[currentLocale] && LOCALIZED_ARTICLES[currentLocale][post.id]) || {
+                  category: post.category,
+                  readTime: post.readTime,
+                  title: post.title,
+                  snippet: post.snippet,
+                  tag: post.tags[0] || post.category,
+                };
+
+                return (
+                  <motion.div
+                    key={post.id}
+                    initial={{ opacity: 0, y: 15 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.4, delay: Math.min(idx * 0.04, 0.24) }}
+                    className="h-full"
                   >
-                    <div>
-                      {/* ARTWORK FRAME (1:1 square artwork framed cleanly edge-to-edge) */}
-                      <div className="relative aspect-square w-full overflow-hidden rounded-[18px] bg-[var(--lp-tile)] border border-[var(--lp-line)]">
-                        <Image
-                          src={post.bannerImage}
-                          alt={post.title}
-                          fill
-                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                          className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                        />
-                      </div>
+                    <Link
+                      href={lPath(`/blog/${post.slug}`)}
+                      className="group flex h-full flex-col justify-between overflow-hidden rounded-[24px] border border-[var(--lp-line)] bg-[var(--lp-card)] p-5 sm:p-6 shadow-xs hover:-translate-y-1 hover:shadow-[var(--lp-shadow-card)] transition-all duration-300"
+                    >
+                      <div>
+                        {/* ARTWORK FRAME (1:1 square artwork framed cleanly edge-to-edge) */}
+                        <div className="relative aspect-square w-full overflow-hidden rounded-[18px] bg-[var(--lp-tile)] border border-[var(--lp-line)]">
+                          <Image
+                            src={post.bannerImage}
+                            alt={artLoc.title}
+                            fill
+                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                          />
+                        </div>
 
-                      {/* CATEGORY & READ TIME */}
-                      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                        <span className="rounded-full border border-[var(--lp-line)] bg-[var(--lp-tile)] px-2.5 py-0.5 font-semibold text-[var(--lp-ink)]">
-                          {post.category}
-                        </span>
-                        <span className="inline-flex items-center gap-1 text-[var(--lp-muted)] font-medium">
-                          <Clock className="h-3 w-3" />
-                          {post.readTime}
-                        </span>
-                      </div>
+                        {/* CATEGORY & READ TIME */}
+                        <div className="mt-5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                          <span className="rounded-full border border-[var(--lp-line)] bg-[var(--lp-tile)] px-2.5 py-0.5 font-semibold text-[var(--lp-ink)]">
+                            {artLoc.category}
+                          </span>
+                          <span className="inline-flex items-center gap-1 text-[var(--lp-muted)] font-medium">
+                            <Clock className="h-3 w-3" />
+                            {artLoc.readTime}
+                          </span>
+                        </div>
 
-                      <h2 className="mt-3 text-[18px] font-semibold tracking-[-0.02em] leading-[1.3] text-[var(--lp-ink)] group-hover:text-[var(--lp-accent)] transition-colors line-clamp-2">
-                        {post.title}
-                      </h2>
+                        <h2 className="mt-3 text-[18px] font-semibold tracking-[-0.02em] leading-[1.3] text-[var(--lp-ink)] group-hover:text-[var(--lp-accent)] transition-colors line-clamp-2">
+                          {artLoc.title}
+                        </h2>
 
-                      <p className="mt-2.5 text-[13.5px] leading-[1.7] text-[var(--lp-ink-2)] line-clamp-3">
-                        {post.snippet}
-                      </p>
+                        <p className="mt-2.5 text-[13.5px] leading-[1.7] text-[var(--lp-ink-2)] line-clamp-3">
+                          {artLoc.snippet}
+                        </p>
 
                       {/* TAGS */}
                       {post.tags.length > 0 && (
@@ -318,7 +332,8 @@ export default function BlogClient() {
                     </div>
                   </Link>
                 </motion.div>
-              ))}
+              );
+            })}
             </div>
           )}
         </div>

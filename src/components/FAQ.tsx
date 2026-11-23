@@ -4,7 +4,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { Plus } from "lucide-react";
 import { getDictionary } from "@/i18n/getDictionary";
-import { Locale, nonDefaultLocales } from "@/i18n/config";
+import { Locale, getLocaleFromPathname } from "@/i18n/config";
 
 interface FAQItem {
   question: string;
@@ -14,19 +14,42 @@ interface FAQItem {
 
 const ALL_CATEGORY = "__ALL__";
 
+const LOCALIZED_FAQ: Record<Locale, {
+  heading: string;
+  allLabel: string;
+}> = {
+  en: {
+    heading: "Things enterprise leaders ask before deploying.",
+    allLabel: "All Questions",
+  },
+  zh: {
+    heading: "企业决策者在部署前最关心的核心问题。",
+    allLabel: "全部问题",
+  },
+  ru: {
+    heading: "Ключевые вопросы руководителей перед внедрением.",
+    allLabel: "Все вопросы",
+  },
+  es: {
+    heading: "Preguntas clave de líderes empresariales antes de implementar.",
+    allLabel: "Todas las preguntas",
+  },
+  fr: {
+    heading: "Les questions clés des dirigeants d'entreprise avant le déploiement.",
+    allLabel: "Toutes les questions",
+  },
+};
+
 export default function FAQ() {
   const pathname = usePathname();
-  const seg = pathname ? pathname.split("/")[1] : "";
-  const currentLocale: Locale =
-    seg && (nonDefaultLocales as readonly string[]).includes(seg)
-      ? (seg as Locale)
-      : "en";
+  const currentLocale = getLocaleFromPathname(pathname);
   const dict = getDictionary(currentLocale);
   const faqSec = dict.home.faqSection;
+  const loc = LOCALIZED_FAQ[currentLocale] || LOCALIZED_FAQ.en;
 
   const faqData: FAQItem[] = faqSec.items || [];
   const categories = Array.from(new Set(faqData.map((item) => item.category).filter(Boolean)));
-  const allLabel = faqSec.categories?.[0] || "All Questions";
+  const allLabel = loc.allLabel;
 
   const [selectedCategory, setSelectedCategory] = useState<string>(ALL_CATEGORY);
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -50,7 +73,7 @@ export default function FAQ() {
             </span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-[var(--lp-ink)] leading-[1.12]">
-            Things enterprise leaders ask before deploying.
+            {loc.heading}
           </h2>
           <p className="mt-3 text-sm sm:text-base leading-relaxed text-[var(--lp-muted)]">
             {faqSec.subheading ||

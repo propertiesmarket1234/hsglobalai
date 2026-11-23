@@ -55,6 +55,16 @@ export function isValidNonDefaultLocale(locale: string): locale is NonDefaultLoc
   return (nonDefaultLocales as readonly string[]).includes(locale);
 }
 
+/** Extracts the valid Locale from a pathname (e.g. /zh/products -> "zh", /products -> "en") */
+export function getLocaleFromPathname(pathname: string): Locale {
+  if (!pathname) return defaultLocale;
+  const segments = pathname.split("/").filter(Boolean);
+  if (segments.length > 0 && isValidNonDefaultLocale(segments[0])) {
+    return segments[0] as Locale;
+  }
+  return defaultLocale;
+}
+
 /** Strips any leading locale prefix (/zh, /ru, /es, /fr) from the pathname */
 export function stripLocalePrefix(pathname: string): string {
   if (!pathname) return "/";

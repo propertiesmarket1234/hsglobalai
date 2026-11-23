@@ -13,6 +13,7 @@ import {
   nonDefaultLocales,
   getLocalizedPath,
   stripLocalePrefix,
+  getLocaleFromPathname,
 } from "@/i18n/config";
 import { getDictionary } from "@/i18n/getDictionary";
 import { Check, Globe } from "lucide-react";
@@ -28,34 +29,11 @@ export default function Header() {
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const getInitialLocale = (): Locale => {
-    const seg = pathname ? pathname.split("/")[1] : "";
-    if (seg && (nonDefaultLocales as readonly string[]).includes(seg)) {
-      return seg as Locale;
-    }
-    return "en";
-  };
-
-  const [currentLocale, setCurrentLocale] = useState<Locale>(getInitialLocale);
+  const currentLocale = getLocaleFromPathname(pathname);
   const dict = getDictionary(currentLocale);
   const lPath = (path: string) => getLocalizedPath(path, currentLocale);
 
-  useEffect(() => {
-    const seg = pathname.split("/")[1];
-    if (seg && (nonDefaultLocales as readonly string[]).includes(seg)) {
-      setCurrentLocale(seg as Locale);
-    } else {
-      const savedPref = localStorage.getItem(LOCAL_STORAGE_LANG_KEY) as Locale;
-      if (savedPref && (supportedLocales as readonly string[]).includes(savedPref)) {
-        setCurrentLocale(savedPref);
-      } else {
-        setCurrentLocale("en");
-      }
-    }
-  }, [pathname]);
-
   const handleSelectLanguage = (locale: Locale) => {
-    setCurrentLocale(locale);
     localStorage.setItem(LOCAL_STORAGE_LANG_KEY, locale);
     setLangDropdownOpen(false);
 

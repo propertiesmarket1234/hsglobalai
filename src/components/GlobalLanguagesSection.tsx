@@ -1,7 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Zap, Cpu, Volume2, ShieldCheck, CheckCircle2 } from "lucide-react";
+import { Zap, Cpu, Volume2, ShieldCheck } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { getDictionary } from "@/i18n/getDictionary";
+import { Locale, getLocaleFromPathname } from "@/i18n/config";
 
 interface LanguageItem {
   name: string;
@@ -42,34 +45,157 @@ const featuredLanguages: LanguageItem[] = [
   { name: "Ukrainian", native: "Українська", region: "Europe", code: "UK" },
 ];
 
-const languageFeatures = [
-  {
-    icon: Zap,
-    title: "Instant Auto Language Detection",
-    description:
-      "Instantly identifies the speaker's language and seamlessly switches vocal reply without requiring manual touch input.",
+const LOCALIZED_LANG_CONTENT: Record<Locale, {
+  badge: string;
+  heading: string;
+  subheading: string;
+  gridTitle: string;
+  gridSubtitle: string;
+  badgeRealtime: string;
+  features: {
+    title: string;
+    description: string;
+  }[];
+}> = {
+  en: {
+    badge: "Global Linguistic Intelligence",
+    heading: "Speak naturally to every customer on Earth.",
+    subheading: "Deploy digital human ambassadors that instantly recognize and speak 29+ global languages, including 7 specialized Indian languages, with responsive low latency and authentic vocal inflections.",
+    gridTitle: "Supported Language Tiers & Dialects",
+    gridSubtitle: "On-device speech recognition (STT) and expressive lip-synced synthesis (TTS)",
+    badgeRealtime: "29+ Languages Real-Time",
+    features: [
+      {
+        title: "Instant Auto Language Detection",
+        description: "Instantly identifies the speaker's language and seamlessly switches vocal reply without requiring manual touch input.",
+      },
+      {
+        title: "100% On-Device & Offline STT / TTS",
+        description: "All speech recognition and synthesis pipelines run locally on private GPU edge hardware with zero external internet dependencies.",
+      },
+      {
+        title: "Per-Persona Voice Cloning",
+        description: "Preserves the signature tone and vocal cadence of your brand ambassador across all multilingual language outputs.",
+      },
+      {
+        title: "Regional Accent & Dialect Adaptation",
+        description: "Supports nuanced regional accents, local pronunciation, and pitch modulation across all supported languages.",
+      },
+    ],
   },
-  {
-    icon: Cpu,
-    title: "100% On-Device & Offline STT / TTS",
-    description:
-      "All speech recognition and synthesis pipelines run locally on private GPU edge hardware with zero external internet dependencies.",
+  zh: {
+    badge: "29+ 种全球语言与神经语音引擎",
+    heading: "用每位顾客熟悉的母语自然对话交流。",
+    subheading: "部署即时识别并流畅口播 29+ 种全球语言的数字人形象，涵盖 7 种专业印度本土语言，具备极低响应延迟与逼真情感语调。",
+    gridTitle: "支持的多语言等级与地方方言",
+    gridSubtitle: "端侧本地语音识别（STT）与超逼真唇形对齐语音合成（TTS）",
+    badgeRealtime: "29+ 种语言实时交互",
+    features: [
+      {
+        title: "智能语言自动识别切换",
+        description: "瞬间识别对话者的发音语种并无缝切换应答语言，无需触控点击屏幕选择。",
+      },
+      {
+        title: "100% 端侧离线 STT / TTS",
+        description: "全部语音识别与语音合成链路在端侧本地私有 GPU 硬件上独立执行，完全不依赖公网连接。",
+      },
+      {
+        title: "零样本声音克隆引擎",
+        description: "在所有多语言输出中完美保留品牌代言人独特的音色特征、语调起伏与呼吸节奏。",
+      },
+      {
+        title: "区域口音与方言精细适配",
+        description: "支持微妙的地方口音、地道发音习惯以及语调高低调节，提供倍感亲切的母语对话体验。",
+      },
+    ],
   },
-  {
-    icon: Volume2,
-    title: "Per-Persona Voice Cloning",
-    description:
-      "Preserves the signature tone and vocal cadence of your brand ambassador across all multilingual language outputs.",
+  ru: {
+    badge: "Глобальный лингвистический интеллект",
+    heading: "Общайтесь естественно с клиентами по всему миру.",
+    subheading: "Развертывайте цифровых людей, которые мгновенно распознают и говорят на 29+ языках мира, включая диалекты, с минимальной задержкой и живыми интонациями.",
+    gridTitle: "Поддерживаемые языковые уровни и диалекты",
+    gridSubtitle: "Локальное распознавание речи (STT) и синхронный синтез губ (TTS)",
+    badgeRealtime: "29+ языков в реальном времени",
+    features: [
+      {
+        title: "Мгновенное автоопределение языка",
+        description: "Моментально распознает язык собеседника и переключает голосовой ответ без необходимости ручного выбора на экране.",
+      },
+      {
+        title: "100% автономный Edge STT / TTS",
+        description: "Все алгоритмы распознавания и синтеза речи работают локально на изолированном GPU без обращения к облаку.",
+      },
+      {
+        title: "Клонирование фирменного голоса",
+        description: "Сохраняет узнаваемый тембр и интонации вашего бренд-амбассадора на всех поддерживаемых языках.",
+      },
+      {
+        title: "Адаптация к региональным акцентам",
+        description: "Поддерживает тонкие диалекты, местное произношение и модуляцию высоты тона для максимальной естественности.",
+      },
+    ],
   },
-  {
-    icon: ShieldCheck,
-    title: "Regional Accent & Dialect Adaptation",
-    description:
-      "Supports nuanced regional accents, local pronunciation, and pitch modulation across all supported languages.",
+  es: {
+    badge: "Inteligencia lingüística global",
+    heading: "Hable con naturalidad a cada cliente en el mundo.",
+    subheading: "Despliegue embajadores humanos digitales que reconocen y hablan al instante más de 29 idiomas globales con baja latencia e inflexiones vocales auténticas.",
+    gridTitle: "Niveles de idiomas y dialectos compatibles",
+    gridSubtitle: "Reconocimiento de voz local (STT) y síntesis sincronizada con labios (TTS)",
+    badgeRealtime: "Más de 29 idiomas en tiempo real",
+    features: [
+      {
+        title: "Detección automática de idioma",
+        description: "Identifica de inmediato el idioma del interlocutor y cambia la respuesta vocal sin necesidad de pulsar la pantalla.",
+      },
+      {
+        title: "STT / TTS 100% local y sin internet",
+        description: "Todos los procesos de voz y síntesis se ejecutan en hardware GPU local privado sin conexión a la nube exterior.",
+      },
+      {
+        title: "Clonación de voz por avatar",
+        description: "Conserva el tono característico y la cadencia de su embajador de marca en todas las salidas multilingües.",
+      },
+      {
+        title: "Adaptación de acentos regionales",
+        description: "Admite acentos locales, pronunciación nativa y modulación de entonación en todos los idiomas.",
+      },
+    ],
   },
-];
+  fr: {
+    badge: "Intelligence linguistique mondiale",
+    heading: "Parlez naturellement à chaque client sur Terre.",
+    subheading: "Déployez des ambassadeurs virtuels capables d'identifier et de parler plus de 29 langues instantanément, avec une latence ultra-faible et des intonations naturelles.",
+    gridTitle: "Langues et dialectes pris en charge",
+    gridSubtitle: "Reconnaissance vocale sur l'appareil (STT) et synthèse labiale expressive (TTS)",
+    badgeRealtime: "29+ langues en temps réel",
+    features: [
+      {
+        title: "Détection automatique de la langue",
+        description: "Détecte immédiatement la langue parlée et adapte la réponse vocale sans manipulation sur l'écran tactile.",
+      },
+      {
+        title: "STT / TTS 100% local et hors-ligne",
+        description: "Tous les modèles vocaux s'exécutent en local sur GPU d'entreprise sans aucune dépendance à Internet.",
+      },
+      {
+        title: "Clonage vocal de marque",
+        description: "Préserve le timbre et la signature vocale de votre ambassadeur à travers toutes les langues parlées.",
+      },
+      {
+        title: "Adaptation aux accents régionaux",
+        description: "Prend en compte les nuances dialectales, les intonations et les particularités de prononciation locales.",
+      },
+    ],
+  },
+};
+
+const featureIcons = [Zap, Cpu, Volume2, ShieldCheck];
 
 export default function GlobalLanguagesSection() {
+  const pathname = usePathname();
+  const currentLocale: Locale = getLocaleFromPathname(pathname);
+  const t = LOCALIZED_LANG_CONTENT[currentLocale] || LOCALIZED_LANG_CONTENT.en;
+
   return (
     <section id="global-languages" className="relative overflow-hidden bg-[var(--lp-tile)] px-4 py-20 sm:px-6 md:py-28 text-[var(--lp-ink)]">
       <div className="relative mx-auto max-w-[1200px]">
@@ -77,20 +203,20 @@ export default function GlobalLanguagesSection() {
         <div className="mx-auto max-w-[44rem] text-center">
           <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-wider text-[var(--lp-accent-ink)]">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--lp-accent)]" />
-            Global Linguistic Intelligence
+            {t.badge}
           </span>
           <h2 className="mt-2 text-balance text-[34px] font-semibold leading-[1.06] tracking-[-0.04em] text-[var(--lp-ink)] sm:text-[44px]">
-            Speak naturally to every customer on Earth.
+            {t.heading}
           </h2>
           <p className="mt-4 text-[17px] leading-[1.6] text-[var(--lp-ink-2)]">
-            Deploy digital human ambassadors that instantly recognize and speak 29+ global languages, including 7 specialized Indian languages, with responsive low latency and authentic vocal inflections.
+            {t.subheading}
           </p>
         </div>
 
         {/* 4 FEATURE PILLARS */}
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {languageFeatures.map((feat) => {
-            const Icon = feat.icon;
+          {t.features.map((feat, idx) => {
+            const Icon = featureIcons[idx] || Zap;
             return (
               <motion.div
                 key={feat.title}
@@ -123,14 +249,14 @@ export default function GlobalLanguagesSection() {
           <div className="flex items-center justify-between pb-6 border-b border-[var(--lp-line)]">
             <div>
               <h3 className="text-[18px] font-semibold text-[var(--lp-ink)]">
-                Supported Language Tiers & Dialects
+                {t.gridTitle}
               </h3>
               <p className="text-[13px] text-[var(--lp-muted)] mt-0.5">
-                On-device speech recognition (STT) and expressive lip-synced synthesis (TTS)
+                {t.gridSubtitle}
               </p>
             </div>
             <span className="hidden sm:inline-flex rounded-full bg-[rgba(255,90,31,0.08)] px-3 py-1 text-xs font-semibold text-[var(--lp-accent-ink)]">
-              29+ Languages Real-Time
+              {t.badgeRealtime}
             </span>
           </div>
 

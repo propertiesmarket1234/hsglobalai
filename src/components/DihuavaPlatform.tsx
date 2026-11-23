@@ -3,11 +3,10 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 import Image from "next/image";
-import { UserCheck, FileText, Globe, Sparkles, ShoppingBag, Brain, ArrowRight, CheckCircle2 } from "lucide-react";
+import { UserCheck, FileText, Globe, ArrowRight, CheckCircle2 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { getDictionary } from "@/i18n/getDictionary";
-import { Locale, nonDefaultLocales, getLocalizedPath } from "@/i18n/config";
+import { Locale, getLocaleFromPathname, getLocalizedPath } from "@/i18n/config";
 
 interface HighlightItem {
   label: string;
@@ -19,75 +18,342 @@ interface CapabilityItem {
   title: string;
   subtitle: string;
   description: string;
-  icon: any;
   tags: string[];
   stat: string;
   highlights: HighlightItem[];
   linkUrl: string;
   linkText: string;
+  overlayBadge?: string;
+  overlaySubBadge?: string;
 }
+
+interface PlatformSectionData {
+  badge: string;
+  title: string;
+  subtitle: string;
+  platformCapLabel: string;
+  capabilities: Record<string, CapabilityItem>;
+}
+
+const LOCALIZED_PLATFORM: Record<Locale, PlatformSectionData> = {
+  en: {
+    badge: "Software Intelligence Layer",
+    title: "The brain behind the digital human workforce.",
+    subtitle:
+      "DIHUAVA is our proprietary on-premise AI platform powering autonomous avatars across interactive touchscreens, 3D hologram cabinets, and spatial displays.",
+    platformCapLabel: "Platform Capability",
+    capabilities: {
+      avatar: {
+        id: "avatar",
+        title: "Avatar Customization",
+        subtitle: "Hyper-Realistic Photorealistic 3D Personas",
+        description:
+          "Design bespoke digital humans tailored to your corporate brand. Customize facial features, uniform wardrobe, posture behavior, and corporate voice clone profiles with millisecond-accurate lip synchronization.",
+        tags: ["Photorealistic 3D Mesh", "Voice Reference Cloning", "Dynamic Lip Sync", "Brand Uniform Wardrobe"],
+        stat: "Real-Time Lip Sync",
+        linkUrl: "/products/ai-digital-human/avatar-customization",
+        linkText: "Explore Avatar Customization",
+        overlayBadge: "Real-Time Lip-Sync Engine",
+        overlaySubBadge: "60 FPS Neural Rendering",
+        highlights: [
+          { label: "Rendering", detail: "Real-time 60 FPS 4K on-premise rendering" },
+          { label: "Voice", detail: "Bespoke corporate voice cloning in 29+ global languages" },
+        ],
+      },
+      document: {
+        id: "document",
+        title: "Document Intelligence",
+        subtitle: "Air-Gapped Local Knowledge RAG",
+        description:
+          "Upload corporate SOP manuals, clinical medical guidelines, product catalogs, and compliance FAQs. The local AI engine indexes documents offline and answers visitor questions with 100% citation grounding.",
+        tags: ["Local PDF & Doc Indexing", "Zero Cloud Transmission", "Instant Document Search", "Strict Hallucination Guards"],
+        stat: "100% Air-Gapped",
+        linkUrl: "/products/ai-digital-human/document-intelligence",
+        linkText: "Explore Document Intelligence",
+        overlayBadge: "Air-Gapped Document RAG Engine",
+        highlights: [
+          { label: "Security", detail: "Zero data leaves the local physical edge workstation" },
+          { label: "Accuracy", detail: "Strict RAG grounding to approved company literature" },
+        ],
+      },
+      languages: {
+        id: "languages",
+        title: "Multilingual Engine",
+        subtitle: "29+ Global Languages",
+        description:
+          "Engage international shoppers and global tourists effortlessly. The platform detects the spoken language automatically and switches dialogue instantly without requiring manual touch input.",
+        tags: ["Auto Language Detection", "29+ Global Languages", "Native Accents", "Zero Lag TTS"],
+        stat: "29+ Global Languages",
+        linkUrl: "/products/ai-digital-human",
+        linkText: "Explore Multilingual Engine",
+        overlayBadge: "🌐 29+ Global Languages + 7 Indian Regional Models",
+        overlaySubBadge: "Neural Speech Synthesis",
+        highlights: [
+          { label: "Coverage", detail: "Major European, Asian, and Middle Eastern languages" },
+          { label: "Latency", detail: "Fluid on-device dialect switching" },
+        ],
+      },
+    },
+  },
+  zh: {
+    badge: "DIHUAVA 软件智能层",
+    title: "驱动企业数字化劳动力的智能大脑。",
+    subtitle:
+      "DIHUAVA 是我们的自主研发端侧 AI 平台，在交互式触摸屏、3D 全息舱和裸眼空间显示屏上驱动自主对话数字人。",
+    platformCapLabel: "平台核心能力",
+    capabilities: {
+      avatar: {
+        id: "avatar",
+        title: "数字人形象定制",
+        subtitle: "超写实逼真 3D 角色与数字分身",
+        description:
+          "为您的企业品牌定制专属数字人形象。量身打造面部五官轮廓、品牌制服着装、仪态举止以及毫秒级唇形对齐的专属品牌克隆声音。",
+        tags: ["超逼真 3D 渲染", "零样本声音克隆", "毫秒级唇形同步", "企业专属制服定制"],
+        stat: "端侧实时唇形同步",
+        linkUrl: "/products/ai-digital-human/avatar-customization",
+        linkText: "探索数字人定制详情",
+        overlayBadge: "实时唇形同步引擎",
+        overlaySubBadge: "60 FPS 神经网络渲染",
+        highlights: [
+          { label: "渲染帧率", detail: "端侧本地 60 FPS 4K 高画质实时渲染" },
+          { label: "专属声音", detail: "支持 29+ 种全球语言的企业级品牌声音克隆" },
+        ],
+      },
+      document: {
+        id: "document",
+        title: "文档智能知识库",
+        subtitle: "物理隔离本地文档 RAG 引擎",
+        description:
+          "上传企业标准作业程序 (SOP) 手册、临床医疗指南、商品目录与合规问答。端侧 AI 引擎完全离线建立索引，并基于权威文献生成 100% 来源溯源的精准回答。",
+        tags: ["本地 PDF/文档索引", "零云端数据泄露", "毫秒级即时检索", "严苛幻觉抑制机制"],
+        stat: "100% 物理隔离安全",
+        linkUrl: "/products/ai-digital-human/document-intelligence",
+        linkText: "探索文档智能 RAG 详情",
+        overlayBadge: "物理隔离文档 RAG 引擎",
+        highlights: [
+          { label: "数据安全", detail: "所有文档与问答均保留在本地物理工作站，绝不出境" },
+          { label: "准确度", detail: "严格对齐并溯源至企业官方审核通过的资料" },
+        ],
+      },
+      languages: {
+        id: "languages",
+        title: "全球多语言引擎",
+        subtitle: "29+ 种全球语言无缝交互",
+        description:
+          "轻松服务全球国际旅客与海内外客户。平台自动感知来访者所说语种，并在首句话即完成语音与方言切换，无需任何手动触控。",
+        tags: ["语种自动识别", "29+ 种全球语言", "地道母语口音", "低延迟端侧 TTS"],
+        stat: "29+ 种全球语言",
+        linkUrl: "/products/ai-digital-human",
+        linkText: "探索多语言引擎详情",
+        overlayBadge: "🌐 29+ 种全球语言 + 7 种印度区域语言模型",
+        overlaySubBadge: "端侧神经网络语音合成",
+        highlights: [
+          { label: "语种覆盖", detail: "涵盖欧美主要语系、亚太主流语种及中东主要语言" },
+          { label: "响应延迟", detail: "端侧本地秒级流式语音识别与合成切换" },
+        ],
+      },
+    },
+  },
+  ru: {
+    badge: "Программный интеллектуальный слой",
+    title: "Интеллектуальный мозг цифровой рабочей силы.",
+    subtitle:
+      "DIHUAVA — это наша собственная локальная платформа ИИ, управляющая автономными аватарами на сенсорных экранах, 3D голокубах и пространственных дисплеях.",
+    platformCapLabel: "Возможности платформы",
+    capabilities: {
+      avatar: {
+        id: "avatar",
+        title: "Кастомизация аватаров",
+        subtitle: "Фотореалистичные 3D персоны и аватары",
+        description:
+          "Создавайте цифровых людей в фирменном стиле вашего бренда. Настраивайте черты лица, корпоративную униформу, манеру поведения и клонируйте голос с идеальной синхронизацией губ.",
+        tags: ["Фотореалистичный 3D меш", "Клонирование голоса", "Синхронизация губ", "Корпоративная униформа"],
+        stat: "Синхронизация губ 60 FPS",
+        linkUrl: "/products/ai-digital-human/avatar-customization",
+        linkText: "Подробнее о кастомизации",
+        overlayBadge: "Движок синхронизации губ в реальном времени",
+        overlaySubBadge: "Нейрорендеринг 60 FPS",
+        highlights: [
+          { label: "Рендеринг", detail: "Локальный рендеринг 4K при 60 FPS на устройстве" },
+          { label: "Голос", detail: "Клонирование корпоративного голоса на 29+ языках" },
+        ],
+      },
+      document: {
+        id: "document",
+        title: "Интеллект документов (RAG)",
+        subtitle: "Автономная локальная база знаний RAG",
+        description:
+          "Загружайте корпоративные регламенты, медицинские протоколы, каталоги и FAQ. Локальный ИИ индексирует файлы офлайн и отвечает с точной ссылкой на первоисточник.",
+        tags: ["Локальная индексация PDF", "Без передачи в облако", "Мгновенный поиск", "Защита от галлюцинаций"],
+        stat: "100% Автономно",
+        linkUrl: "/products/ai-digital-human/document-intelligence",
+        linkText: "Подробнее о Document RAG",
+        overlayBadge: "Автономный RAG-движок документов",
+        highlights: [
+          { label: "Безопасность", detail: "Ни один байт данных не покидает локальное устройство" },
+          { label: "Точность", detail: "Строгая привязка ответов к утвержденным корпоративным файлам" },
+        ],
+      },
+      languages: {
+        id: "languages",
+        title: "Мультиязычный движок",
+        subtitle: "29+ мировых языков",
+        description:
+          "Легко общайтесь с международными клиентами и туристами. Платформа мгновенно распознает язык посетителя и переключает диалог на лету без ручного ввода.",
+        tags: ["Автоопределение языка", "29+ языков мира", "Нативные акценты", "Быстрый TTS"],
+        stat: "29+ Языков офлайн",
+        linkUrl: "/products/ai-digital-human",
+        linkText: "Подробнее о языковом движке",
+        overlayBadge: "🌐 29+ мировых языков + 7 индийских региональных",
+        overlaySubBadge: "Нейросинтез речи",
+        highlights: [
+          { label: "Покрытие", detail: "Основные европейские, азиатские и ближневосточные языки" },
+          { label: "Задержка", detail: "Плавное переключение диалектов на устройстве без облака" },
+        ],
+      },
+    },
+  },
+  es: {
+    badge: "Capa de Inteligencia de Software",
+    title: "El cerebro detrás de la fuerza laboral digital.",
+    subtitle:
+      "DIHUAVA es nuestra plataforma patentada de IA local que impulsa avatares autónomos en pantallas táctiles, cabinas holográficas 3D y pantallas espaciales.",
+    platformCapLabel: "Capacidad de la Plataforma",
+    capabilities: {
+      avatar: {
+        id: "avatar",
+        title: "Personalización de Avatares",
+        subtitle: "Personas 3D Fotorrealistas de Alta Fidelidad",
+        description:
+          "Diseñe humanos digitales adaptados a su marca corporativa. Personalice rasgos faciales, vestuario de uniforme, postura y clone perfiles de voz con sincronización labial milimétrica.",
+        tags: ["Malla 3D Fotorrealista", "Clonación de Voz", "Sincronización Labial", "Vestuario Corporativo"],
+        stat: "Sincronización Labial 60 FPS",
+        linkUrl: "/products/ai-digital-human/avatar-customization",
+        linkText: "Explorar Personalización de Avatar",
+        overlayBadge: "Motor de sincronización labial en tiempo real",
+        overlaySubBadge: "Renderizado neuronal a 60 FPS",
+        highlights: [
+          { label: "Renderizado", detail: "Renderizado 4K a 60 FPS en hardware local" },
+          { label: "Voz", detail: "Clonación de voz corporativa en más de 29 idiomas globales" },
+        ],
+      },
+      document: {
+        id: "document",
+        title: "Inteligencia Documental (RAG)",
+        subtitle: "RAG Local Aislado para Conocimiento Empresarial",
+        description:
+          "Suba manuales de procedimientos, guías médicas, catálogos y preguntas frecuentes. El motor de IA local indexa los documentos offline y responde con citas 100% verificadas.",
+        tags: ["Indexación Local de PDF", "Cero Transmisión a la Nube", "Búsqueda Instantánea", "Sin Alucinaciones"],
+        stat: "100% Aislado de la Red",
+        linkUrl: "/products/ai-digital-human/document-intelligence",
+        linkText: "Explorar Inteligencia Documental",
+        overlayBadge: "Motor RAG de Documentos Aislado",
+        highlights: [
+          { label: "Seguridad", detail: "Cero datos salen de la estación de trabajo física local" },
+          { label: "Precisión", detail: "Fundamentación estricta en la documentación corporativa aprobada" },
+        ],
+      },
+      languages: {
+        id: "languages",
+        title: "Motor Multilingüe",
+        subtitle: "Más de 29 Idiomas Globales",
+        description:
+          "Interactúe con clientes internacionales sin esfuerzo. La plataforma detecta automáticamente el idioma hablado y cambia el diálogo al instante sin necesidad de tocar la pantalla.",
+        tags: ["Detección Automática", "29+ Idiomas", "Acentos Nativos", "TTS de Baja Latencia"],
+        stat: "29+ Idiomas Offline",
+        linkUrl: "/products/ai-digital-human",
+        linkText: "Explorar Motor Multilingüe",
+        overlayBadge: "🌐 29+ Idiomas Globales + 7 Modelos Regionales de la India",
+        overlaySubBadge: "Síntesis Neural de Voz",
+        highlights: [
+          { label: "Cobertura", detail: "Principales idiomas europeos, asiáticos y de Oriente Medio" },
+          { label: "Latencia", detail: "Cambio fluido de dialectos directamente en el dispositivo" },
+        ],
+      },
+    },
+  },
+  fr: {
+    badge: "Couche d'Intelligence Logicielle",
+    title: "Le cerveau de la main-d'œuvre humaine digitale.",
+    subtitle:
+      "DIHUAVA est notre plateforme propriétaire d'IA locale alimentant des avatars autonomes sur bornes tactiles, vitrines holographiques 3D et écrans spatiaux.",
+    platformCapLabel: "Capacité de la Plateforme",
+    capabilities: {
+      avatar: {
+        id: "avatar",
+        title: "Personnalisation d'Avatar",
+        subtitle: "Personas 3D Photoréalistes Haut de Gamme",
+        description:
+          "Concevez des humains digitaux sur mesure pour votre marque. Personnalisez traits du visage, garde-robe d'entreprise, posture et clonage vocal avec synchronisation labiale en temps réel.",
+        tags: ["Maillage 3D Photoréaliste", "Clonage Vocal", "Synchronisation Labiale", "Tenue Professionnelle"],
+        stat: "Synchro Labiale 60 FPS",
+        linkUrl: "/products/ai-digital-human/avatar-customization",
+        linkText: "Découvrir la Personnalisation d'Avatar",
+        overlayBadge: "Moteur de synchronisation labiale en temps réel",
+        overlaySubBadge: "Rendu neuronal 60 FPS",
+        highlights: [
+          { label: "Rendu", detail: "Rendu 4K à 60 FPS en direct sur matériel local" },
+          { label: "Voix", detail: "Clonage vocal sur mesure dans plus de 29 langues mondiales" },
+        ],
+      },
+      document: {
+        id: "document",
+        title: "Intelligence Documentaire (RAG)",
+        subtitle: "RAG Local Déconnecté pour Base de Données Entreprise",
+        description:
+          "Téléversez manuels SOP, directives médicales, catalogues produits et FAQ. Le moteur d'IA local indexe les fichiers hors ligne et répond avec citation exacte à 100%.",
+        tags: ["Indexation Locale PDF", "Zéro Donnée dans le Cloud", "Recherche Immédiate", "Garde Anti-Hallucination"],
+        stat: "100% Déconnecté (Air-Gapped)",
+        linkUrl: "/products/ai-digital-human/document-intelligence",
+        linkText: "Découvrir l'Intelligence Documentaire",
+        overlayBadge: "Moteur RAG de Documents Déconnecté",
+        highlights: [
+          { label: "Sécurité", detail: "Aucune donnée ne quitte la station de travail physique locale" },
+          { label: "Précision", detail: "Ancrage strict sur la documentation validée par l'entreprise" },
+        ],
+      },
+      languages: {
+        id: "languages",
+        title: "Moteur Multilingue",
+        subtitle: "29+ Langues Mondiales",
+        description:
+          "Accueillez visiteurs et clients internationaux en toute fluidité. La plateforme détecte automatiquement la langue parlée et adapte la conversation sans intervention tactile.",
+        tags: ["Détection Automatique", "29+ Langues Mondiales", "Accents Natifs", "TTS Ultra-Réactif"],
+        stat: "29+ Langues Hors Ligne",
+        linkUrl: "/products/ai-digital-human",
+        linkText: "Découvrir le Moteur Multilingue",
+        overlayBadge: "🌐 29+ Langues Mondiales + 7 Langues Régionales Indiennes",
+        overlaySubBadge: "Synthèse Vocale Neuronale",
+        highlights: [
+          { label: "Couverture", detail: "Principales langues européennes, asiatiques et moyen-orientales" },
+          { label: "Latence", detail: "Basculement fluide des dialectes directement sur l'appareil" },
+        ],
+      },
+    },
+  },
+};
+
+const TAB_ICONS: Record<string, typeof UserCheck> = {
+  avatar: UserCheck,
+  document: FileText,
+  languages: Globe,
+};
 
 export default function DihuavaPlatform() {
   const pathname = usePathname();
-  const seg = pathname ? pathname.split("/")[1] : "";
-  const currentLocale: Locale = seg && (nonDefaultLocales as readonly string[]).includes(seg) ? (seg as Locale) : "en";
-  const dict = getDictionary(currentLocale);
-  const hp = dict.home.platform;
+  const currentLocale = getLocaleFromPathname(pathname);
+  const platData = LOCALIZED_PLATFORM[currentLocale] || LOCALIZED_PLATFORM.en;
   const lPath = (path: string) => getLocalizedPath(path, currentLocale);
 
-  const capabilities: CapabilityItem[] = [
-    {
-      id: "avatar",
-      title: "Avatar Customization",
-      subtitle: "Hyper-Realistic Photorealistic 3D Personas",
-      description:
-        "Design bespoke digital humans tailored to your corporate brand. Customize facial features, uniform wardrobe, posture behavior, and corporate voice clone profiles with millisecond-accurate lip synchronization.",
-      icon: UserCheck,
-      tags: ["Photorealistic 3D Mesh", "Voice Reference Cloning", "Dynamic Lip Sync", "Brand Uniform Wardrobe"],
-      stat: "Real-Time Lip Sync",
-      linkUrl: "/products/ai-digital-human/avatar-customization",
-      linkText: "Explore Avatar Customization",
-      highlights: [
-        { label: "Rendering", detail: "Real-time 60 FPS 4K on-premise rendering" },
-        { label: "Voice", detail: "Bespoke corporate voice cloning in 29+ global languages" },
-      ],
-    },
-    {
-      id: "document",
-      title: "Document Intelligence",
-      subtitle: "Air-Gapped Local Knowledge RAG",
-      description:
-        "Upload corporate SOP manuals, clinical medical guidelines, product catalogs, and compliance FAQs. The local AI engine indexes documents offline and answers visitor questions with 100% citation grounding.",
-      icon: FileText,
-      tags: ["Local PDF & Doc Indexing", "Zero Cloud Transmission", "Instant Document Search", "Strict Hallucination Guards"],
-      stat: "100% Air-Gapped",
-      linkUrl: "/products/ai-digital-human/document-intelligence",
-      linkText: "Explore Document Intelligence",
-      highlights: [
-        { label: "Security", detail: "Zero data leaves the local physical edge workstation" },
-        { label: "Accuracy", detail: "Strict RAG grounding to approved company literature" },
-      ],
-    },
-    {
-      id: "languages",
-      title: "Multilingual Engine",
-      subtitle: "29+ Global Languages",
-      description:
-        "Engage international shoppers and global tourists effortlessly. The platform detects the spoken language automatically and switches dialogue instantly without requiring manual touch input.",
-      icon: Globe,
-      tags: ["Auto Language Detection", "29+ Global Languages", "Native Accents", "Zero Lag TTS"],
-      stat: "29+ Global Languages",
-      linkUrl: "/products/ai-digital-human",
-      linkText: "Explore Multilingual Engine",
-      highlights: [
-        { label: "Coverage", detail: "Major European, Asian, and Middle Eastern languages" },
-        { label: "Latency", detail: "Fluid on-device dialect switching" },
-      ],
-    },
+  const capabilitiesList: CapabilityItem[] = [
+    platData.capabilities.avatar,
+    platData.capabilities.document,
+    platData.capabilities.languages,
   ];
 
   const [activeTab, setActiveTab] = useState<string>("avatar");
-  const activeCapability = capabilities.find((c) => c.id === activeTab) || capabilities[0];
+  const activeCapability = platData.capabilities[activeTab] || capabilitiesList[0];
+  const ActiveIcon = TAB_ICONS[activeCapability.id] || UserCheck;
 
   return (
     <section className="relative overflow-hidden bg-[var(--lp-bg)] px-4 py-20 sm:px-6 md:py-28 text-[var(--lp-ink)]">
@@ -96,13 +362,13 @@ export default function DihuavaPlatform() {
         <div className="mx-auto max-w-[44rem] text-center mb-16">
           <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-wider text-[var(--lp-accent-ink)]">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--lp-accent)]" />
-            Software Intelligence Layer
+            {platData.badge}
           </span>
           <h2 className="mt-2 text-balance text-[34px] font-semibold leading-[1.06] tracking-[-0.04em] text-[var(--lp-ink)] sm:text-[44px]">
-            The brain behind the digital human workforce.
+            {platData.title}
           </h2>
           <p className="mt-4 text-[17px] leading-[1.6] text-[var(--lp-ink-2)]">
-            DIHUAVA is our proprietary on-premise AI platform powering autonomous avatars across interactive touchscreens, 3D hologram cabinets, and spatial displays.
+            {platData.subtitle}
           </p>
         </div>
 
@@ -110,9 +376,9 @@ export default function DihuavaPlatform() {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
           {/* TABS SELECTOR (Left 5 Cols) */}
           <div className="flex flex-col gap-3 lg:col-span-5">
-            {capabilities.map((cap) => {
+            {capabilitiesList.map((cap) => {
               const isActive = cap.id === activeTab;
-              const Icon = cap.icon;
+              const Icon = TAB_ICONS[cap.id] || UserCheck;
               return (
                 <button
                   key={cap.id}
@@ -162,11 +428,11 @@ export default function DihuavaPlatform() {
               <div className="flex items-center justify-between border-b border-[var(--lp-line)] pb-6">
                 <div className="flex items-center gap-3">
                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--lp-line)] bg-[var(--lp-tile)] text-[var(--lp-accent)] shadow-xs">
-                    <activeCapability.icon className="w-6 h-6" strokeWidth={1.75} />
+                    <ActiveIcon className="w-6 h-6" strokeWidth={1.75} />
                   </span>
                   <div>
                     <span className="text-xs font-semibold uppercase tracking-wider text-[var(--lp-accent-ink)]">
-                      Platform Capability
+                      {platData.platformCapLabel}
                     </span>
                     <h3 className="text-2xl font-bold text-[var(--lp-ink)] sm:text-3xl">
                       {activeCapability.title}
@@ -199,24 +465,25 @@ export default function DihuavaPlatform() {
 
               {/* Active Tab Pictorial Graphic & Specs Display */}
               <div className="mt-8 relative overflow-hidden rounded-2xl border border-[var(--lp-line)] bg-[#0B1224] p-4 shadow-xl">
-                {/* Pictorial Visual Container depending on activeTab */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/10 bg-[#0B1224] group">
                   {activeCapability.id === "avatar" && (
                     <div className="relative h-full w-full flex items-center justify-center bg-gradient-to-br from-cyan-950/60 via-black to-slate-950">
                       <Image
                         src="/images/avatars/executive_lady.png"
-                        alt="AI Avatar Face Customization"
+                        alt={activeCapability.title}
                         fill
                         className="object-contain p-2 filter brightness-105 contrast-105 transition-transform duration-700 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/30" />
                       <div className="absolute top-3 left-3 z-10 rounded-full border border-cyan-400/50 bg-black/80 px-3 py-1 text-[11px] font-semibold text-cyan-300 backdrop-blur-md flex items-center gap-1.5 shadow-lg">
                         <span className="h-2 w-2 rounded-full bg-cyan-400 animate-ping" />
-                        <span>Real-Time Lip-Sync Engine</span>
+                        <span>{activeCapability.overlayBadge}</span>
                       </div>
-                      <div className="absolute bottom-3 right-3 z-10 rounded-full border border-emerald-500/40 bg-emerald-950/80 px-3 py-1 text-[11px] font-semibold text-emerald-300 backdrop-blur-md">
-                        60 FPS Neural Rendering
-                      </div>
+                      {activeCapability.overlaySubBadge && (
+                        <div className="absolute bottom-3 right-3 z-10 rounded-full border border-emerald-500/40 bg-emerald-950/80 px-3 py-1 text-[11px] font-semibold text-emerald-300 backdrop-blur-md">
+                          {activeCapability.overlaySubBadge}
+                        </div>
+                      )}
                     </div>
                   )}
 
@@ -224,31 +491,31 @@ export default function DihuavaPlatform() {
                     <div className="relative h-full w-full flex items-center justify-center bg-neutral-950">
                       <Image
                         src="/products/digital-humans/digital-human-dashboard.jpg"
-                        alt="On-Device Document Intelligence RAG Engine"
+                        alt={activeCapability.title}
                         fill
                         className="object-contain p-2 transition-transform duration-700 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/30" />
                       <div className="absolute top-3 left-3 z-10 rounded-full border border-cyan-400/50 bg-black/80 px-3 py-1 text-[11px] font-semibold text-cyan-300 backdrop-blur-md flex items-center gap-1.5 shadow-lg">
                         <span className="h-2 w-2 rounded-full bg-cyan-400 animate-pulse" />
-                        <span>Air-Gapped Document RAG Engine</span>
+                        <span>{activeCapability.overlayBadge}</span>
                       </div>
                     </div>
                   )}
 
-                  {activeCapability.id === "language" && (
+                  {activeCapability.id === "languages" && (
                     <div className="relative h-full w-full p-6 flex flex-col justify-between bg-gradient-to-br from-cyan-950/80 via-black to-blue-950">
                       <div className="flex items-center justify-between z-10">
                         <span className="text-xs text-cyan-300 font-bold uppercase tracking-wider">
-                          🌐 29+ Global Languages + 7 Indian Regional Models
+                          {activeCapability.overlayBadge}
                         </span>
                         <span className="rounded-full bg-cyan-500/20 px-2.5 py-0.5 text-[10px] font-medium text-cyan-300 border border-cyan-500/30">
-                          Neural Speech Synthesis
+                          {activeCapability.overlaySubBadge}
                         </span>
                       </div>
 
                       <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 my-auto z-10">
-                        {["English (US/UK)", "Spanish", "Arabic", "Mandarin", "Hindi (हिंदी)", "Telugu (తెలుగు)", "Tamil (தமிழ்)", "Bengali (বাংলা)"].map((lang) => (
+                        {["English (US/UK)", "Spanish (Español)", "Arabic (العربية)", "Mandarin (中文)", "Hindi (हिंदी)", "Russian (Русский)", "French (Français)", "German (Deutsch)"].map((lang) => (
                           <div key={lang} className="rounded-lg border border-cyan-500/30 bg-black/70 p-2 text-[11px] font-medium text-cyan-200 text-center backdrop-blur-md shadow-md">
                             {lang}
                           </div>
@@ -258,54 +525,6 @@ export default function DihuavaPlatform() {
                       <div className="flex items-center justify-between text-[11px] text-gray-400 z-10 border-t border-cyan-500/20 pt-2">
                         <span>Offline Acoustic Models</span>
                         <span className="text-cyan-400 font-semibold">Zero Internet Latency</span>
-                      </div>
-                    </div>
-                  )}
-
-                  {activeCapability.id === "persona" && (
-                    <div className="relative h-full w-full flex items-center justify-center bg-neutral-950">
-                      <Image
-                        src="/images/avatars/full_digital_human_presenter.png"
-                        alt="Corporate Persona Management"
-                        fill
-                        className="object-cover object-top filter brightness-105 contrast-105 transition-transform duration-700 group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/30" />
-                      <div className="absolute top-3 left-3 z-10 rounded-full border border-cyan-400/50 bg-black/80 px-3 py-1 text-[11px] font-semibold text-cyan-300 backdrop-blur-md flex items-center gap-1.5 shadow-lg">
-                        <span className="h-2 w-2 rounded-full bg-cyan-400 animate-ping" />
-                        <span>Corporate Persona Engine</span>
-                      </div>
-                    </div>
-                  )}
-
-                  {activeCapability.id === "catalog" && (
-                    <div className="relative h-full w-full flex items-center justify-center bg-neutral-950">
-                      <Image
-                        src="/images/use-cases/jewellery_hologram_kiosk.png"
-                        alt="AI Interactive Product Catalogue Kiosk"
-                        fill
-                        className="object-contain p-2 transition-transform duration-700 group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/30" />
-                      <div className="absolute top-3 left-3 z-10 rounded-full border border-cyan-400/50 bg-black/80 px-3 py-1 text-[11px] font-semibold text-cyan-300 backdrop-blur-md flex items-center gap-1.5 shadow-lg">
-                        <span className="h-2 w-2 rounded-full bg-cyan-400 animate-pulse" />
-                        <span>CSV-Driven AI Catalogue Kiosk</span>
-                      </div>
-                    </div>
-                  )}
-
-                  {activeCapability.id === "brain-clone" && (
-                    <div className="relative h-full w-full flex items-center justify-center bg-neutral-950">
-                      <Image
-                        src="/images/avatars/albert_einstein.png"
-                        alt="Brain Clone Digital Twin Engine"
-                        fill
-                        className="object-contain p-2 filter brightness-105 contrast-105 transition-transform duration-700 group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black/30" />
-                      <div className="absolute top-3 left-3 z-10 rounded-full border border-amber-400/50 bg-black/80 px-3 py-1 text-[11px] font-semibold text-amber-300 backdrop-blur-md flex items-center gap-1.5 shadow-lg">
-                        <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
-                        <span>Source-Grounded Personal Knowledge Engine</span>
                       </div>
                     </div>
                   )}

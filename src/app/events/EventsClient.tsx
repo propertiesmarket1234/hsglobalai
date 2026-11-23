@@ -8,7 +8,8 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CTA from "@/components/CTA";
 import { getDictionary } from "@/i18n/getDictionary";
-import { Locale, nonDefaultLocales } from "@/i18n/config";
+import { usePathname } from "next/navigation";
+import { Locale, getLocaleFromPathname } from "@/i18n/config";
 import { MapPin, Calendar, Camera, CheckCircle2, ArrowRight, Sparkles } from "lucide-react";
 
 // Featured Recent Events
@@ -125,12 +126,8 @@ export default function EventsClient() {
   const [selectedLedImageIndex, setSelectedLedImageIndex] = useState(0);
   const [activeTabIdx, setActiveTabIdx] = useState(0);
 
-  const pathname = typeof window !== "undefined" ? window.location.pathname : "";
-  const seg = pathname ? pathname.split("/")[1] : "";
-  const currentLocale: Locale =
-    seg && (nonDefaultLocales as readonly string[]).includes(seg)
-      ? (seg as Locale)
-      : "en";
+  const pathname = usePathname();
+  const currentLocale: Locale = getLocaleFromPathname(pathname);
   const dict = getDictionary(currentLocale);
   const ePage = (dict as any).eventsPage || {};
 
@@ -359,7 +356,7 @@ export default function EventsClient() {
                           <div className="mb-5 rounded-2xl border border-[var(--lp-line)] bg-[var(--lp-tile)] p-3">
                             <span className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-[var(--lp-ink)] mb-2 font-semibold">
                               <Camera className="h-3 w-3 text-[var(--lp-accent)]" />
-                              <span>Live Exhibition Gallery (Click to Inspect):</span>
+                              <span>{(event as any).galleryPrompt || ePage.galleryPrompt || "Live Exhibition Gallery (Click to Inspect):"}</span>
                             </span>
                             <div className="grid grid-cols-3 gap-2">
                               {event.gallery.map((gItem, gIdx) => (

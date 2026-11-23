@@ -9,7 +9,7 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { getDictionary } from "@/i18n/getDictionary";
-import { Locale, nonDefaultLocales, getLocalizedPath } from "@/i18n/config";
+import { Locale, getLocaleFromPathname, getLocalizedPath } from "@/i18n/config";
 
 import {
   Camera,
@@ -452,10 +452,46 @@ const enterpriseUseCases = [
 export default function DihuavaClient() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const pathname = usePathname();
-  const seg = pathname ? pathname.split("/")[1] : "";
-  const currentLocale: Locale = seg && (nonDefaultLocales as readonly string[]).includes(seg) ? (seg as Locale) : "en";
+  const currentLocale = getLocaleFromPathname(pathname);
   const dict = getDictionary(currentLocale);
+  const dPage = (dict as any).dihuavaPage || {};
   const lPath = (path: string) => getLocalizedPath(path, currentLocale);
+
+  const modulesList = (dPage.coreModules && dPage.coreModules.length > 0)
+    ? dPage.coreModules.map((m: any, i: number) => ({ ...coreModules[i], ...m, icon: coreModules[i]?.icon }))
+    : coreModules;
+
+  const pillarsList = (dPage.archPillars && dPage.archPillars.length > 0)
+    ? dPage.archPillars.map((p: any, i: number) => ({ ...architecturalPillars[i], ...p, icon: architecturalPillars[i]?.icon }))
+    : architecturalPillars;
+
+  const stepsList = (dPage.howItWorksSteps && dPage.howItWorksSteps.length > 0)
+    ? dPage.howItWorksSteps.map((s: any, i: number) => ({ ...howItWorksSteps[i], ...s }))
+    : howItWorksSteps;
+
+  const voiceList = (dPage.voiceCapabilities && dPage.voiceCapabilities.length > 0)
+    ? dPage.voiceCapabilities
+    : voiceCapabilities;
+
+  const personaList = (dPage.personaProfiles && dPage.personaProfiles.length > 0)
+    ? dPage.personaProfiles.map((p: any, i: number) => ({ ...personaProfiles[i], ...p, icon: personaProfiles[i]?.icon }))
+    : personaProfiles;
+
+  const customFeaturesList = (dPage.customPersonaFeatures && dPage.customPersonaFeatures.length > 0)
+    ? dPage.customPersonaFeatures
+    : customPersonaFeatures;
+
+  const comparisonList = (dPage.comparisonTable && dPage.comparisonTable.length > 0)
+    ? dPage.comparisonTable
+    : comparisonTable;
+
+  const specsList = (dPage.productSpecs && dPage.productSpecs.length > 0)
+    ? dPage.productSpecs
+    : productSpecs;
+
+  const faqsList = (dPage.faqs && dPage.faqs.length > 0)
+    ? dPage.faqs
+    : faqs;
 
   return (
     <main className="min-h-screen bg-[var(--lp-bg)] text-[var(--lp-ink)] selection:bg-[var(--lp-accent)] selection:text-white">
@@ -482,23 +518,36 @@ export default function DihuavaClient() {
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--lp-accent)]" />
                 </span>
                 <span className="text-[12px] font-semibold uppercase tracking-wider text-[var(--lp-ink-2)]">
-                  Flagship On-Premise AI Platform
+                  {dPage.heroBadge || "Flagship On-Premise AI Platform"}
                 </span>
               </div>
 
               <h1 className="text-balance text-[40px] font-semibold leading-[1.04] tracking-[-0.04em] text-[var(--lp-ink)] sm:text-[54px] lg:text-[64px]">
-                Offline AI Digital Human Software{" "}
-                <span className="text-[var(--lp-muted)]">
-                  &amp; On-Device Platform
-                </span>
+                {dPage.heroTitle ? (
+                  <>
+                    {dPage.heroTitle}{" "}
+                    <span className="text-[var(--lp-muted)]">
+                      {dPage.heroTitleHighlight}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    Offline AI Digital Human Software{" "}
+                    <span className="text-[var(--lp-muted)]">
+                      &amp; On-Device Platform
+                    </span>
+                  </>
+                )}
               </h1>
 
               <div className="mt-6 space-y-4 max-w-[60ch] text-[16px] leading-[1.7] text-[var(--lp-ink-2)] sm:text-[17px]">
                 <p>
-                  DIHUAVA is an offline digital human platform and on-device AI software system developed by HS Global AI. Operating 100% offline on-device by default—with optional network configurations for updates and centralized fleet management—it executes speech recognition, neural voice synthesis across 29+ global languages and 7 specialized Indian languages, and real-time 3D avatar lip-sync locally on venue hardware.
+                  {dPage.heroDescription ||
+                    "DIHUAVA is an offline digital human platform and on-device AI software system developed by HS Global AI. Operating 100% offline on-device by default—with optional network configurations for updates and centralized fleet management—it executes speech recognition, neural voice synthesis across 29+ global languages and 7 specialized Indian languages, and real-time 3D avatar lip-sync locally on venue hardware."}
                 </p>
                 <p>
-                  Organizations deploy DIHUAVA as standalone software on compatible Windows or Linux workstations—or paired with optional kiosks, hologram boxes, and spatial displays—to answer customer questions from approved local documents via RAG and deliver relevant product recommendations from synchronized CSV catalogs.
+                  {dPage.heroSubDescription ||
+                    "Organizations deploy DIHUAVA as standalone software on compatible Windows or Linux workstations—or paired with optional kiosks, hologram boxes, and spatial displays—to answer customer questions from approved local documents via RAG and deliver relevant product recommendations from synchronized CSV catalogs."}
                 </p>
               </div>
 
@@ -508,14 +557,14 @@ export default function DihuavaClient() {
                   href={lPath("/contact")}
                   className="group inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[var(--lp-ink)] px-6 text-sm sm:text-[15px] font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_1px_2px_rgba(17,17,19,0.24)] transition-all hover:bg-[#2A2A2F] active:scale-[0.98] cursor-pointer"
                 >
-                  <span>Request DIHUAVA Demo</span>
+                  <span>{dPage.heroCtaPrimary || "Request DIHUAVA Demo"}</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
                 <Link
                   href={lPath("/contact/download-center")}
                   className="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[var(--lp-line)] bg-white px-6 text-sm sm:text-[15px] font-semibold text-[var(--lp-ink)] shadow-xs transition-all hover:bg-[var(--lp-tile)] active:scale-[0.98] cursor-pointer"
                 >
-                  <span>Download Architecture PDF</span>
+                  <span>{dPage.heroCtaSecondary || "Download Architecture PDF"}</span>
                 </Link>
               </div>
 
@@ -639,22 +688,15 @@ export default function DihuavaClient() {
               On-Device AI Architecture
             </span>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-[var(--lp-ink)] md:text-4xl">
-              On-Device AI Digital Human Architecture and Offline Processing
+              {dPage.pillarsTitle || "On-Device AI Digital Human Architecture and Offline Processing"}
             </h2>
             <p className="mt-4 text-base text-[var(--lp-ink-2)]">
-              DIHUAVA is an on-device AI digital human platform engineered for offline enterprise deployment. Speech recognition, document retrieval (RAG), conversational LLM reasoning, voice synthesis, and 3D avatar rendering run locally on physical workstations—eliminating continuous cloud streaming dependencies during daily operations (explore our perspective on{" "}
-              <Link
-                href={lPath("/blog/why-100-offline-ai")}
-                className="text-[var(--lp-ink)] font-semibold underline decoration-[var(--lp-line)] underline-offset-4 hover:text-[var(--lp-accent)] transition-colors"
-              >
-                why 100% offline AI is the future of enterprise technology
-              </Link>
-              ), while optional network connectivity remains available for initial installation, software updates, centralized fleet oversight, or mobile QR sharing.
+              {dPage.pillarsSubtitle || "Industrial-grade edge computing & real-time graphics pipeline."}
             </p>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {architecturalPillars.map((pillar, idx) => {
+            {pillarsList.map((pillar: any, idx: number) => {
               const Icon = pillar.icon;
               return (
                 <div
@@ -687,15 +729,15 @@ export default function DihuavaClient() {
               Real-Time Conversational Flow
             </span>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-[var(--lp-ink)] md:text-4xl">
-              Real-Time Conversational Flow: From Speech Recognition to 3D Rendering
+              {dPage.howItWorksTitle || "Real-Time Conversational Flow: From Speech Recognition to 3D Rendering"}
             </h2>
             <p className="mt-4 text-base text-[var(--lp-ink-2)]">
-              An integrated local edge pipeline powering responsive, face-to-face avatar interactions without public cloud round-trips or third-party data transmission.
+              {dPage.howItWorksSubtitle || "From local data input to interactive hardware execution in 4 seamless steps."}
             </p>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {howItWorksSteps.map((item) => (
+            {stepsList.map((item: any) => (
               <div
                 key={item.step}
                 className="group flex flex-col justify-between rounded-[24px] border border-[var(--lp-line)] bg-[var(--lp-card)] p-6 shadow-[var(--lp-shadow-card)]"
@@ -738,15 +780,15 @@ export default function DihuavaClient() {
               Modular Software Capabilities
             </span>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-[var(--lp-ink)] md:text-4xl">
-              AI Digital Human Software Capabilities: Local RAG, Product Catalog &amp; 29+ Languages
+              {dPage.modulesTitle || "Modular Software Capabilities"}
             </h2>
             <p className="mt-4 text-base text-[var(--lp-ink-2)]">
-              Comprehensive capabilities for enterprise multilingual AI avatar software: on-device speech across 29+ global languages and 7 specialized Indian languages, document RAG, CSV-driven product recommendations, interactive selfie compositing, and live cartoon face tracking.
+              {dPage.modulesSubtitle || "7 integrated modules powering autonomous conversational avatars and interactive kiosks."}
             </p>
           </div>
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {coreModules.map((module, idx) => {
+            {modulesList.map((module: any, idx: number) => {
               const Icon = module.icon;
               const isLastFullRow = idx === coreModules.length - 1 && coreModules.length % 3 === 1;
               return (
@@ -780,7 +822,7 @@ export default function DihuavaClient() {
                     </div>
 
                     <div className={isLastFullRow ? "space-y-2 border-t border-[var(--lp-line)] pt-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8" : "mt-6 space-y-1.5 border-t border-[var(--lp-line)] pt-4"}>
-                      {module.highlights.map((h, i) => (
+                      {module.highlights.map((h: string, i: number) => (
                         <div key={i} className="flex items-center gap-2 text-xs text-[var(--lp-ink-2)]">
                           <CheckCircle2 className="h-3 w-3 text-[var(--lp-accent)] shrink-0" />
                           <span>{h}</span>
@@ -817,14 +859,14 @@ export default function DihuavaClient() {
                 Kiosks &amp; Interactive Spaces
               </span>
               <h2 className="mt-2 text-3xl font-bold tracking-tight text-[var(--lp-ink)] md:text-4xl">
-                AI Digital Human Software for Kiosks, Hologram Boxes, and Spatial Displays
+                {dPage.personaTitle || "Pre-Built Vertical Personas"}
               </h2>
               <p className="mt-4 text-base leading-relaxed text-[var(--lp-ink-2)]">
-                Deploy enterprise digital human software across high-traffic physical touchpoints—optimizing each AI digital human for freestanding touchscreen kiosks, <Link href={lPath("/products/holographic-display")} className="text-[var(--lp-ink)] font-semibold underline decoration-[var(--lp-line)] underline-offset-4 hover:text-[var(--lp-accent)] transition-colors">3D Hologram Boxes (55″–86″)</Link>, and <Link href={lPath("/products/spatial-display")} className="text-[var(--lp-ink)] font-semibold underline decoration-[var(--lp-line)] underline-offset-4 hover:text-[var(--lp-accent)] transition-colors">Glasses-Free Spatial Displays</Link> in <Link href={lPath("/industries/retail")} className="text-[var(--lp-ink)] font-medium underline decoration-[var(--lp-line)] underline-offset-4 hover:text-[var(--lp-accent)] transition-colors">smart retail</Link>, <Link href={lPath("/industries/healthcare")} className="text-[var(--lp-ink)] font-medium underline decoration-[var(--lp-line)] underline-offset-4 hover:text-[var(--lp-accent)] transition-colors">healthcare guidance</Link>, <Link href={lPath("/industries/banking")} className="text-[var(--lp-ink)] font-medium underline decoration-[var(--lp-line)] underline-offset-4 hover:text-[var(--lp-accent)] transition-colors">banking</Link>, and <Link href={lPath("/industries/corporate")} className="text-[var(--lp-ink)] font-medium underline decoration-[var(--lp-line)] underline-offset-4 hover:text-[var(--lp-accent)] transition-colors">corporate reception</Link>.
+                {dPage.personaSubtitle || "Zero-code vertical drop-in packages for retail, healthcare, banking, and corporate environments."}
               </p>
 
               <div className="mt-8 space-y-3">
-                {personaProfiles.map((p, idx) => {
+                {personaList.map((p: any, idx: number) => {
                   const Icon = p.icon;
                   return (
                     <div
@@ -850,11 +892,11 @@ export default function DihuavaClient() {
                   Tailored Brand Experience
                 </span>
                 <h3 className="mt-2 text-2xl font-bold text-[var(--lp-ink)]">
-                  Custom Enterprise Persona Package
+                  {dPage.customPersonaTitle || "Custom Enterprise Persona Package"}
                 </h3>
 
                 <div className="mt-6 space-y-3">
-                  {customPersonaFeatures.map((feature, i) => (
+                  {customFeaturesList.map((feature: any, i: number) => (
                     <div key={i} className="rounded-2xl border border-[var(--lp-line)] bg-[var(--lp-tile)] p-4">
                       <h4 className="text-sm font-semibold text-[var(--lp-ink)]">{feature.title}</h4>
                       <p className="mt-1 text-xs text-[var(--lp-muted)]">{feature.desc}</p>
@@ -994,10 +1036,10 @@ export default function DihuavaClient() {
           <div className="text-center mb-12">
             <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-wider text-[var(--lp-accent-ink)]">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--lp-accent)]" />
-              Platform Comparison
+              {dPage.comparisonTitle || "Platform Comparison"}
             </span>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-[var(--lp-ink)] md:text-4xl">
-              Offline AI Digital Human Platform vs. Cloud-Based Alternatives
+              {dPage.comparisonSubtitle || "Offline AI Digital Human Platform vs. Cloud-Based Alternatives"}
             </h2>
             <p className="mt-4 text-base text-[var(--lp-ink-2)] max-w-2xl mx-auto">
               Understand how local on-device processing compares with traditional cloud-dependent avatar services in privacy, network dependency, latency, and operational cost, as examined in our technical comparison on{" "}
@@ -1021,7 +1063,7 @@ export default function DihuavaClient() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--lp-line)]">
-                {comparisonTable.map((row, idx) => (
+                {comparisonList.map((row: any, idx: number) => (
                   <tr key={idx} className="hover:bg-[var(--lp-tile)]/50 transition-colors">
                     <td className="px-6 py-4 font-semibold text-[var(--lp-ink)]">{row.feature}</td>
                     <td className="px-6 py-4 font-semibold text-[var(--lp-ink)] bg-[rgba(255,90,31,0.06)]">
@@ -1045,19 +1087,16 @@ export default function DihuavaClient() {
           <div className="text-center mb-12">
             <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-wider text-[var(--lp-accent-ink)]">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--lp-accent)]" />
-              Deployment &amp; Hardware
+              Technical Specifications
             </span>
             <h2 className="mt-2 text-3xl font-bold tracking-tight text-[var(--lp-ink)] md:text-4xl">
-              Hardware and Deployment Requirements for DIHUAVA
+              {dPage.specsTitle || "Hardware and Deployment Requirements for DIHUAVA"}
             </h2>
-            <p className="mt-4 text-base text-[var(--lp-ink-2)] max-w-2xl mx-auto">
-              Engineering specifications for deploying the DIHUAVA offline AI digital human platform across enterprise physical environments.
-            </p>
           </div>
 
           <div className="overflow-hidden rounded-[24px] border border-[var(--lp-line)] bg-[var(--lp-card)] shadow-xs">
             <div className="divide-y divide-[var(--lp-line)]">
-              {productSpecs.map((spec) => (
+              {specsList.map((spec: any) => (
                 <div
                   key={spec.label}
                   className="grid grid-cols-1 gap-2 px-6 py-4 sm:grid-cols-3 sm:gap-4 hover:bg-[var(--lp-tile)]/40 transition-colors"
@@ -1081,15 +1120,15 @@ export default function DihuavaClient() {
           <div className="max-w-xl mb-12">
             <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-wider text-[var(--lp-accent-ink)]">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--lp-accent)]" />
-              Platform &amp; Buyer FAQs
+              FAQ
             </span>
             <h2 className="mt-2 text-3xl font-bold text-[var(--lp-ink)] md:text-4xl">
-              Frequently Asked Questions About DIHUAVA Offline Digital Human Software
+              {dPage.faqTitle || "Frequently Asked Questions About DIHUAVA"}
             </h2>
           </div>
 
           <div className="divide-y divide-[var(--lp-line)] border-y border-[var(--lp-line)]">
-            {faqs.map((faq, idx) => {
+            {faqsList.map((faq: any, idx: number) => {
               const isOpen = openFaq === idx;
               const questionId = `dihuava-faq-question-${idx}`;
               const answerId = `dihuava-faq-answer-${idx}`;

@@ -1,6 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { usePathname } from "next/navigation";
+import { getDictionary } from "@/i18n/getDictionary";
+import { Locale, getLocaleFromPathname } from "@/i18n/config";
 import {
   TrendingDown,
   TrendingUp,
@@ -13,74 +16,67 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-const impacts = [
+const impactIcons = [
+  { icon: TrendingDown, iconColor: "text-[var(--lp-accent)]" },
+  { icon: TrendingUp, iconColor: "text-[var(--lp-accent)]" },
+  { icon: Zap, iconColor: "text-[#16a34a]" },
+  { icon: Clock, iconColor: "text-[var(--lp-ink)]" },
+  { icon: Globe2, iconColor: "text-[var(--lp-ink)]" },
+  { icon: Star, iconColor: "text-[var(--lp-accent)]" },
+  { icon: ShieldCheck, iconColor: "text-[var(--lp-ink)]" },
+  { icon: Building2, iconColor: "text-[var(--lp-ink)]" },
+];
+
+const fallbackImpacts = [
   {
     title: "Reduced Operational Costs",
-    description:
-      "Automate repetitive customer inquiries and front-desk workflows, freeing human staff for high-value advisory tasks.",
-    icon: TrendingDown,
-    iconColor: "text-[var(--lp-accent)]",
+    description: "Automate repetitive customer inquiries and front-desk workflows, freeing human staff for high-value advisory tasks.",
     stat: "24/7 Inquiry Offloading",
   },
   {
     title: "Higher Customer Engagement",
-    description:
-      "Lifelike 3D Digital Human AI experiences capture visitor attention and simplify interactive catalog exploration.",
-    icon: TrendingUp,
-    iconColor: "text-[var(--lp-accent)]",
+    description: "Lifelike 3D Digital Human AI experiences capture visitor attention and simplify interactive catalog exploration.",
     stat: "Volumetric 3D Presence",
   },
   {
     title: "Instant Information Delivery",
-    description:
-      "Provide immediate, accurate responses to customer questions without queues or waiting for staff availability.",
-    icon: Zap,
-    iconColor: "text-[#16a34a]",
+    description: "Provide immediate, accurate responses to customer questions without queues or waiting for staff availability.",
     stat: "Low Latency",
   },
   {
     title: "24/7 Floor Availability",
-    description:
-      "Deliver consistent, high-quality customer assistance across all physical branches, kiosks, and operating hours.",
-    icon: Clock,
-    iconColor: "text-[var(--lp-ink)]",
+    description: "Deliver consistent, high-quality customer assistance across all physical branches, kiosks, and operating hours.",
     stat: "Zero Unattended Hours",
   },
   {
     title: "Multilingual Fluency",
-    description:
-      "Engage visitors in 29+ global languages and regional dialects with automatic voice detection and lip sync.",
-    icon: Globe2,
-    iconColor: "text-[var(--lp-ink)]",
+    description: "Engage visitors in 29+ global languages and regional dialects with automatic voice detection and lip sync.",
     stat: "29+ Global Languages",
   },
   {
     title: "Consistent Service Quality",
-    description:
-      "Deliver uniform, verified product and operational guidance across every kiosk shift without fatigue or script drift.",
-    icon: Star,
-    iconColor: "text-[var(--lp-accent)]",
+    description: "Deliver uniform, verified product and operational guidance across every kiosk shift without fatigue or script drift.",
     stat: "Factual Guardrail Verified",
   },
   {
     title: "Enterprise Air-Gapped Security",
-    description:
-      "Built for strict corporate security requirements with 100% on-premise local execution and zero external cloud data transmission.",
-    icon: ShieldCheck,
-    iconColor: "text-[var(--lp-ink)]",
+    description: "Built for strict corporate security requirements with 100% on-premise local execution and zero external cloud data transmission.",
     stat: "100% On-Premise",
   },
   {
     title: "Scalable Across Facilities",
-    description:
-      "Deploy and manage digital humans across hundreds of branch kiosks, hospitals, retail stores, and campuses effortlessly.",
-    icon: Building2,
-    iconColor: "text-[var(--lp-ink)]",
+    description: "Deploy and manage digital humans across hundreds of branch kiosks, hospitals, retail stores, and campuses effortlessly.",
     stat: "Unlimited Kiosks",
   },
 ];
 
 export default function IndustryImpact() {
+  const pathname = usePathname();
+  const currentLocale: Locale = getLocaleFromPathname(pathname);
+  const dict = getDictionary(currentLocale);
+  const imp = (dict as any).industryImpactComponent || {};
+  const items = imp.items || fallbackImpacts;
+
   return (
     <section className="px-4 py-16 sm:px-6 md:py-24 bg-[var(--lp-tile)]">
       <div className="mx-auto max-w-[1200px]">
@@ -88,23 +84,27 @@ export default function IndustryImpact() {
         <div className="mx-auto max-w-[44rem] text-center">
           <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-wider text-[var(--lp-accent-ink)]">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--lp-accent)]" />
-            Measurable Business Outcomes
+            {imp.badge || "Measurable Business Outcomes"}
           </span>
           <h2 className="mt-2 text-balance text-[34px] font-semibold leading-[1.06] tracking-[-0.04em] text-[var(--lp-ink)] sm:text-[44px]">
-            The strategic ROI of deploying AI digital humans.
+            {imp.headingPrefix || "The strategic ROI of deploying "}{" "}
+            <span className="text-[var(--lp-muted)]">
+              {imp.headingHighlight || "AI digital humans."}
+            </span>
           </h2>
           <p className="mt-4 text-[17px] leading-[1.6] text-[var(--lp-ink-2)]">
-            Proven commercial impact across physical retail, healthcare triage, high-security facilities, and large-scale public exhibitions.
+            {imp.subheading || "Proven commercial impact across physical retail, healthcare triage, high-security facilities, and large-scale public exhibitions."}
           </p>
         </div>
 
         {/* 8 IMPACT CARDS GRID */}
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {impacts.map((item, idx) => {
-            const Icon = item.icon;
+          {items.map((item: any, idx: number) => {
+            const meta = impactIcons[idx] || impactIcons[0];
+            const Icon = meta.icon;
             return (
               <motion.div
-                key={item.title}
+                key={item.title || idx}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -119,7 +119,7 @@ export default function IndustryImpact() {
                       transition={{ type: "spring", stiffness: 400, damping: 20 }}
                       className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--lp-tile)] border border-[var(--lp-line)] shadow-xs"
                     >
-                      <Icon className={`h-5 w-5 ${item.iconColor}`} strokeWidth={1.75} />
+                      <Icon className={`h-5 w-5 ${meta.iconColor}`} strokeWidth={1.75} />
                     </motion.div>
                     <span className="rounded-full bg-[rgba(255,90,31,0.08)] px-2.5 py-1 text-[11px] font-semibold text-[var(--lp-accent-ink)]">
                       {item.stat}

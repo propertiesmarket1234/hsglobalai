@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { getDictionary } from "@/i18n/getDictionary";
-import { Locale, nonDefaultLocales, getLocalizedPath } from "@/i18n/config";
+import { Locale, nonDefaultLocales, getLocalizedPath, getLocaleFromPathname } from "@/i18n/config";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CTA from "@/components/CTA";
@@ -151,6 +151,356 @@ export const FACILITY_LOCATIONS: FacilityLocation[] = [
   },
 ];
 
+const LOCALIZED_CONTACT: Record<Locale, {
+  heroBadge: string;
+  heroTitle: string;
+  heroTitleHighlight: string;
+  heroDescription: string;
+  tabContact: string;
+  tabDownloads: string;
+  presenceBadge: string;
+  officesTitle: string;
+  officesDescription: string;
+  hqBadge: string;
+  indiaBadge: string;
+  chinaBadge: string;
+  officialEmail: string;
+  website: string;
+  supportLine: string;
+  officeHours: string;
+  plusCode: string;
+  facilities: string;
+  facilitiesVal: string;
+  viewOnMap: string;
+  directions: string;
+  formBadge: string;
+  formTitle: string;
+  formSubtitle: string;
+  successTitle: string;
+  successDesc: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  company: string;
+  phone: string;
+  industry: string;
+  industries: {
+    retail: string;
+    healthcare: string;
+    defence: string;
+    events: string;
+    banking: string;
+    corporate: string;
+  };
+  objectives: string;
+  objectivesPlaceholder: string;
+  submitBtn: string;
+  submittingBtn: string;
+  facilityLocationsBadge: string;
+  openPin: string;
+  exactAddress: string;
+  openInMaps: string;
+  copyAddress: string;
+  addressCopied: string;
+  downloadBadge: string;
+  downloadTitle: string;
+  commercialBadge: string;
+  commercialTitle: string;
+  downloadPdf: string;
+  downloading: string;
+}> = {
+  en: {
+    heroBadge: "Enterprise Engagement & Engineering Pilots",
+    heroTitle: "Start your digital human journey with ",
+    heroTitleHighlight: "HS Global AI.",
+    heroDescription: "Connect with our solution engineers in Singapore Global HQ, India, or China to schedule an on-premise pilot, download technical datasheets, or discuss enterprise fleet pricing.",
+    tabContact: "Contact & Architecture Pilot",
+    tabDownloads: "Download Spec Sheets (PDF)",
+    presenceBadge: "Global Engineering Presence",
+    officesTitle: "Our Global Headquarters",
+    officesDescription: "HS Global AI serves clients globally with headquarters in Singapore, engineering development in India, and hardware R&D in China.",
+    hqBadge: "GLOBAL HEADQUARTERS",
+    indiaBadge: "INDIA ENGINEERING CENTER",
+    chinaBadge: "CHINA HARDWARE LAB",
+    officialEmail: "Official Email:",
+    website: "Website:",
+    supportLine: "Support Line:",
+    officeHours: "Office Hours:",
+    plusCode: "Plus Code:",
+    facilities: "Facilities:",
+    facilitiesVal: "Optical & Volumetric Display Assembly",
+    viewOnMap: "View On Map ↓",
+    directions: "Directions",
+    formBadge: "Direct Architecture Pilot",
+    formTitle: "Schedule a Consultation",
+    formSubtitle: "Tell us about your physical space, domain, or digital human requirements. Our solutions team responds within 24 hours.",
+    successTitle: "Inquiry Received",
+    successDesc: "Thank you for contacting HS Global AI. An enterprise deployment specialist will reach out shortly.",
+    firstName: "First Name *",
+    lastName: "Last Name *",
+    email: "Corporate Email *",
+    company: "Company / Organization *",
+    phone: "Phone Number",
+    industry: "Target Industry / Domain",
+    industries: {
+      retail: "Retail & Luxury Stores",
+      healthcare: "Hospitals & Healthcare Clinics",
+      defence: "Defence & High-Security Facilities",
+      events: "Events, Expos & Museums",
+      banking: "Banking & Financial Services",
+      corporate: "Corporate Lobbies & Headquarters",
+    },
+    objectives: "Project Objectives & Requirements *",
+    objectivesPlaceholder: "Describe your target deployment setting (e.g. 5 retail stores, 86'' hologram box in reception, air-gapped requirement)...",
+    submitBtn: "Submit Enterprise Pilot Request",
+    submittingBtn: "Submitting Pilot Request...",
+    facilityLocationsBadge: "Global Facility Locations",
+    openPin: "Open Exact Pin",
+    exactAddress: "Exact Company Address",
+    openInMaps: "Open Exact Location in Google Maps",
+    copyAddress: "Copy Full Address",
+    addressCopied: "Address Copied to Clipboard!",
+    downloadBadge: "Engineering Datasheets & Technical Specifications",
+    downloadTitle: "Official Hardware & Platform Literature",
+    commercialBadge: "DIHUAVA Brochures & Partner Templates",
+    commercialTitle: "Commercial & Integration Kits",
+    downloadPdf: "Download PDF",
+    downloading: "Downloading...",
+  },
+  zh: {
+    heroBadge: "企业合作与技术试点",
+    heroTitle: "开启您的数字人之旅，携手 ",
+    heroTitleHighlight: "HS Global AI。",
+    heroDescription: "与我们在新加坡全球总部、印度或中国的解决方案工程师取得联系，预约现场端侧试点、索取技术规格表或咨询企业批量部署方案。",
+    tabContact: "联系与架构试点",
+    tabDownloads: "下载规格表 (PDF)",
+    presenceBadge: "全球工程实力",
+    officesTitle: "我们的全球办事处",
+    officesDescription: "HS Global AI 在新加坡设立全球总部，在印度设立工程中心，在中国设立硬件研发实验室，为全球客户提供专业服务。",
+    hqBadge: "全球总部",
+    indiaBadge: "印度工程中心",
+    chinaBadge: "中国硬件实验室",
+    officialEmail: "官方邮箱:",
+    website: "官方网站:",
+    supportLine: "支持热线:",
+    officeHours: "工作时间:",
+    plusCode: "Google Plus Code:",
+    facilities: "设施与职能:",
+    facilitiesVal: "光学与全息显示制造中心",
+    viewOnMap: "在地图上查看 ↓",
+    directions: "路线导航",
+    formBadge: "直接技术咨询",
+    formTitle: "预约咨询与试点",
+    formSubtitle: "请描述您的应用场景、所属行业或数字人需求。我们的技术团队将在 24 小时内回复。",
+    successTitle: "咨询信息已提交",
+    successDesc: "感谢您联系 HS Global AI。企业部署专员将尽快与您沟通。",
+    firstName: "名字 *",
+    lastName: "姓氏 *",
+    email: "企业邮箱 *",
+    company: "公司 / 机构 *",
+    phone: "联系电话",
+    industry: "目标行业 / 领域",
+    industries: {
+      retail: "零售与奢品门店",
+      healthcare: "医院与医疗诊所",
+      defence: "国防与高安全级设施",
+      events: "会展、文旅与博物馆",
+      banking: "银行与金融服务",
+      corporate: "企业大堂与总部",
+    },
+    objectives: "项目目标与具体需求 *",
+    objectivesPlaceholder: "请描述您的目标部署环境（例如：5 家零售店、前台 86 英寸全息舱、端侧物理隔离要求）...",
+    submitBtn: "提交企业试点申请",
+    submittingBtn: "正在提交试点申请...",
+    facilityLocationsBadge: "全球设施与据点",
+    openPin: "查看精准坐标",
+    exactAddress: "详细办公地址",
+    openInMaps: "在 Google 地图打开位置",
+    copyAddress: "复制完整地址",
+    addressCopied: "地址已复制到剪贴板！",
+    downloadBadge: "工程规格书与技术参数",
+    downloadTitle: "官方硬件与平台文档",
+    commercialBadge: "DIHUAVA 手册与合作模版",
+    commercialTitle: "商业与系统集成套件",
+    downloadPdf: "下载 PDF",
+    downloading: "下载中...",
+  },
+  ru: {
+    heroBadge: "Корпоративное сотрудничество и пилотные проекты",
+    heroTitle: "Начните путь в мир ИИ-аватаров с ",
+    heroTitleHighlight: "HS Global AI.",
+    heroDescription: "Свяжитесь с нашими инженерами в штаб-квартире в Сингапуре, Индии или Китае, чтобы заказать локальную демонстрацию, скачать спецификации или обсудить корпоративное внедрение.",
+    tabContact: "Контакты и пилотный проект",
+    tabDownloads: "Скачать спецификации (PDF)",
+    presenceBadge: "Глобальное инженерное присутствие",
+    officesTitle: "Наши международные офисы",
+    officesDescription: "HS Global AI обслуживает корпоративных клиентов по всему миру со штаб-квартирой в Сингапуре, разработкой в Индии и аппаратными лабораториями в Китае.",
+    hqBadge: "ГЛОБАЛЬНАЯ ШТАБ-КВАРТИРА",
+    indiaBadge: "ИНЖЕНЕРНЫЙ ЦЕНТР В ИНДИИ",
+    chinaBadge: "АППАРАТНАЯ ЛАБОРАТОРИЯ В КИТАЕ",
+    officialEmail: "Официальный Email:",
+    website: "Веб-сайт:",
+    supportLine: "Линия поддержки:",
+    officeHours: "Часы работы:",
+    plusCode: "Код Plus Code:",
+    facilities: "Возможности:",
+    facilitiesVal: "Производство оптических и голографических систем",
+    viewOnMap: "Смотреть на карте ↓",
+    directions: "Маршрут",
+    formBadge: "Прямой пилотный проект",
+    formTitle: "Запланировать консультацию",
+    formSubtitle: "Расскажите нам о вашем пространстве, отрасли или требованиях к цифровым людям. Наша команда ответит в течение 24 часов.",
+    successTitle: "Запрос успешно принят",
+    successDesc: "Спасибо за обращение в HS Global AI. Специалист по корпоративному внедрению свяжется с вами в ближайшее время.",
+    firstName: "Имя *",
+    lastName: "Фамилия *",
+    email: "Корпоративный Email *",
+    company: "Компания / Организация *",
+    phone: "Номер телефона",
+    industry: "Целевая отрасль",
+    industries: {
+      retail: "Ритейл и магазины роскоши",
+      healthcare: "Больницы и медицинские центры",
+      defence: "Оборонные и режимные объекты",
+      events: "Выставки, форумы и музеи",
+      banking: "Банки и финансовые услуги",
+      corporate: "Корпоративные офисы и холлы",
+    },
+    objectives: "Цели и требования проекта *",
+    objectivesPlaceholder: "Опишите желаемое развертывание (например, 5 розничных магазинов, 86-дюймовый голографический бокс на ресепшн, автономный режим без облака)...",
+    submitBtn: "Отправить корпоративный запрос",
+    submittingBtn: "Отправка запроса...",
+    facilityLocationsBadge: "Глобальные локации и объекты",
+    openPin: "Открыть точную точку",
+    exactAddress: "Точный адрес офиса",
+    openInMaps: "Открыть в Google Maps",
+    copyAddress: "Скопировать полный адрес",
+    addressCopied: "Адрес скопирован в буфер обмена!",
+    downloadBadge: "Инженерные спецификации и технические данные",
+    downloadTitle: "Официальная документация по оборудованию и ПО",
+    commercialBadge: "Брошюры DIHUAVA и партнерские шаблоны",
+    commercialTitle: "Коммерческие и интеграционные комплекты",
+    downloadPdf: "Скачать PDF",
+    downloading: "Загрузка...",
+  },
+  es: {
+    heroBadge: "Compromiso empresarial y pilotos técnicos",
+    heroTitle: "Comience su viaje hacia humanos digitales con ",
+    heroTitleHighlight: "HS Global AI.",
+    heroDescription: "Conéctese con nuestros ingenieros de soluciones en Singapur, India o China para programar un piloto local, descargar fichas técnicas o consultar precios corporativos.",
+    tabContact: "Contacto y piloto arquitectónico",
+    tabDownloads: "Descargar fichas técnicas (PDF)",
+    presenceBadge: "Presencia global de ingeniería",
+    officesTitle: "Nuestras sedes internacionales",
+    officesDescription: "HS Global AI atiende a clientes globales con sede central en Singapur, centro de desarrollo en India y laboratorio de hardware en China.",
+    hqBadge: "SEDE GLOBAL",
+    indiaBadge: "CENTRO DE INGENIERÍA EN INDIA",
+    chinaBadge: "LABORATORIO DE HARDWARE EN CHINA",
+    officialEmail: "Correo oficial:",
+    website: "Sitio web:",
+    supportLine: "Línea de soporte:",
+    officeHours: "Horario de atención:",
+    plusCode: "Código Plus Code:",
+    facilities: "Instalaciones:",
+    facilitiesVal: "Ensamblaje óptico y de pantallas holográficas",
+    viewOnMap: "Ver en el mapa ↓",
+    directions: "Cómo llegar",
+    formBadge: "Piloto arquitectónico directo",
+    formTitle: "Solicitar una consulta",
+    formSubtitle: "Cuéntenos sobre su espacio físico, sector o requisitos de avatar interactivo. Nuestro equipo responderá en 24 horas.",
+    successTitle: "Consulta recibida",
+    successDesc: "Gracias por contactar a HS Global AI. Un especialista en implementación empresarial se comunicará con usted en breve.",
+    firstName: "Nombre *",
+    lastName: "Apellido *",
+    email: "Correo corporativo *",
+    company: "Empresa / Organización *",
+    phone: "Teléfono de contacto",
+    industry: "Sector / Industria objetivo",
+    industries: {
+      retail: "Tiendas minoristas y marcas de lujo",
+      healthcare: "Hospitales y clínicas de salud",
+      defence: "Defensa e instalaciones de alta seguridad",
+      events: "Exposiciones, ferias y museos",
+      banking: "Banca y servicios financieros",
+      corporate: "Vestíbulos y sedes corporativas",
+    },
+    objectives: "Objetivos y requisitos del proyecto *",
+    objectivesPlaceholder: "Describa su entorno de implementación (ej. 5 tiendas minoristas, caja holográfica de 86'' en recepción, modo sin conexión)...",
+    submitBtn: "Enviar solicitud empresarial",
+    submittingBtn: "Enviando solicitud...",
+    facilityLocationsBadge: "Ubicaciones de instalaciones globales",
+    openPin: "Abrir ubicación exacta",
+    exactAddress: "Dirección oficial",
+    openInMaps: "Abrir en Google Maps",
+    copyAddress: "Copiar dirección completa",
+    addressCopied: "¡Dirección copiada al portapapeles!",
+    downloadBadge: "Fichas técnicas y especificaciones de ingeniería",
+    downloadTitle: "Documentación oficial de hardware y plataforma",
+    commercialBadge: "Folletos DIHUAVA y plantillas para socios",
+    commercialTitle: "Kits comerciales y de integración",
+    downloadPdf: "Descargar PDF",
+    downloading: "Descargando...",
+  },
+  fr: {
+    heroBadge: "Engagement entreprise et projets pilotes",
+    heroTitle: "Démarrez votre transition vers les humains virtuels avec ",
+    heroTitleHighlight: "HS Global AI.",
+    heroDescription: "Contactez nos ingénieurs à Singapour, en Inde ou en Chine pour planifier un pilote sur site, télécharger les fiches techniques ou discuter de déploiements d'entreprise.",
+    tabContact: "Contact et pilote technique",
+    tabDownloads: "Fiches techniques (PDF)",
+    presenceBadge: "Présence mondiale en ingénierie",
+    officesTitle: "Nos bureaux internationaux",
+    officesDescription: "HS Global AI accompagne les entreprises du monde entier avec son siège à Singapour, son centre de développement en Inde et son laboratoire R&D en Chine.",
+    hqBadge: "SIÈGE MONDIAL",
+    indiaBadge: "CENTRE D'INGÉNIERIE EN INDE",
+    chinaBadge: "LABORATOIRE MATÉRIEL EN CHINE",
+    officialEmail: "E-mail officiel :",
+    website: "Site web :",
+    supportLine: "Ligne d'assistance :",
+    officeHours: "Heures d'ouverture :",
+    plusCode: "Code Plus Code :",
+    facilities: "Infrastructures :",
+    facilitiesVal: "Assemblage optique et d'affichages holographiques",
+    viewOnMap: "Voir sur la carte ↓",
+    directions: "Itinéraire",
+    formBadge: "Pilote direct d'architecture",
+    formTitle: "Planifier une consultation",
+    formSubtitle: "Décrivez votre espace physique, votre domaine ou vos besoins en avatars virtuels. Notre équipe répond sous 24 heures.",
+    successTitle: "Demande reçue",
+    successDesc: "Merci d'avoir contacté HS Global AI. Un spécialiste du déploiement entreprise prendra contact très prochainement.",
+    firstName: "Prénom *",
+    lastName: "Nom *",
+    email: "E-mail professionnel *",
+    company: "Entreprise / Organisation *",
+    phone: "Numéro de téléphone",
+    industry: "Secteur d'activité cible",
+    industries: {
+      retail: "Commerce de luxe et points de vente",
+      healthcare: "Hôpitaux et centres médicaux",
+      defence: "Défense et installations ultra-sécurisées",
+      events: "Salons, expositions et musées",
+      banking: "Banque et services financiers",
+      corporate: "Halls d'accueil et sièges d'entreprise",
+    },
+    objectives: "Objectifs et spécifications du projet *",
+    objectivesPlaceholder: "Décrivez votre déploiement cible (ex. 5 boutiques de vente, vitrine holographique 86'' à l'accueil, exigence 100% hors-ligne)...",
+    submitBtn: "Soumettre la demande de pilote",
+    submittingBtn: "Envoi de la demande...",
+    facilityLocationsBadge: "Sites et installations à travers le monde",
+    openPin: "Voir le point exact",
+    exactAddress: "Adresse précise de l'entreprise",
+    openInMaps: "Ouvrir dans Google Maps",
+    copyAddress: "Copier l'adresse complète",
+    addressCopied: "Adresse copiée dans le presse-papier !",
+    downloadBadge: "Fichas techniques et spécifications d'ingénierie",
+    downloadTitle: "Documentation officielle matériel et plateforme",
+    commercialBadge: "Brochures DIHUAVA et modèles partenaires",
+    commercialTitle: "Kits commerciaux et d'intégration",
+    downloadPdf: "Télécharger le PDF",
+    downloading: "Téléchargement...",
+  },
+};
+
 export default function ContactClient({
   defaultTab = "contact",
 }: {
@@ -195,10 +545,10 @@ export default function ContactClient({
   const [submitted, setSubmitted] = useState(false);
 
   const pathname = usePathname();
-  const seg = pathname ? pathname.split("/")[1] : "";
-  const currentLocale: Locale = seg && (nonDefaultLocales as readonly string[]).includes(seg) ? (seg as Locale) : "en";
+  const currentLocale: Locale = getLocaleFromPathname(pathname);
   const dict = getDictionary(currentLocale);
   const cPage = (dict as any).contactPage || {};
+  const t = LOCALIZED_CONTACT[currentLocale] || LOCALIZED_CONTACT.en;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -241,18 +591,18 @@ export default function ContactClient({
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--lp-accent)] opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--lp-accent)]" />
               </span>
-              {cPage.heroBadge || "Enterprise Engagement & Engineering Pilots"}
+              {t.heroBadge}
             </span>
 
             <h1 className="text-balance text-[40px] font-semibold leading-[1.04] tracking-[-0.04em] text-[var(--lp-ink)] sm:text-[54px] lg:text-[64px]">
-              Start your digital human journey with{" "}
+              {t.heroTitle}
               <span className="text-[var(--lp-muted)]">
-                HS Global AI.
+                {t.heroTitleHighlight}
               </span>
             </h1>
 
             <p className="mx-auto mt-5 max-w-2xl text-[16px] leading-[1.65] text-[var(--lp-ink-2)] sm:text-[18px]">
-              {cPage.heroDescription || "Connect with our solution engineers in Singapore Global HQ, India, or China to schedule an on-premise pilot, download technical datasheets, or discuss enterprise fleet pricing."}
+              {t.heroDescription}
             </p>
 
             {/* TAB SELECTOR BUTTONS */}
@@ -274,7 +624,7 @@ export default function ContactClient({
                 )}
                 <span className="relative z-10 flex items-center gap-2">
                   <Mail className="h-3.5 w-3.5 text-[var(--lp-accent)]" />
-                  <span>Contact &amp; Architecture Pilot</span>
+                  <span>{t.tabContact}</span>
                 </span>
               </button>
 
@@ -295,7 +645,7 @@ export default function ContactClient({
                 )}
                 <span className="relative z-10 flex items-center gap-2">
                   <Download className="h-3.5 w-3.5 text-[var(--lp-accent)]" />
-                  <span>Download Spec Sheets (PDF)</span>
+                  <span>{t.tabDownloads}</span>
                 </span>
               </button>
             </div>
@@ -314,13 +664,13 @@ export default function ContactClient({
                   <div>
                     <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-wider text-[var(--lp-accent-ink)]">
                       <span className="h-1.5 w-1.5 rounded-full bg-[var(--lp-accent)]" />
-                      Global Engineering Presence
+                      {t.presenceBadge}
                     </span>
                     <h2 className="mt-2 text-2xl font-bold tracking-tight text-[var(--lp-ink)] sm:text-3xl">
-                      {cPage.officesTitle || "Our Global Headquarters"}
+                      {t.officesTitle}
                     </h2>
                     <p className="mt-3 text-sm leading-relaxed text-[var(--lp-ink-2)]">
-                      {cPage.officesDescription || "HS Global AI serves clients globally with headquarters in Singapore, engineering development in India, and hardware R&D in China."}
+                      {t.officesDescription}
                     </p>
                   </div>
 
@@ -333,7 +683,7 @@ export default function ContactClient({
                     <div className="flex items-center justify-between">
                       <span className="inline-flex items-center gap-2 rounded-full bg-[rgba(255,90,31,0.08)] px-3 py-1 text-xs font-bold text-[var(--lp-accent-ink)]">
                         <Building2 className="h-3.5 w-3.5 text-[var(--lp-accent)]" />
-                        GLOBAL HEADQUARTERS
+                        {t.hqBadge}
                       </span>
                       <span className="text-xs font-medium text-[var(--lp-muted)]">SINGAPORE</span>
                     </div>
@@ -351,13 +701,13 @@ export default function ContactClient({
 
                     <div className="mt-4 space-y-2 border-t border-[var(--lp-line)] pt-3.5 text-xs">
                       <div className="flex items-center justify-between">
-                        <span className="font-medium text-[var(--lp-muted)]">Official Email:</span>
+                        <span className="font-medium text-[var(--lp-muted)]">{t.officialEmail}</span>
                         <a href="mailto:sales@hsglobalai.com" className="font-semibold text-[var(--lp-ink)] hover:text-[var(--lp-accent)]">
                           sales@hsglobalai.com
                         </a>
                       </div>
                       <div className="flex items-center justify-between">
-                        <span className="font-medium text-[var(--lp-muted)]">Website:</span>
+                        <span className="font-medium text-[var(--lp-muted)]">{t.website}</span>
                         <span className="font-semibold text-[var(--lp-ink)]">hsglobalai.com</span>
                       </div>
                     </div>
@@ -369,7 +719,7 @@ export default function ContactClient({
                         className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--lp-accent)] hover:text-[var(--lp-accent-ink)] transition-colors cursor-pointer"
                       >
                         <MapPin className="h-3.5 w-3.5" />
-                        <span>View On Map ↓</span>
+                        <span>{t.viewOnMap}</span>
                       </button>
                       <a
                         href="https://www.google.com/maps/search/?api=1&query=60+Paya+Lebar+Road,+%2307-54,+Paya+Lebar+Square,+Singapore+409051"
@@ -377,7 +727,7 @@ export default function ContactClient({
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 text-xs font-medium text-[var(--lp-muted)] hover:text-[var(--lp-ink)] transition-colors"
                       >
-                        <span>Directions</span>
+                        <span>{t.directions}</span>
                         <ArrowUpRight className="h-3 w-3" />
                       </a>
                     </div>
@@ -392,7 +742,7 @@ export default function ContactClient({
                     <div className="flex items-center justify-between">
                       <span className="inline-flex items-center gap-2 rounded-full bg-[var(--lp-tile)] px-3 py-1 text-xs font-bold text-[var(--lp-ink)]">
                         <Building2 className="h-3.5 w-3.5 text-[var(--lp-accent)]" />
-                        INDIA ENGINEERING CENTER
+                        {t.indiaBadge}
                       </span>
                       <span className="text-xs font-medium text-[var(--lp-muted)]">ANDHRA PRADESH</span>
                     </div>
@@ -418,17 +768,17 @@ export default function ContactClient({
 
                     <div className="mt-4 space-y-2 border-t border-[var(--lp-line)] pt-3.5 text-xs">
                       <div className="flex items-center justify-between">
-                        <span className="font-medium text-[var(--lp-muted)]">Support Line:</span>
+                        <span className="font-medium text-[var(--lp-muted)]">{t.supportLine}</span>
                         <a href="tel:+918464977333" className="font-semibold text-[var(--lp-ink)] hover:text-[var(--lp-accent)]">
                           +91 84649 77333
                         </a>
                       </div>
                       <div className="flex items-center justify-between">
-                        <span className="font-medium text-[var(--lp-muted)]">Office Hours:</span>
+                        <span className="font-medium text-[var(--lp-muted)]">{t.officeHours}</span>
                         <span className="text-[var(--lp-ink)]">Mon–Sat: 9:30 AM – 6:30 PM (IST)</span>
                       </div>
                       <div className="flex items-center justify-between">
-                        <span className="font-medium text-[var(--lp-muted)]">Plus Code:</span>
+                        <span className="font-medium text-[var(--lp-muted)]">{t.plusCode}</span>
                         <span className="text-[var(--lp-ink)]">GMHC+QC Kanuru</span>
                       </div>
                     </div>
@@ -440,7 +790,7 @@ export default function ContactClient({
                         className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--lp-accent)] hover:text-[var(--lp-accent-ink)] transition-colors cursor-pointer"
                       >
                         <MapPin className="h-3.5 w-3.5" />
-                        <span>View On Map ↓</span>
+                        <span>{t.viewOnMap}</span>
                       </button>
                       <a
                         href="https://www.google.com/maps/place/HS+GLOBAL+SG+PTE+LTD(INDIA)/@16.5294115,80.6710744,17z/data=!4m6!3m5!1s0x3a35e5b4fd9dfb2d:0xa85104746b554b94!8m2!3d16.5294115!4d80.6710744!16s%2Fg%2F11x82y6fb3"
@@ -448,7 +798,7 @@ export default function ContactClient({
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 text-xs font-medium text-[var(--lp-muted)] hover:text-[var(--lp-ink)] transition-colors"
                       >
-                        <span>Directions</span>
+                        <span>{t.directions}</span>
                         <ArrowUpRight className="h-3 w-3" />
                       </a>
                     </div>
@@ -463,7 +813,7 @@ export default function ContactClient({
                     <div className="flex items-center justify-between">
                       <span className="inline-flex items-center gap-2 rounded-full bg-[var(--lp-tile)] px-3 py-1 text-xs font-bold text-[var(--lp-ink)]">
                         <Building2 className="h-3.5 w-3.5 text-[var(--lp-accent)]" />
-                        CHINA HARDWARE LAB
+                        {t.chinaBadge}
                       </span>
                       <span className="text-xs font-medium text-[var(--lp-muted)]">SHENZHEN</span>
                     </div>
@@ -481,8 +831,8 @@ export default function ContactClient({
 
                     <div className="mt-4 border-t border-[var(--lp-line)] pt-3.5 text-xs">
                       <div className="flex items-center justify-between">
-                        <span className="font-medium text-[var(--lp-muted)]">Facilities:</span>
-                        <span className="text-[var(--lp-ink)]">Optical &amp; Volumetric Display Assembly</span>
+                        <span className="font-medium text-[var(--lp-muted)]">{t.facilities}</span>
+                        <span className="text-[var(--lp-ink)]">{t.facilitiesVal}</span>
                       </div>
                     </div>
 
@@ -493,7 +843,7 @@ export default function ContactClient({
                         className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--lp-accent)] hover:text-[var(--lp-accent-ink)] transition-colors cursor-pointer"
                       >
                         <MapPin className="h-3.5 w-3.5" />
-                        <span>View On Map ↓</span>
+                        <span>{t.viewOnMap}</span>
                       </button>
                       <a
                         href="https://www.google.com/maps/search/?api=1&query=Bao'an+District,+Shenzhen,+China"
@@ -501,7 +851,7 @@ export default function ContactClient({
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 text-xs font-medium text-[var(--lp-muted)] hover:text-[var(--lp-ink)] transition-colors"
                       >
-                        <span>Directions</span>
+                        <span>{t.directions}</span>
                         <ArrowUpRight className="h-3 w-3" />
                       </a>
                     </div>
@@ -514,13 +864,13 @@ export default function ContactClient({
                     <div className="mb-8">
                       <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-wider text-[var(--lp-accent-ink)]">
                         <span className="h-1.5 w-1.5 rounded-full bg-[var(--lp-accent)]" />
-                        Direct Architecture Pilot
+                        {t.formBadge}
                       </span>
                       <h2 className="mt-2 text-2xl font-bold tracking-tight text-[var(--lp-ink)] sm:text-3xl">
-                        Schedule a Consultation
+                        {t.formTitle}
                       </h2>
                       <p className="mt-2 text-sm leading-relaxed text-[var(--lp-ink-2)]">
-                        Tell us about your physical space, domain, or digital human requirements. Our solutions team responds within 24 hours.
+                        {t.formSubtitle}
                       </p>
                     </div>
 
@@ -530,10 +880,10 @@ export default function ContactClient({
                           <CheckCircle2 className="h-7 w-7" />
                         </div>
                         <h3 className="mt-4 text-xl font-bold text-[var(--lp-ink)]">
-                          Inquiry Received
+                          {t.successTitle}
                         </h3>
                         <p className="mt-2 text-sm text-[var(--lp-ink-2)]">
-                          Thank you for contacting HS Global AI. An enterprise deployment specialist will reach out shortly.
+                          {t.successDesc}
                         </p>
                       </div>
                     ) : (
@@ -541,7 +891,7 @@ export default function ContactClient({
                         <div className="grid gap-4 sm:grid-cols-2">
                           <div>
                             <label className="block text-xs font-semibold text-[var(--lp-ink)] uppercase tracking-wider mb-1.5">
-                              First Name *
+                              {t.firstName}
                             </label>
                             <input
                               required
@@ -555,7 +905,7 @@ export default function ContactClient({
 
                           <div>
                             <label className="block text-xs font-semibold text-[var(--lp-ink)] uppercase tracking-wider mb-1.5">
-                              Last Name *
+                              {t.lastName}
                             </label>
                             <input
                               required
@@ -571,7 +921,7 @@ export default function ContactClient({
                         <div className="grid gap-4 sm:grid-cols-2">
                           <div>
                             <label className="block text-xs font-semibold text-[var(--lp-ink)] uppercase tracking-wider mb-1.5">
-                              Corporate Email *
+                              {t.email}
                             </label>
                             <input
                               required
@@ -585,7 +935,7 @@ export default function ContactClient({
 
                           <div>
                             <label className="block text-xs font-semibold text-[var(--lp-ink)] uppercase tracking-wider mb-1.5">
-                              Company / Organization *
+                              {t.company}
                             </label>
                             <input
                               required
@@ -600,7 +950,7 @@ export default function ContactClient({
 
                         <div>
                           <label className="block text-xs font-semibold text-[var(--lp-ink)] uppercase tracking-wider mb-1.5">
-                            Phone Number
+                            {t.phone}
                           </label>
                           <div className="flex gap-2">
                             <select
@@ -626,32 +976,32 @@ export default function ContactClient({
 
                         <div>
                           <label className="block text-xs font-semibold text-[var(--lp-ink)] uppercase tracking-wider mb-1.5">
-                            Target Industry / Domain
+                            {t.industry}
                           </label>
                           <select
                             value={formData.industry}
                             onChange={(e) => setFormData({ ...formData, industry: e.target.value })}
                             className="w-full rounded-xl border border-[var(--lp-line)] bg-[var(--lp-tile)] px-4 py-3 text-sm text-[var(--lp-ink)] focus:border-[var(--lp-accent)] focus:outline-none"
                           >
-                            <option value="Retail">Retail &amp; Luxury Stores</option>
-                            <option value="Healthcare">Hospitals &amp; Healthcare Clinics</option>
-                            <option value="Defence">Defence &amp; High-Security Facilities</option>
-                            <option value="Events">Events, Expos &amp; Museums</option>
-                            <option value="Banking">Banking &amp; Financial Services</option>
-                            <option value="Corporate">Corporate Lobbies &amp; Headquarters</option>
+                            <option value="Retail">{t.industries.retail}</option>
+                            <option value="Healthcare">{t.industries.healthcare}</option>
+                            <option value="Defence">{t.industries.defence}</option>
+                            <option value="Events">{t.industries.events}</option>
+                            <option value="Banking">{t.industries.banking}</option>
+                            <option value="Corporate">{t.industries.corporate}</option>
                           </select>
                         </div>
 
                         <div>
                           <label className="block text-xs font-semibold text-[var(--lp-ink)] uppercase tracking-wider mb-1.5">
-                            Project Objectives &amp; Requirements *
+                            {t.objectives}
                           </label>
                           <textarea
                             required
                             rows={4}
                             value={formData.message}
                             onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                            placeholder="Describe your target deployment setting (e.g. 5 retail stores, 86'' hologram box in reception, air-gapped requirement)..."
+                            placeholder={t.objectivesPlaceholder}
                             className="w-full rounded-xl border border-[var(--lp-line)] bg-[var(--lp-tile)] px-4 py-3 text-sm text-[var(--lp-ink)] placeholder-[var(--lp-muted)] focus:border-[var(--lp-accent)] focus:outline-none"
                           />
                         </div>
@@ -662,10 +1012,10 @@ export default function ContactClient({
                           className="w-full inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[var(--lp-ink)] px-6 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_1px_2px_rgba(17,17,19,0.24)] transition-all hover:bg-[#2A2A2F] active:scale-[0.98] cursor-pointer disabled:opacity-50"
                         >
                           {isSubmitting ? (
-                            <span>Submitting Pilot Request...</span>
+                            <span>{t.submittingBtn}</span>
                           ) : (
                             <>
-                              <span>Submit Enterprise Pilot Request</span>
+                              <span>{t.submitBtn}</span>
                               <ArrowRight className="h-4 w-4" />
                             </>
                           )}
@@ -686,7 +1036,7 @@ export default function ContactClient({
                 <div>
                   <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-wider text-[var(--lp-accent-ink)]">
                     <span className="h-1.5 w-1.5 rounded-full bg-[var(--lp-accent)]" />
-                    Global Facility Locations
+                    {t.facilityLocationsBadge}
                   </span>
                   <h2 className="mt-2 text-2xl font-bold tracking-tight text-[var(--lp-ink)] sm:text-3xl">
                     {activeFacility.label}
@@ -717,7 +1067,7 @@ export default function ContactClient({
                     rel="noopener noreferrer"
                     className="inline-flex h-8 items-center justify-center gap-1.5 rounded-full border border-[var(--lp-line)] bg-[var(--lp-card)] px-4 text-xs font-semibold text-[var(--lp-ink)] hover:bg-[var(--lp-tile)] shadow-2xs transition-all active:scale-[0.98] cursor-pointer"
                   >
-                    <span>Get Directions</span>
+                    <span>{t.directions}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 </div>
@@ -746,7 +1096,7 @@ export default function ContactClient({
                       className="inline-flex items-center gap-1.5 rounded-full border border-[var(--lp-line)] bg-white/95 px-3 py-1.5 text-xs font-semibold text-[var(--lp-ink)] hover:text-[var(--lp-accent)] hover:border-[var(--lp-accent)] shadow-sm backdrop-blur-md transition-all active:scale-[0.98] cursor-pointer"
                     >
                       <MapPin className="h-3.5 w-3.5 text-[var(--lp-accent)]" />
-                      <span>Open Exact Pin</span>
+                      <span>{t.openPin}</span>
                       <ArrowUpRight className="h-3 w-3" />
                     </a>
                   </div>
@@ -802,7 +1152,7 @@ export default function ContactClient({
                         <MapPin className="h-4 w-4 text-[var(--lp-accent)] shrink-0 mt-0.5" />
                         <div>
                           <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--lp-muted)] block">
-                            Exact Company Address
+                            {t.exactAddress}
                           </span>
                           <p className="mt-1 text-sm font-semibold text-[var(--lp-ink)] leading-snug">
                             {activeFacility.address}
@@ -838,7 +1188,7 @@ export default function ContactClient({
                       )}
                       {activeFacility.phone && (
                         <div className="flex items-center justify-between py-1.5 border-b border-[var(--lp-line)]">
-                          <span className="text-[var(--lp-muted)] font-medium">Phone Desk:</span>
+                          <span className="text-[var(--lp-muted)] font-medium">{t.supportLine}</span>
                           <a
                             href={`tel:${activeFacility.phone}`}
                             className="font-semibold text-[var(--lp-ink)] hover:text-[var(--lp-accent)] transition-colors"
@@ -849,13 +1199,13 @@ export default function ContactClient({
                       )}
                       {activeFacility.hours && (
                         <div className="flex items-center justify-between py-1.5 border-b border-[var(--lp-line)]">
-                          <span className="text-[var(--lp-muted)] font-medium">Visiting Hours:</span>
+                          <span className="text-[var(--lp-muted)] font-medium">{t.officeHours}</span>
                           <span className="text-[var(--lp-ink)] font-semibold">{activeFacility.hours}</span>
                         </div>
                       )}
                       {activeFacility.facilitiesNote && (
                         <div className="flex items-center justify-between py-1.5 border-b border-[var(--lp-line)]">
-                          <span className="text-[var(--lp-muted)] font-medium">Lab Capability:</span>
+                          <span className="text-[var(--lp-muted)] font-medium">{t.facilities}</span>
                           <span className="text-[var(--lp-ink)] font-semibold">{activeFacility.facilitiesNote}</span>
                         </div>
                       )}
@@ -871,7 +1221,7 @@ export default function ContactClient({
                       className="flex items-center justify-center gap-2 w-full h-11 rounded-full bg-[var(--lp-ink)] text-white text-xs font-semibold hover:bg-[#2A2A2F] transition-all shadow-xs active:scale-[0.98] cursor-pointer"
                     >
                       <MapPin className="h-4 w-4 text-[var(--lp-accent)]" />
-                      <span>Open Exact Location in Google Maps</span>
+                      <span>{t.openInMaps}</span>
                       <ArrowUpRight className="h-4 w-4" />
                     </a>
 
@@ -883,12 +1233,12 @@ export default function ContactClient({
                       {copiedAddress ? (
                         <>
                           <Check className="h-3.5 w-3.5 text-emerald-600" />
-                          <span className="text-emerald-700 font-semibold">Address Copied to Clipboard!</span>
+                          <span className="text-emerald-700 font-semibold">{t.addressCopied}</span>
                         </>
                       ) : (
                         <>
                           <Copy className="h-3.5 w-3.5 text-[var(--lp-muted)]" />
-                          <span>Copy Full Address</span>
+                          <span>{t.copyAddress}</span>
                         </>
                       )}
                     </button>
@@ -908,10 +1258,10 @@ export default function ContactClient({
               <div className="text-center mb-10">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[rgba(255,90,31,0.08)] px-3.5 py-1 text-xs font-semibold text-[var(--lp-accent-ink)]">
                   <FileText className="h-3.5 w-3.5 text-[var(--lp-accent)]" />
-                  Engineering Datasheets &amp; Technical Specifications
+                  {t.downloadBadge}
                 </span>
                 <h2 className="mt-3 text-3xl font-bold tracking-tight text-[var(--lp-ink)]">
-                  Official Hardware &amp; Platform Literature
+                  {t.downloadTitle}
                 </h2>
               </div>
 
@@ -941,7 +1291,7 @@ export default function ContactClient({
                       className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[var(--lp-line)] bg-[var(--lp-tile)] px-5 text-xs font-semibold text-[var(--lp-ink)] hover:bg-[var(--lp-tile-2)] transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50"
                     >
                       <Download className="h-3.5 w-3.5 text-[var(--lp-accent)]" />
-                      <span>{downloadingTitle === item.title ? "Downloading..." : "Download PDF"}</span>
+                      <span>{downloadingTitle === item.title ? t.downloading : t.downloadPdf}</span>
                     </button>
                   </div>
                 ))}
@@ -952,10 +1302,10 @@ export default function ContactClient({
               <div className="text-center mb-10">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--lp-tile)] px-3.5 py-1 text-xs font-semibold text-[var(--lp-ink)]">
                   <Download className="h-3.5 w-3.5 text-[var(--lp-accent)]" />
-                  DIHUAVA Brochures &amp; Partner Templates
+                  {t.commercialBadge}
                 </span>
                 <h2 className="mt-3 text-2xl font-bold tracking-tight text-[var(--lp-ink)]">
-                  Commercial &amp; Integration Kits
+                  {t.commercialTitle}
                 </h2>
               </div>
 
@@ -980,7 +1330,7 @@ export default function ContactClient({
                       className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[var(--lp-line)] bg-[var(--lp-tile)] px-5 text-xs font-semibold text-[var(--lp-ink)] hover:bg-[var(--lp-tile-2)] transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50"
                     >
                       <Download className="h-3.5 w-3.5 text-[var(--lp-accent)]" />
-                      <span>{downloadingTitle === item.title ? "Downloading..." : "Download PDF"}</span>
+                      <span>{downloadingTitle === item.title ? t.downloading : t.downloadPdf}</span>
                     </button>
                   </div>
                 ))}
