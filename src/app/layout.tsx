@@ -161,6 +161,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const chatlingId = process.env.NEXT_PUBLIC_CHATLING_CHATBOT_ID || "";
+
   return (
     <html
       lang="en"
@@ -188,6 +190,22 @@ export default function RootLayout({
         }}
       />
 
+      {/* Chatling AI Chatbot Global Integration */}
+      <Script
+        id="chatling-config"
+        strategy="afterInteractive"
+        dangerouslySetInnerHTML={{
+          __html: `window.chtlConfig = { chatbotId: "${chatlingId}" };`,
+        }}
+      />
+      <Script
+        id="chtl-script"
+        type="text/javascript"
+        src="https://chatling.ai/js/embed.js"
+        strategy="afterInteractive"
+        data-id={chatlingId}
+      />
+
       <body className="min-h-full flex flex-col font-sans">
         <noscript>
           <iframe
@@ -200,7 +218,11 @@ export default function RootLayout({
 
         <ScrollProgressAndGlow />
         {children}
-        <ChatbotWidget />
+
+        {/* Existing custom DIHUAVA chatbot preserved as backup (set NEXT_PUBLIC_ENABLE_CUSTOM_CHATBOT=true to re-enable) */}
+        {process.env.NEXT_PUBLIC_ENABLE_CUSTOM_CHATBOT === "true" && (
+          <ChatbotWidget />
+        )}
       </body>
     </html>
   );
