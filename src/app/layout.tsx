@@ -161,7 +161,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const chatlingId = process.env.NEXT_PUBLIC_CHATLING_CHATBOT_ID || "";
+  const chatlingId = process.env.NEXT_PUBLIC_CHATLING_CHATBOT_ID || "7164847264";
 
   return (
     <html
