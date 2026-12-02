@@ -507,7 +507,7 @@ export default function LatestInsights() {
         {/* Section Header */}
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end mb-10 sm:mb-12">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-wider text-[var(--lp-accent-ink)]">
+            <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold uppercase tracking-wider text-[var(--lp-accent-ink)]">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--lp-accent)]" />
               {ins.badge}
             </span>
@@ -556,11 +556,11 @@ export default function LatestInsights() {
                       />
                     </div>
 
-                    <div className="mt-4 flex items-center justify-between gap-2 text-[13px] sm:text-[13.5px]">
-                      <span className="rounded-full border border-[var(--lp-line)] bg-[var(--lp-tile)] px-3 py-1 font-semibold text-[var(--lp-ink)] leading-[1.3]">
+                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[13.5px] sm:text-[14px]">
+                      <span className="rounded-full border border-[var(--lp-line)] bg-[var(--lp-tile)] px-3 py-1 font-semibold text-[var(--lp-ink)] leading-[1.35]">
                         {artLoc.category}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 text-[var(--lp-muted)] font-medium">
+                      <span className="inline-flex items-center gap-1.5 text-[var(--lp-muted)] font-medium leading-[1.35]">
                         <Clock className="w-3.5 h-3.5" />
                         {artLoc.readTime}
                       </span>
@@ -570,12 +570,12 @@ export default function LatestInsights() {
                       {artLoc.title}
                     </h3>
 
-                    <p className="mt-2.5 text-[14.5px] sm:text-[15.5px] leading-[1.55] text-[var(--lp-ink-2)] line-clamp-3">
+                    <p className="mt-3 text-[15px] sm:text-[16px] leading-[1.6] text-[var(--lp-ink-2)] line-clamp-3">
                       {artLoc.snippet}
                     </p>
                   </div>
 
-                  <div className="mt-5 pt-3.5 border-t border-[var(--lp-line)] flex items-center justify-between text-[13px] sm:text-[13.5px]">
+                  <div className="mt-5 pt-4 border-t border-[var(--lp-line)] flex items-center justify-between gap-2 text-[13.5px] sm:text-[14px]">
                     <span className="text-[var(--lp-muted)] font-medium">
                       #{artLoc.tag}
                     </span>
@@ -601,7 +601,7 @@ export default function LatestInsights() {
                 <h3 className="text-sm sm:text-base font-bold text-[var(--lp-ink)]">
                   {locEx.stripTitle}
                 </h3>
-                <p className="text-[13.5px] sm:text-[14px] text-[var(--lp-muted)] leading-[1.45]">
+                <p className="mt-0.5 text-[14px] sm:text-[14.5px] text-[var(--lp-muted)] leading-[1.5]">
                   {locEx.stripSubtitle}
                 </p>
               </div>
@@ -609,7 +609,7 @@ export default function LatestInsights() {
 
             <Link
               href={lPath("/events")}
-              className="group inline-flex h-8.5 items-center gap-1.5 px-4 rounded-full border border-[var(--lp-line)] bg-white text-[13px] font-semibold text-[var(--lp-ink)] hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)] transition-all self-start sm:self-auto shrink-0"
+              className="group inline-flex h-8.5 items-center gap-1.5 px-4 rounded-full border border-[var(--lp-line)] bg-white text-[13.5px] font-semibold text-[var(--lp-ink)] hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)] transition-all self-start sm:self-auto shrink-0"
             >
               <span>{locEx.stripBtn}</span>
               <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -631,8 +631,8 @@ export default function LatestInsights() {
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-3">
-                  <p className="text-[13px] sm:text-[13.5px] font-semibold text-white">{item.title}</p>
-                  <p className="text-[12.5px] sm:text-[13px] text-white/85 line-clamp-1">{item.caption}</p>
+                  <p className="text-[13.5px] sm:text-[14px] font-semibold text-white leading-[1.35]">{item.title}</p>
+                  <p className="text-[13px] sm:text-[13.5px] text-white/85 leading-[1.4] line-clamp-1">{item.caption}</p>
                 </div>
               </Link>
             ))}

@@ -628,7 +628,7 @@ export default function ChatbotVsAvatar() {
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--lp-card)] border border-[var(--lp-line)] shadow-xs mb-3.5">
               <span className="w-2 h-2 rounded-full bg-[var(--lp-accent)]" />
-              <span className="text-[11px] font-semibold tracking-wider text-[var(--lp-muted)] uppercase">
+              <span className="text-[12.5px] sm:text-[13px] font-semibold tracking-wider text-[var(--lp-muted)] uppercase">
                 {loc.badge}
               </span>
             </div>
@@ -643,7 +643,7 @@ export default function ChatbotVsAvatar() {
               return (
                 <span
                   key={label}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--lp-tile)] border border-[var(--lp-line)] px-3.5 py-1.5 text-[13px] sm:text-[13.5px] font-semibold text-[var(--lp-ink)]"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--lp-tile)] border border-[var(--lp-line)] px-3.5 py-1.5 text-[13.5px] sm:text-[14px] font-semibold text-[var(--lp-ink)]"
                 >
                   <Icon className="h-3.5 w-3.5 text-[var(--lp-accent)]" />
                   <span>{label}</span>
@@ -654,7 +654,7 @@ export default function ChatbotVsAvatar() {
         </div>
 
         {/* COMPACT COMPARISON MATRIX WITH CLEAR STATUS BADGES */}
-        <div className="flex items-center justify-between px-1 mb-2.5 sm:hidden text-[13px] text-[var(--lp-muted)]">
+        <div className="flex items-center justify-between px-1 mb-2.5 sm:hidden text-[13.5px] text-[var(--lp-muted)]">
           <span className="font-medium text-[var(--lp-ink-2)]">{loc.mobileBreakdown}</span>
           <span className="font-semibold text-[var(--lp-accent)]">{loc.swipeTable}</span>
         </div>
@@ -662,7 +662,7 @@ export default function ChatbotVsAvatar() {
         <div className="rounded-[24px] sm:rounded-[28px] bg-[var(--lp-tile)] p-2 sm:p-3 border border-[var(--lp-line)] shadow-[var(--lp-shadow-card)]">
           <div className="overflow-hidden rounded-[18px] sm:rounded-[22px] border border-[var(--lp-line)] bg-[var(--lp-card)]">
             <div className="overflow-x-auto scrollbar-none">
-              <table className="min-w-[760px] w-full border-collapse text-left text-[14px] sm:text-[15px]">
+              <table className="min-w-[820px] w-full border-collapse text-left text-[14px] sm:text-[15px]">
                 <thead>
                   <tr className="border-b border-[var(--lp-line)] bg-[var(--lp-tile)]">
                     <th className="p-4 sm:p-5 font-semibold text-[var(--lp-ink)] w-[25%]">
@@ -687,35 +687,35 @@ export default function ChatbotVsAvatar() {
                     <tr key={row.feature} className="hover:bg-[var(--lp-tile)]/40 transition-colors">
                       {/* DIMENSION */}
                       <td className="p-4 sm:p-5 align-top">
-                        <div className="text-[14.5px] sm:text-[15px] font-bold text-[var(--lp-ink)] leading-[1.4]">{row.feature}</div>
-                        <div className="text-[13.5px] sm:text-[14px] text-[var(--lp-muted)] leading-[1.48] mt-1">{row.featureSub}</div>
+                        <div className="text-[15px] font-bold text-[var(--lp-ink)] leading-[1.45]">{row.feature}</div>
+                        <div className="text-[14px] sm:text-[14.5px] text-[var(--lp-muted)] leading-[1.52] mt-1.5">{row.featureSub}</div>
                       </td>
 
                       {/* CHATBOT */}
                       <td className="p-4 sm:p-5 align-top">
-                        <span className="inline-flex items-center gap-1.5 rounded-md bg-amber-50 border border-amber-200/60 px-2.5 py-1 text-[13px] sm:text-[13.5px] font-semibold text-amber-800 mb-2 leading-[1.35]">
+                        <span className="inline-flex items-center gap-1.5 rounded-md bg-amber-50 border border-amber-200/60 px-2.5 py-1 text-[13.5px] sm:text-[14px] font-semibold text-amber-800 mb-2.5 leading-[1.35]">
                           <AlertTriangle className="h-3.5 w-3.5 text-amber-600 shrink-0" />
                           <span>{row.chatbot.tag}</span>
                         </span>
-                        <p className="text-[14px] sm:text-[14.5px] text-[var(--lp-ink-2)] leading-[1.5]">{row.chatbot.desc}</p>
+                        <p className="text-[14px] sm:text-[15px] text-[var(--lp-ink-2)] leading-[1.52]">{row.chatbot.desc}</p>
                       </td>
 
                       {/* MANUAL STAFF */}
                       <td className="p-4 sm:p-5 align-top">
-                        <span className="inline-flex items-center gap-1.5 rounded-md bg-gray-100 border border-gray-200 px-2.5 py-1 text-[13px] sm:text-[13.5px] font-semibold text-gray-700 mb-2 leading-[1.35]">
+                        <span className="inline-flex items-center gap-1.5 rounded-md bg-gray-100 border border-gray-200 px-2.5 py-1 text-[13.5px] sm:text-[14px] font-semibold text-gray-700 mb-2.5 leading-[1.35]">
                           <Clock className="h-3.5 w-3.5 text-gray-500 shrink-0" />
                           <span>{row.humanStaff.tag}</span>
                         </span>
-                        <p className="text-[14px] sm:text-[14.5px] text-[var(--lp-ink-2)] leading-[1.5]">{row.humanStaff.desc}</p>
+                        <p className="text-[14px] sm:text-[15px] text-[var(--lp-ink-2)] leading-[1.52]">{row.humanStaff.desc}</p>
                       </td>
 
                       {/* HS GLOBAL AI */}
                       <td className="p-4 sm:p-5 align-top bg-[rgba(255,90,31,0.04)] border-l border-[rgba(255,90,31,0.12)]">
-                        <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-[13px] sm:text-[14px] font-bold text-emerald-800 mb-2 shadow-2xs leading-[1.35]">
+                        <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-[13.5px] sm:text-[14px] font-bold text-emerald-800 mb-2.5 shadow-2xs leading-[1.35]">
                           <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
                           <span>{row.digitalHuman.tag}</span>
                         </span>
-                        <p className="text-[14px] sm:text-[15px] font-medium text-[var(--lp-ink)] leading-[1.5]">{row.digitalHuman.desc}</p>
+                        <p className="text-[14.5px] sm:text-[15px] font-medium text-[var(--lp-ink)] leading-[1.55]">{row.digitalHuman.desc}</p>
                       </td>
                     </tr>
                   ))}
