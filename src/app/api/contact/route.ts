@@ -2,21 +2,44 @@ import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-    const { name, email, countryCode = "+65", phone, company, industry = "Banking", message } = body;
+    let body: Record<string, unknown>;
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json(
+        { success: false, code: "INVALID_JSON", error: "Invalid request payload." },
+        { status: 400 }
+      );
+    }
+
+    const rawFirstName = typeof body.firstName === "string" ? body.firstName.trim() : "";
+    const rawLastName = typeof body.lastName === "string" ? body.lastName.trim() : "";
+    const rawName = typeof body.name === "string" ? body.name.trim() : "";
+    const name = rawName || `${rawFirstName} ${rawLastName}`.trim();
+    const email = typeof body.email === "string" ? body.email.trim() : "";
+    const countryCode = typeof body.countryCode === "string" && body.countryCode.trim() ? body.countryCode.trim() : "+65";
+    const phone = typeof body.phone === "string" ? body.phone.trim() : "";
+    const company = typeof body.company === "string" ? body.company.trim() : "";
+    const industry = typeof body.industry === "string" && body.industry.trim() ? body.industry.trim() : "Retail";
+    const message = typeof body.message === "string" ? body.message.trim() : "";
+    const requestedDocument = typeof body.requestedDocument === "string" ? body.requestedDocument.trim() : "";
 
     // Server-side input validation
-    if (!name || !name.trim()) {
-      return NextResponse.json({ success: false, error: "Full Name is required." }, { status: 400 });
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!name || name.length < 2) {
+      return NextResponse.json({ success: false, code: "VALIDATION_ERROR", error: "Full Name is required." }, { status: 400 });
     }
-    if (!email || !email.trim() || !email.includes("@")) {
-      return NextResponse.json({ success: false, error: "A valid business email address is required." }, { status: 400 });
+    if (!email || !emailRegex.test(email)) {
+      return NextResponse.json({ success: false, code: "VALIDATION_ERROR", error: "A valid corporate email address is required." }, { status: 400 });
     }
-    if (!phone || !phone.trim()) {
-      return NextResponse.json({ success: false, error: "Phone number is required." }, { status: 400 });
+    if (!company) {
+      return NextResponse.json({ success: false, code: "VALIDATION_ERROR", error: "Company / Organization is required." }, { status: 400 });
     }
-    if (!message || !message.trim()) {
-      return NextResponse.json({ success: false, error: "Message / project details are required." }, { status: 400 });
+    if (phone && phone.replace(/\D/g, "").length < 6) {
+      return NextResponse.json({ success: false, code: "VALIDATION_ERROR", error: "Please enter a valid phone number." }, { status: 400 });
+    }
+    if (!message || message.length < 10) {
+      return NextResponse.json({ success: false, code: "VALIDATION_ERROR", error: "Please provide project objectives or inquiry details (at least 10 characters)." }, { status: 400 });
     }
 
     // Read environment variables (supports TENANT_ID / AZURE_TENANT_ID, CLIENT_ID / AZURE_CLIENT_ID, etc.)
@@ -35,14 +58,15 @@ export async function POST(request: Request) {
       val.includes("here");
 
     if (isPlaceholder(tenantId) || isPlaceholder(clientId) || isPlaceholder(clientSecret)) {
-      console.warn("[Contact API] Microsoft Graph credentials missing or unconfigured in .env.local");
+      console.warn("[Contact API] Microsoft Graph credentials missing or unconfigured (TENANT_ID, CLIENT_ID, CLIENT_SECRET).");
       return NextResponse.json(
         {
           success: false,
+          code: "EMAIL_NOT_CONFIGURED",
           error:
-            "Email service is not yet fully configured. Please set TENANT_ID, CLIENT_ID, and CLIENT_SECRET in .env.local.",
+            "Our automated inquiry email service is temporarily unavailable. Please email sales@hsglobalai.com directly so our team can assist you right away.",
         },
-        { status: 500 }
+        { status: 503 }
       );
     }
 
@@ -68,14 +92,15 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           success: false,
-          error: `Authentication with Microsoft Graph failed: ${tokenData.error_description || tokenData.error || "Invalid client credentials."}`,
+          code: "EMAIL_AUTH_FAILED",
+          error: "Unable to authenticate with our email delivery service. Please email sales@hsglobalai.com directly or try again shortly.",
         },
-        { status: 500 }
+        { status: 502 }
       );
     }
 
     const accessToken = tokenData.access_token;
-    const fullPhone = `${countryCode} ${phone}`;
+    const fullPhone = phone ? `${countryCode} ${phone}` : "Not provided";
     const timestamp = new Date().toLocaleString("en-US", { timeZone: "Asia/Singapore" });
 
     // HTML Email layout with HS Global AI branding
@@ -130,6 +155,14 @@ export async function POST(request: Request) {
                   <td class="field-label">Industry</td>
                   <td class="field-value">${escapeHtml(industry)}</td>
                 </tr>
+                ${
+                  requestedDocument
+                    ? `<tr>
+                  <td class="field-label">Requested Document</td>
+                  <td class="field-value">${escapeHtml(requestedDocument)}</td>
+                </tr>`
+                    : ""
+                }
                 <tr>
                   <td class="field-label">Submission Time</td>
                   <td class="field-value">${escapeHtml(timestamp)} (SGT)</td>
@@ -152,9 +185,10 @@ export async function POST(request: Request) {
     // 2. Dispatch Email via Microsoft Graph API sendMail Endpoint
     const sendMailEndpoint = `https://graph.microsoft.com/v1.0/users/${encodeURIComponent(senderEmail)}/sendMail`;
 
+    const subjectPrefix = requestedDocument ? "[Document Request]" : "[Website Inquiry]";
     const sendMailPayload = {
       message: {
-        subject: `[Website Inquiry] New Lead: ${name} (${company || industry})`,
+        subject: `${subjectPrefix} New Lead: ${name} (${company || industry})`,
         body: {
           contentType: "HTML",
           content: htmlContent,

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { getDictionary } from "@/i18n/getDictionary";
@@ -24,6 +24,9 @@ import {
   Copy,
   Check,
   Navigation,
+  AlertCircle,
+  Loader2,
+  X,
 } from "lucide-react";
 
 export interface SheetItem {
@@ -208,6 +211,11 @@ const LOCALIZED_CONTACT: Record<Locale, {
   commercialTitle: string;
   downloadPdf: string;
   downloading: string;
+  requestPdfByEmail: string;
+  emailDeliveryBadge: string;
+  directPdfBadge: string;
+  submitAnother: string;
+  requestingDocLabel: string;
 }> = {
   en: {
     heroBadge: "Enterprise Engagement & Engineering Pilots",
@@ -266,6 +274,11 @@ const LOCALIZED_CONTACT: Record<Locale, {
     commercialTitle: "Commercial & Integration Kits",
     downloadPdf: "Download PDF",
     downloading: "Downloading...",
+    requestPdfByEmail: "Request PDF by Email",
+    emailDeliveryBadge: "Sent via Email",
+    directPdfBadge: "Direct PDF",
+    submitAnother: "Submit Another Inquiry",
+    requestingDocLabel: "Requesting specification document:",
   },
   zh: {
     heroBadge: "企业合作与技术试点",
@@ -324,6 +337,11 @@ const LOCALIZED_CONTACT: Record<Locale, {
     commercialTitle: "商业与系统集成套件",
     downloadPdf: "下载 PDF",
     downloading: "下载中...",
+    requestPdfByEmail: "通过邮件获取 PDF",
+    emailDeliveryBadge: "邮件发送",
+    directPdfBadge: "直接下载 PDF",
+    submitAnother: "提交另一条咨询",
+    requestingDocLabel: "正在索取技术文档：",
   },
   ru: {
     heroBadge: "Корпоративное сотрудничество и пилотные проекты",
@@ -382,6 +400,11 @@ const LOCALIZED_CONTACT: Record<Locale, {
     commercialTitle: "Коммерческие и интеграционные комплекты",
     downloadPdf: "Скачать PDF",
     downloading: "Загрузка...",
+    requestPdfByEmail: "Запросить PDF по Email",
+    emailDeliveryBadge: "Отправка на Email",
+    directPdfBadge: "Прямой PDF",
+    submitAnother: "Отправить еще один запрос",
+    requestingDocLabel: "Запрашиваемый документ:",
   },
   es: {
     heroBadge: "Compromiso empresarial y pilotos técnicos",
@@ -440,6 +463,11 @@ const LOCALIZED_CONTACT: Record<Locale, {
     commercialTitle: "Kits comerciales y de integración",
     downloadPdf: "Descargar PDF",
     downloading: "Descargando...",
+    requestPdfByEmail: "Solicitar PDF por correo",
+    emailDeliveryBadge: "Envío por correo",
+    directPdfBadge: "PDF directo",
+    submitAnother: "Enviar otra consulta",
+    requestingDocLabel: "Documento técnico solicitado:",
   },
   fr: {
     heroBadge: "Engagement entreprise et projets pilotes",
@@ -498,21 +526,28 @@ const LOCALIZED_CONTACT: Record<Locale, {
     commercialTitle: "Kits commerciaux et d'intégration",
     downloadPdf: "Télécharger le PDF",
     downloading: "Téléchargement...",
+    requestPdfByEmail: "Recevoir le PDF par e-mail",
+    emailDeliveryBadge: "Envoi par e-mail",
+    directPdfBadge: "PDF direct",
+    submitAnother: "Envoyer une autre demande",
+    requestingDocLabel: "Document technique demandé :",
   },
 };
 
 export default function ContactClient({
   defaultTab = "contact",
+  availablePdfFilenames = [],
 }: {
   defaultTab?: "contact" | "downloads";
+  availablePdfFilenames?: string[];
 } = {}) {
   const [activeTab, setActiveTab] = useState<"contact" | "downloads">(defaultTab);
   const [activeLocationMap, setActiveLocationMap] = useState<"singapore" | "india" | "china">("singapore");
   const [selectedCountryCode, setSelectedCountryCode] = useState("+65");
-  const [isCountryDropdownOpen, setIsCountryDropdownOpen] = useState(false);
-  const [downloadingTitle, setDownloadingTitle] = useState<string | null>(null);
   const [copiedAddress, setCopiedAddress] = useState(false);
+  const [requestedDocument, setRequestedDocument] = useState<string | null>(null);
 
+  const availablePdfSet = new Set(availablePdfFilenames);
   const activeFacility = FACILITY_LOCATIONS.find((f) => f.id === activeLocationMap) || FACILITY_LOCATIONS[0];
 
   const handleSelectAndScrollLocation = (locId: "singapore" | "india" | "china") => {
@@ -531,7 +566,7 @@ export default function ContactClient({
     }
   };
 
-  const [formData, setFormData] = useState({
+  const initialFormState = {
     firstName: "",
     lastName: "",
     email: "",
@@ -539,39 +574,154 @@ export default function ContactClient({
     phone: "",
     industry: "Retail",
     message: "",
-  });
+  };
+
+  const [formData, setFormData] = useState(initialFormState);
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof typeof initialFormState, string>>>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const isSubmittingRef = useRef(false);
 
   const pathname = usePathname();
   const currentLocale: Locale = getLocaleFromPathname(pathname);
-  const dict = getDictionary(currentLocale);
-  const cPage = (dict as any).contactPage || {};
   const t = LOCALIZED_CONTACT[currentLocale] || LOCALIZED_CONTACT.en;
+
+  const updateField = <K extends keyof typeof initialFormState>(field: K, value: string) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+    if (fieldErrors[field]) {
+      setFieldErrors((prev) => {
+        const next = { ...prev };
+        delete next[field];
+        return next;
+      });
+    }
+    if (submitError) {
+      setSubmitError(null);
+    }
+  };
+
+  const validateForm = () => {
+    const errors: Partial<Record<keyof typeof initialFormState, string>> = {};
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!formData.firstName.trim()) {
+      errors.firstName = "First name is required.";
+    }
+    if (!formData.lastName.trim()) {
+      errors.lastName = "Last name is required.";
+    }
+    if (!formData.email.trim() || !emailRegex.test(formData.email.trim())) {
+      errors.email = "Please enter a valid corporate email address.";
+    }
+    if (!formData.company.trim()) {
+      errors.company = "Company or organization name is required.";
+    }
+    if (formData.phone.trim() && formData.phone.replace(/\D/g, "").length < 6) {
+      errors.phone = "Please enter a valid phone number (at least 6 digits).";
+    }
+    if (!formData.message.trim() || formData.message.trim().length < 10) {
+      errors.message = "Please describe your project objectives or inquiry (at least 10 characters).";
+    }
+
+    return errors;
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    // Prevent duplicate concurrent submissions (double-click / rapid Enter)
+    if (isSubmittingRef.current || isSubmitting) {
+      return;
+    }
+
+    const errors = validateForm();
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      setSubmitError("Please review the highlighted fields below and try again.");
+      return;
+    }
+
+    isSubmittingRef.current = true;
     setIsSubmitting(true);
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    setIsSubmitting(false);
-    setSubmitted(true);
+    setSubmitError(null);
+    setFieldErrors({});
+
+    try {
+      const fullName = `${formData.firstName.trim()} ${formData.lastName.trim()}`.trim();
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          firstName: formData.firstName.trim(),
+          lastName: formData.lastName.trim(),
+          name: fullName,
+          email: formData.email.trim(),
+          company: formData.company.trim(),
+          countryCode: selectedCountryCode,
+          phone: formData.phone.trim(),
+          industry: formData.industry,
+          message: formData.message.trim(),
+          requestedDocument: requestedDocument || undefined,
+        }),
+      });
+
+      let data: { success?: boolean; message?: string; error?: string } = {};
+      try {
+        data = await response.json();
+      } catch {
+        data = {};
+      }
+
+      if (!response.ok || data.success !== true) {
+        setSubmitted(false);
+        setSubmitError(
+          data.error ||
+            "We could not submit your inquiry right now. Please try again or email sales@hsglobalai.com directly."
+        );
+        return;
+      }
+
+      setSuccessMessage(data.message || t.successDesc);
+      setSubmitted(true);
+      setFormData(initialFormState);
+      setRequestedDocument(null);
+    } catch {
+      setSubmitted(false);
+      setSubmitError(
+        "A network error prevented your inquiry from being sent. Please check your connection and try again, or email sales@hsglobalai.com directly."
+      );
+    } finally {
+      isSubmittingRef.current = false;
+      setIsSubmitting(false);
+    }
   };
 
-  const handleDownload = (item: SheetItem) => {
-    setDownloadingTitle(item.title);
+  const handleRequestDocument = (item: SheetItem) => {
+    setRequestedDocument(item.title);
+    setSubmitted(false);
+    setSubmitError(null);
+    setFormData((prev) => ({
+      ...prev,
+      message: `I would like to request the official technical specification document: "${item.title}" (${item.filename}). Please send the PDF to my work email.`,
+    }));
+    setFieldErrors((prev) => {
+      const next = { ...prev };
+      delete next.message;
+      return next;
+    });
+    setActiveTab("contact");
     setTimeout(() => {
-      setFormData((prev) => ({
-        ...prev,
-        message: `I would like to request the official technical specification document: "${item.title}". Please send the datasheet to my work email.`,
-      }));
-      setActiveTab("contact");
-      setDownloadingTitle(null);
       const formElement = document.getElementById("inquiry-form");
       if (formElement) {
-        formElement.scrollIntoView({ behavior: "smooth" });
+        formElement.scrollIntoView({ behavior: "smooth", block: "start" });
       }
-    }, 400);
+    }, 80);
   };
 
   return (
@@ -606,10 +756,11 @@ export default function ContactClient({
             </p>
 
             {/* TAB SELECTOR BUTTONS */}
-            <div className="mt-8 inline-flex items-center gap-2 rounded-full border border-[var(--lp-line)] bg-[var(--lp-card)] p-1.5 shadow-xs">
+            <div className="mt-8 inline-flex max-w-full flex-wrap sm:flex-nowrap items-center justify-center gap-1.5 sm:gap-2 rounded-2xl sm:rounded-full border border-[var(--lp-line)] bg-[var(--lp-card)] p-1.5 shadow-xs">
               <button
+                type="button"
                 onClick={() => setActiveTab("contact")}
-                className={`relative inline-flex h-10 items-center justify-center gap-2 rounded-full px-5 text-xs font-bold uppercase tracking-wider transition-all active:scale-[0.98] cursor-pointer ${
+                className={`relative inline-flex min-h-10 items-center justify-center gap-2 rounded-xl sm:rounded-full px-4 sm:px-5 py-2 text-xs font-bold uppercase tracking-wider transition-all active:scale-[0.98] cursor-pointer ${
                   activeTab === "contact"
                     ? "text-[var(--lp-ink)]"
                     : "text-[var(--lp-muted)] hover:text-[var(--lp-ink)]"
@@ -618,19 +769,20 @@ export default function ContactClient({
                 {activeTab === "contact" && (
                   <motion.span
                     layoutId="contactTabIndicator"
-                    className="absolute inset-0 rounded-full bg-[var(--lp-tile)] shadow-xs"
+                    className="absolute inset-0 rounded-xl sm:rounded-full bg-[var(--lp-tile)] shadow-xs"
                     transition={{ type: "spring", stiffness: 400, damping: 30 }}
                   />
                 )}
                 <span className="relative z-10 flex items-center gap-2">
-                  <Mail className="h-3.5 w-3.5 text-[var(--lp-accent)]" />
+                  <Mail className="h-3.5 w-3.5 shrink-0 text-[var(--lp-accent)]" />
                   <span>{t.tabContact}</span>
                 </span>
               </button>
 
               <button
+                type="button"
                 onClick={() => setActiveTab("downloads")}
-                className={`relative inline-flex h-10 items-center justify-center gap-2 rounded-full px-5 text-xs font-bold uppercase tracking-wider transition-all active:scale-[0.98] cursor-pointer ${
+                className={`relative inline-flex min-h-10 items-center justify-center gap-2 rounded-xl sm:rounded-full px-4 sm:px-5 py-2 text-xs font-bold uppercase tracking-wider transition-all active:scale-[0.98] cursor-pointer ${
                   activeTab === "downloads"
                     ? "text-[var(--lp-ink)]"
                     : "text-[var(--lp-muted)] hover:text-[var(--lp-ink)]"
@@ -639,12 +791,12 @@ export default function ContactClient({
                 {activeTab === "downloads" && (
                   <motion.span
                     layoutId="contactTabIndicator"
-                    className="absolute inset-0 rounded-full bg-[var(--lp-tile)] shadow-xs"
+                    className="absolute inset-0 rounded-xl sm:rounded-full bg-[var(--lp-tile)] shadow-xs"
                     transition={{ type: "spring", stiffness: 400, damping: 30 }}
                   />
                 )}
                 <span className="relative z-10 flex items-center gap-2">
-                  <Download className="h-3.5 w-3.5 text-[var(--lp-accent)]" />
+                  <Download className="h-3.5 w-3.5 shrink-0 text-[var(--lp-accent)]" />
                   <span>{t.tabDownloads}</span>
                 </span>
               </button>
@@ -875,85 +1027,189 @@ export default function ContactClient({
                     </div>
 
                     {submitted ? (
-                      <div className="rounded-2xl border border-[var(--lp-line)] bg-[var(--lp-tile)] p-8 text-center">
-                        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[rgba(22,163,74,0.1)] text-[#16a34a]">
+                      <div
+                        role="status"
+                        aria-live="polite"
+                        className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-8 text-center"
+                      >
+                        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[rgba(22,163,74,0.12)] text-[#16a34a]">
                           <CheckCircle2 className="h-7 w-7" />
                         </div>
                         <h3 className="mt-4 text-xl font-bold text-[var(--lp-ink)]">
                           {t.successTitle}
                         </h3>
-                        <p className="mt-2 text-sm text-[var(--lp-ink-2)]">
-                          {t.successDesc}
+                        <p className="mt-2 text-sm text-[var(--lp-ink-2)] max-w-md mx-auto">
+                          {successMessage || t.successDesc}
                         </p>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSubmitted(false);
+                            setSuccessMessage(null);
+                            setSubmitError(null);
+                          }}
+                          className="mt-6 inline-flex h-10 items-center justify-center rounded-full border border-[var(--lp-line)] bg-white px-5 text-xs font-semibold text-[var(--lp-ink)] hover:bg-[var(--lp-tile)] transition-colors cursor-pointer"
+                        >
+                          {t.submitAnother}
+                        </button>
                       </div>
                     ) : (
-                      <form onSubmit={handleSubmit} className="space-y-4">
+                      <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                        {requestedDocument && (
+                          <div className="flex items-start justify-between gap-3 rounded-xl border border-[rgba(255,90,31,0.25)] bg-[rgba(255,90,31,0.06)] px-4 py-3 text-xs text-[var(--lp-ink)]">
+                            <div className="flex items-start gap-2">
+                              <FileText className="h-4 w-4 text-[var(--lp-accent)] shrink-0 mt-0.5" />
+                              <div>
+                                <span className="font-semibold text-[var(--lp-accent-ink)]">
+                                  {t.requestingDocLabel}{" "}
+                                </span>
+                                <span className="font-semibold">{requestedDocument}</span>
+                              </div>
+                            </div>
+                            <button
+                              type="button"
+                              aria-label="Clear requested document"
+                              onClick={() => setRequestedDocument(null)}
+                              className="text-[var(--lp-muted)] hover:text-[var(--lp-ink)] cursor-pointer"
+                            >
+                              <X className="h-4 w-4" />
+                            </button>
+                          </div>
+                        )}
+
+                        {submitError && (
+                          <div
+                            role="alert"
+                            aria-live="assertive"
+                            className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3.5 text-sm text-red-900"
+                          >
+                            <AlertCircle className="h-4 w-4 text-red-600 shrink-0 mt-0.5" />
+                            <div className="space-y-1">
+                              <p className="font-medium leading-snug">{submitError}</p>
+                              <p className="text-xs text-red-700">
+                                Direct sales email:{" "}
+                                <a
+                                  href="mailto:sales@hsglobalai.com"
+                                  className="font-semibold underline hover:text-red-950"
+                                >
+                                  sales@hsglobalai.com
+                                </a>
+                              </p>
+                            </div>
+                          </div>
+                        )}
+
                         <div className="grid gap-4 sm:grid-cols-2">
                           <div>
-                            <label className="block text-xs font-semibold text-[var(--lp-ink)] uppercase tracking-wider mb-1.5">
+                            <label htmlFor="contact-firstName" className="block text-xs font-semibold text-[var(--lp-ink)] uppercase tracking-wider mb-1.5">
                               {t.firstName}
                             </label>
                             <input
+                              id="contact-firstName"
+                              name="firstName"
                               required
                               type="text"
+                              autoComplete="given-name"
+                              aria-invalid={Boolean(fieldErrors.firstName)}
                               value={formData.firstName}
-                              onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
+                              onChange={(e) => updateField("firstName", e.target.value)}
                               placeholder="Elena"
-                              className="w-full rounded-xl border border-[var(--lp-line)] bg-[var(--lp-tile)] px-4 py-3 text-sm text-[var(--lp-ink)] placeholder-[var(--lp-muted)] focus:border-[var(--lp-accent)] focus:outline-none"
+                              className={`w-full rounded-xl border bg-[var(--lp-tile)] px-4 py-3 text-sm text-[var(--lp-ink)] placeholder-[var(--lp-muted)] focus:outline-none ${
+                                fieldErrors.firstName
+                                  ? "border-red-400 focus:border-red-500"
+                                  : "border-[var(--lp-line)] focus:border-[var(--lp-accent)]"
+                              }`}
                             />
+                            {fieldErrors.firstName && (
+                              <p className="mt-1 text-xs font-medium text-red-600">{fieldErrors.firstName}</p>
+                            )}
                           </div>
 
                           <div>
-                            <label className="block text-xs font-semibold text-[var(--lp-ink)] uppercase tracking-wider mb-1.5">
+                            <label htmlFor="contact-lastName" className="block text-xs font-semibold text-[var(--lp-ink)] uppercase tracking-wider mb-1.5">
                               {t.lastName}
                             </label>
                             <input
+                              id="contact-lastName"
+                              name="lastName"
                               required
                               type="text"
+                              autoComplete="family-name"
+                              aria-invalid={Boolean(fieldErrors.lastName)}
                               value={formData.lastName}
-                              onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
+                              onChange={(e) => updateField("lastName", e.target.value)}
                               placeholder="Vance"
-                              className="w-full rounded-xl border border-[var(--lp-line)] bg-[var(--lp-tile)] px-4 py-3 text-sm text-[var(--lp-ink)] placeholder-[var(--lp-muted)] focus:border-[var(--lp-accent)] focus:outline-none"
+                              className={`w-full rounded-xl border bg-[var(--lp-tile)] px-4 py-3 text-sm text-[var(--lp-ink)] placeholder-[var(--lp-muted)] focus:outline-none ${
+                                fieldErrors.lastName
+                                  ? "border-red-400 focus:border-red-500"
+                                  : "border-[var(--lp-line)] focus:border-[var(--lp-accent)]"
+                              }`}
                             />
+                            {fieldErrors.lastName && (
+                              <p className="mt-1 text-xs font-medium text-red-600">{fieldErrors.lastName}</p>
+                            )}
                           </div>
                         </div>
 
                         <div className="grid gap-4 sm:grid-cols-2">
                           <div>
-                            <label className="block text-xs font-semibold text-[var(--lp-ink)] uppercase tracking-wider mb-1.5">
+                            <label htmlFor="contact-email" className="block text-xs font-semibold text-[var(--lp-ink)] uppercase tracking-wider mb-1.5">
                               {t.email}
                             </label>
                             <input
+                              id="contact-email"
+                              name="email"
                               required
                               type="email"
+                              autoComplete="email"
+                              aria-invalid={Boolean(fieldErrors.email)}
                               value={formData.email}
-                              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                              onChange={(e) => updateField("email", e.target.value)}
                               placeholder="elena@enterprise.com"
-                              className="w-full rounded-xl border border-[var(--lp-line)] bg-[var(--lp-tile)] px-4 py-3 text-sm text-[var(--lp-ink)] placeholder-[var(--lp-muted)] focus:border-[var(--lp-accent)] focus:outline-none"
+                              className={`w-full rounded-xl border bg-[var(--lp-tile)] px-4 py-3 text-sm text-[var(--lp-ink)] placeholder-[var(--lp-muted)] focus:outline-none ${
+                                fieldErrors.email
+                                  ? "border-red-400 focus:border-red-500"
+                                  : "border-[var(--lp-line)] focus:border-[var(--lp-accent)]"
+                              }`}
                             />
+                            {fieldErrors.email && (
+                              <p className="mt-1 text-xs font-medium text-red-600">{fieldErrors.email}</p>
+                            )}
                           </div>
 
                           <div>
-                            <label className="block text-xs font-semibold text-[var(--lp-ink)] uppercase tracking-wider mb-1.5">
+                            <label htmlFor="contact-company" className="block text-xs font-semibold text-[var(--lp-ink)] uppercase tracking-wider mb-1.5">
                               {t.company}
                             </label>
                             <input
+                              id="contact-company"
+                              name="company"
                               required
                               type="text"
+                              autoComplete="organization"
+                              aria-invalid={Boolean(fieldErrors.company)}
                               value={formData.company}
-                              onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                              onChange={(e) => updateField("company", e.target.value)}
                               placeholder="Global Luxury Retail Group"
-                              className="w-full rounded-xl border border-[var(--lp-line)] bg-[var(--lp-tile)] px-4 py-3 text-sm text-[var(--lp-ink)] placeholder-[var(--lp-muted)] focus:border-[var(--lp-accent)] focus:outline-none"
+                              className={`w-full rounded-xl border bg-[var(--lp-tile)] px-4 py-3 text-sm text-[var(--lp-ink)] placeholder-[var(--lp-muted)] focus:outline-none ${
+                                fieldErrors.company
+                                  ? "border-red-400 focus:border-red-500"
+                                  : "border-[var(--lp-line)] focus:border-[var(--lp-accent)]"
+                              }`}
                             />
+                            {fieldErrors.company && (
+                              <p className="mt-1 text-xs font-medium text-red-600">{fieldErrors.company}</p>
+                            )}
                           </div>
                         </div>
 
                         <div>
-                          <label className="block text-xs font-semibold text-[var(--lp-ink)] uppercase tracking-wider mb-1.5">
+                          <label htmlFor="contact-phone" className="block text-xs font-semibold text-[var(--lp-ink)] uppercase tracking-wider mb-1.5">
                             {t.phone}
                           </label>
                           <div className="flex gap-2">
                             <select
+                              aria-label="Country code"
                               value={selectedCountryCode}
                               onChange={(e) => setSelectedCountryCode(e.target.value)}
                               className="rounded-xl border border-[var(--lp-line)] bg-[var(--lp-tile)] px-3 py-3 text-sm text-[var(--lp-ink)] focus:border-[var(--lp-accent)] focus:outline-none"
@@ -965,22 +1221,35 @@ export default function ContactClient({
                               ))}
                             </select>
                             <input
+                              id="contact-phone"
+                              name="phone"
                               type="tel"
+                              autoComplete="tel-national"
+                              aria-invalid={Boolean(fieldErrors.phone)}
                               value={formData.phone}
-                              onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                              onChange={(e) => updateField("phone", e.target.value)}
                               placeholder="84649 77333"
-                              className="flex-1 rounded-xl border border-[var(--lp-line)] bg-[var(--lp-tile)] px-4 py-3 text-sm text-[var(--lp-ink)] placeholder-[var(--lp-muted)] focus:border-[var(--lp-accent)] focus:outline-none"
+                              className={`flex-1 rounded-xl border bg-[var(--lp-tile)] px-4 py-3 text-sm text-[var(--lp-ink)] placeholder-[var(--lp-muted)] focus:outline-none ${
+                                fieldErrors.phone
+                                  ? "border-red-400 focus:border-red-500"
+                                  : "border-[var(--lp-line)] focus:border-[var(--lp-accent)]"
+                              }`}
                             />
                           </div>
+                          {fieldErrors.phone && (
+                            <p className="mt-1 text-xs font-medium text-red-600">{fieldErrors.phone}</p>
+                          )}
                         </div>
 
                         <div>
-                          <label className="block text-xs font-semibold text-[var(--lp-ink)] uppercase tracking-wider mb-1.5">
+                          <label htmlFor="contact-industry" className="block text-xs font-semibold text-[var(--lp-ink)] uppercase tracking-wider mb-1.5">
                             {t.industry}
                           </label>
                           <select
+                            id="contact-industry"
+                            name="industry"
                             value={formData.industry}
-                            onChange={(e) => setFormData({ ...formData, industry: e.target.value })}
+                            onChange={(e) => updateField("industry", e.target.value)}
                             className="w-full rounded-xl border border-[var(--lp-line)] bg-[var(--lp-tile)] px-4 py-3 text-sm text-[var(--lp-ink)] focus:border-[var(--lp-accent)] focus:outline-none"
                           >
                             <option value="Retail">{t.industries.retail}</option>
@@ -993,26 +1262,40 @@ export default function ContactClient({
                         </div>
 
                         <div>
-                          <label className="block text-xs font-semibold text-[var(--lp-ink)] uppercase tracking-wider mb-1.5">
+                          <label htmlFor="contact-message" className="block text-xs font-semibold text-[var(--lp-ink)] uppercase tracking-wider mb-1.5">
                             {t.objectives}
                           </label>
                           <textarea
+                            id="contact-message"
+                            name="message"
                             required
                             rows={4}
+                            aria-invalid={Boolean(fieldErrors.message)}
                             value={formData.message}
-                            onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                            onChange={(e) => updateField("message", e.target.value)}
                             placeholder={t.objectivesPlaceholder}
-                            className="w-full rounded-xl border border-[var(--lp-line)] bg-[var(--lp-tile)] px-4 py-3 text-sm text-[var(--lp-ink)] placeholder-[var(--lp-muted)] focus:border-[var(--lp-accent)] focus:outline-none"
+                            className={`w-full rounded-xl border bg-[var(--lp-tile)] px-4 py-3 text-sm text-[var(--lp-ink)] placeholder-[var(--lp-muted)] focus:outline-none ${
+                              fieldErrors.message
+                                ? "border-red-400 focus:border-red-500"
+                                : "border-[var(--lp-line)] focus:border-[var(--lp-accent)]"
+                            }`}
                           />
+                          {fieldErrors.message && (
+                            <p className="mt-1 text-xs font-medium text-red-600">{fieldErrors.message}</p>
+                          )}
                         </div>
 
                         <button
                           type="submit"
                           disabled={isSubmitting}
-                          className="w-full inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[var(--lp-ink)] px-6 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_1px_2px_rgba(17,17,19,0.24)] transition-all hover:bg-[#2A2A2F] active:scale-[0.98] cursor-pointer disabled:opacity-50"
+                          aria-busy={isSubmitting}
+                          className="w-full inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[var(--lp-ink)] px-6 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_1px_2px_rgba(17,17,19,0.24)] transition-all hover:bg-[#2A2A2F] active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                           {isSubmitting ? (
-                            <span>{t.submittingBtn}</span>
+                            <>
+                              <Loader2 className="h-4 w-4 animate-spin" />
+                              <span>{t.submittingBtn}</span>
+                            </>
                           ) : (
                             <>
                               <span>{t.submitBtn}</span>
@@ -1266,35 +1549,60 @@ export default function ContactClient({
               </div>
 
               <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {dataSheetsAndPriceList.map((item) => (
-                  <div
-                    key={item.title}
-                    className="flex flex-col justify-between rounded-[24px] border border-[var(--lp-line)] bg-[var(--lp-card)] p-6 shadow-[var(--lp-shadow-card)]"
-                  >
-                    <div>
-                      {item.lang && (
-                        <span className="rounded-full bg-[var(--lp-tile)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--lp-muted)] mb-2 inline-block">
-                          {item.lang} Edition
-                        </span>
-                      )}
-                      <h3 className="text-base font-semibold text-[var(--lp-ink)] leading-snug">
-                        {item.title}
-                      </h3>
-                      <p className="mt-1 text-xs text-[var(--lp-muted)]">
-                        {item.filename}
-                      </p>
-                    </div>
-
-                    <button
-                      onClick={() => handleDownload(item)}
-                      disabled={downloadingTitle === item.title}
-                      className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[var(--lp-line)] bg-[var(--lp-tile)] px-5 text-xs font-semibold text-[var(--lp-ink)] hover:bg-[var(--lp-tile-2)] transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50"
+                {dataSheetsAndPriceList.map((item) => {
+                  const isAvailable = availablePdfSet.has(item.filename);
+                  return (
+                    <div
+                      key={item.title}
+                      className="flex flex-col justify-between rounded-[24px] border border-[var(--lp-line)] bg-[var(--lp-card)] p-6 shadow-[var(--lp-shadow-card)]"
                     >
-                      <Download className="h-3.5 w-3.5 text-[var(--lp-accent)]" />
-                      <span>{downloadingTitle === item.title ? t.downloading : t.downloadPdf}</span>
-                    </button>
-                  </div>
-                ))}
+                      <div>
+                        <div className="flex flex-wrap items-center gap-1.5 mb-2">
+                          {item.lang && (
+                            <span className="rounded-full bg-[var(--lp-tile)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--lp-muted)] inline-block">
+                              {item.lang} Edition
+                            </span>
+                          )}
+                          <span
+                            className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold inline-block ${
+                              isAvailable
+                                ? "bg-emerald-50 text-emerald-700 border border-emerald-200/70"
+                                : "bg-[var(--lp-tile)] text-[var(--lp-muted)]"
+                            }`}
+                          >
+                            {isAvailable ? t.directPdfBadge : t.emailDeliveryBadge}
+                          </span>
+                        </div>
+                        <h3 className="text-base font-semibold text-[var(--lp-ink)] leading-snug">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1 text-xs text-[var(--lp-muted)] break-all">
+                          {item.filename}
+                        </p>
+                      </div>
+
+                      {isAvailable ? (
+                        <a
+                          href={`/downloads/${encodeURIComponent(item.filename)}`}
+                          download={item.filename}
+                          className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[var(--lp-line)] bg-[var(--lp-tile)] px-5 text-xs font-semibold text-[var(--lp-ink)] hover:bg-[var(--lp-tile-2)] transition-all active:scale-[0.98]"
+                        >
+                          <Download className="h-3.5 w-3.5 text-[var(--lp-accent)]" />
+                          <span>{t.downloadPdf}</span>
+                        </a>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => handleRequestDocument(item)}
+                          className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[var(--lp-line)] bg-[var(--lp-tile)] px-5 text-xs font-semibold text-[var(--lp-ink)] hover:bg-[var(--lp-tile-2)] transition-all active:scale-[0.98] cursor-pointer"
+                        >
+                          <Mail className="h-3.5 w-3.5 text-[var(--lp-accent)]" />
+                          <span>{t.requestPdfByEmail}</span>
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
@@ -1310,30 +1618,53 @@ export default function ContactClient({
               </div>
 
               <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {[...dihuavaBrochures, ...dihuavaTemplates].map((item) => (
-                  <div
-                    key={item.title}
-                    className="flex flex-col justify-between rounded-[24px] border border-[var(--lp-line)] bg-[var(--lp-card)] p-6 shadow-[var(--lp-shadow-card)]"
-                  >
-                    <div>
-                      <h3 className="text-base font-semibold text-[var(--lp-ink)] leading-snug">
-                        {item.title}
-                      </h3>
-                      <p className="mt-1 text-xs text-[var(--lp-muted)]">
-                        {item.filename}
-                      </p>
-                    </div>
-
-                    <button
-                      onClick={() => handleDownload(item)}
-                      disabled={downloadingTitle === item.title}
-                      className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[var(--lp-line)] bg-[var(--lp-tile)] px-5 text-xs font-semibold text-[var(--lp-ink)] hover:bg-[var(--lp-tile-2)] transition-all active:scale-[0.98] cursor-pointer disabled:opacity-50"
+                {[...dihuavaBrochures, ...dihuavaTemplates].map((item) => {
+                  const isAvailable = availablePdfSet.has(item.filename);
+                  return (
+                    <div
+                      key={item.title}
+                      className="flex flex-col justify-between rounded-[24px] border border-[var(--lp-line)] bg-[var(--lp-card)] p-6 shadow-[var(--lp-shadow-card)]"
                     >
-                      <Download className="h-3.5 w-3.5 text-[var(--lp-accent)]" />
-                      <span>{downloadingTitle === item.title ? t.downloading : t.downloadPdf}</span>
-                    </button>
-                  </div>
-                ))}
+                      <div>
+                        <span
+                          className={`mb-2 rounded-full px-2.5 py-0.5 text-[10px] font-semibold inline-block ${
+                            isAvailable
+                              ? "bg-emerald-50 text-emerald-700 border border-emerald-200/70"
+                              : "bg-[var(--lp-tile)] text-[var(--lp-muted)]"
+                          }`}
+                        >
+                          {isAvailable ? t.directPdfBadge : t.emailDeliveryBadge}
+                        </span>
+                        <h3 className="text-base font-semibold text-[var(--lp-ink)] leading-snug">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1 text-xs text-[var(--lp-muted)] break-all">
+                          {item.filename}
+                        </p>
+                      </div>
+
+                      {isAvailable ? (
+                        <a
+                          href={`/downloads/${encodeURIComponent(item.filename)}`}
+                          download={item.filename}
+                          className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[var(--lp-line)] bg-[var(--lp-tile)] px-5 text-xs font-semibold text-[var(--lp-ink)] hover:bg-[var(--lp-tile-2)] transition-all active:scale-[0.98]"
+                        >
+                          <Download className="h-3.5 w-3.5 text-[var(--lp-accent)]" />
+                          <span>{t.downloadPdf}</span>
+                        </a>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => handleRequestDocument(item)}
+                          className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[var(--lp-line)] bg-[var(--lp-tile)] px-5 text-xs font-semibold text-[var(--lp-ink)] hover:bg-[var(--lp-tile-2)] transition-all active:scale-[0.98] cursor-pointer"
+                        >
+                          <Mail className="h-3.5 w-3.5 text-[var(--lp-accent)]" />
+                          <span>{t.requestPdfByEmail}</span>
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </div>
 

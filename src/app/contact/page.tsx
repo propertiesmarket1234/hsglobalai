@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ContactClient from "./ContactClient";
+import { getAvailablePdfFilenames } from "@/lib/downloads";
 
 export const metadata: Metadata = {
   title: "Contact HS Global AI | AI Digital Human Solutions",
@@ -30,13 +31,18 @@ const breadcrumbJsonLd = {
 };
 
 export default function ContactPage() {
+  const availablePdfFilenames = getAvailablePdfFilenames();
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <ContactClient defaultTab="contact" />
+      <ContactClient
+        defaultTab="contact"
+        availablePdfFilenames={availablePdfFilenames}
+      />
     </>
   );
 }
