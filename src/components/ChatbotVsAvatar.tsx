@@ -654,7 +654,7 @@ export default function ChatbotVsAvatar() {
         </div>
 
         {/* COMPACT COMPARISON MATRIX WITH CLEAR STATUS BADGES */}
-        <div className="flex items-center justify-between px-1 mb-2.5 sm:hidden text-[13.5px] text-[var(--lp-muted)]">
+        <div className="flex items-center justify-between px-1 mb-2.5 lg:hidden text-[13.5px] text-[var(--lp-muted)]">
           <span className="font-medium text-[var(--lp-ink-2)]">{loc.mobileBreakdown}</span>
           <span className="font-semibold text-[var(--lp-accent)]">{loc.swipeTable}</span>
         </div>

@@ -527,7 +527,7 @@ export default function LatestInsights() {
         </div>
 
         {/* 3 Distinct Featured Articles Grid */}
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {latestPosts.map((post) => {
             const artLoc =
               (LOCALIZED_ARTICLES[currentLocale] && LOCALIZED_ARTICLES[currentLocale][post.id]) ||
@@ -551,17 +551,17 @@ export default function LatestInsights() {
                         src={post.bannerImage}
                         alt={artLoc.title}
                         fill
-                        sizes="(max-width: 768px) 100vw, 33vw"
+                        sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
                         className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       />
                     </div>
 
                     <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[13.5px] sm:text-[14px]">
-                      <span className="rounded-full border border-[var(--lp-line)] bg-[var(--lp-tile)] px-3 py-1 font-semibold text-[var(--lp-ink)] leading-[1.35]">
+                      <span className="rounded-full border border-[var(--lp-line)] bg-[var(--lp-tile)] px-3 py-1 font-semibold text-[var(--lp-ink)] leading-[1.35] whitespace-nowrap">
                         {artLoc.category}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 text-[var(--lp-muted)] font-medium leading-[1.35]">
-                        <Clock className="w-3.5 h-3.5" />
+                      <span className="inline-flex items-center gap-1.5 text-[var(--lp-muted)] font-medium leading-[1.35] whitespace-nowrap shrink-0">
+                        <Clock className="w-3.5 h-3.5 shrink-0" />
                         {artLoc.readTime}
                       </span>
                     </div>
@@ -575,13 +575,13 @@ export default function LatestInsights() {
                     </p>
                   </div>
 
-                  <div className="mt-5 pt-4 border-t border-[var(--lp-line)] flex items-center justify-between gap-2 text-[13.5px] sm:text-[14px]">
-                    <span className="text-[var(--lp-muted)] font-medium">
+                  <div className="mt-5 pt-4 border-t border-[var(--lp-line)] flex items-center justify-between gap-3 text-[13.5px] sm:text-[14px]">
+                    <span className="text-[var(--lp-muted)] font-medium whitespace-nowrap truncate">
                       #{artLoc.tag}
                     </span>
-                    <span className="inline-flex items-center gap-1 font-semibold text-[var(--lp-ink)] group-hover:text-[var(--lp-accent)] transition-colors">
+                    <span className="inline-flex items-center gap-1 font-semibold text-[var(--lp-ink)] group-hover:text-[var(--lp-accent)] transition-colors whitespace-nowrap shrink-0">
                       <span>{ins.readArticle || locEx.readArticle}</span>
-                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                      <ArrowRight className="w-3.5 h-3.5 shrink-0 transition-transform group-hover:translate-x-1" />
                     </span>
                   </div>
                 </Link>
