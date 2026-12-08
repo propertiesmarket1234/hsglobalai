@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { getDictionary } from "@/i18n/getDictionary";
 import { Locale, nonDefaultLocales, getLocalizedPath, getLocaleFromPathname } from "@/i18n/config";
+import { pushLeadPersistedEvent } from "@/lib/analytics";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CTA from "@/components/CTA";
@@ -113,7 +114,7 @@ export const FACILITY_LOCATIONS: FacilityLocation[] = [
     address: "60 Paya Lebar Road, #07-54, Paya Lebar Square, Singapore 409051",
     fullPostalAddress: "60 Paya Lebar Road, #07-54, Paya Lebar Square, Singapore 409051",
     landmarkTransit: "Direct internal lift access via Paya Lebar MRT (East-West EW8 / Circle Line CC9)",
-    email: "sales@hsglobalai.com",
+    email: "support@hsglobalai.com",
     hours: "Mon–Fri: 9:00 AM – 6:00 PM (SGT)",
     mapsSearchUrl: "https://www.google.com/maps/search/?api=1&query=60+Paya+Lebar+Road,+%2307-54,+Paya+Lebar+Square,+Singapore+409051",
     mapsEmbedUrl: "https://maps.google.com/maps?q=60+Paya+Lebar+Road,+%2307-54,+Paya+Lebar+Square,+Singapore+409051&t=&z=17&ie=UTF8&iwloc=&output=embed",
@@ -216,6 +217,19 @@ const LOCALIZED_CONTACT: Record<Locale, {
   directPdfBadge: string;
   submitAnother: string;
   requestingDocLabel: string;
+  referenceLabel: string;
+  queuedNotice: string;
+  directSalesEmailLabel: string;
+  validationSummary: string;
+  errFirstName: string;
+  errLastName: string;
+  errEmail: string;
+  errCompany: string;
+  errPhone: string;
+  errMessage: string;
+  errGeneric: string;
+  errNetwork: string;
+  errRateLimited: string;
 }> = {
   en: {
     heroBadge: "Enterprise Engagement & Engineering Pilots",
@@ -279,6 +293,19 @@ const LOCALIZED_CONTACT: Record<Locale, {
     directPdfBadge: "Direct PDF",
     submitAnother: "Submit Another Inquiry",
     requestingDocLabel: "Requesting specification document:",
+    referenceLabel: "Reference Code",
+    queuedNotice: "Your inquiry is permanently saved and queued for immediate notification to our sales team.",
+    directSalesEmailLabel: "Direct sales email:",
+    validationSummary: "Please review the highlighted fields below and try again.",
+    errFirstName: "First name is required.",
+    errLastName: "Last name is required.",
+    errEmail: "Please enter a valid corporate email address.",
+    errCompany: "Company or organization name is required.",
+    errPhone: "Please enter a valid phone number (at least 6 digits).",
+    errMessage: "Please describe your project objectives or inquiry (at least 10 characters).",
+    errGeneric: "We could not submit your inquiry right now. Please try again or email support@hsglobalai.com directly.",
+    errNetwork: "A network error prevented your inquiry from being sent. Please check your connection and try again, or email support@hsglobalai.com directly.",
+    errRateLimited: "Too many inquiries were submitted in a short period. Please wait a few minutes or email support@hsglobalai.com directly.",
   },
   zh: {
     heroBadge: "企业合作与技术试点",
@@ -342,6 +369,19 @@ const LOCALIZED_CONTACT: Record<Locale, {
     directPdfBadge: "直接下载 PDF",
     submitAnother: "提交另一条咨询",
     requestingDocLabel: "正在索取技术文档：",
+    referenceLabel: "咨询编号",
+    queuedNotice: "您的咨询已永久保存，系统正在自动向我们的销售团队发送通知。",
+    directSalesEmailLabel: "官方销售邮箱：",
+    validationSummary: "请检查下方高亮显示的字段后重试。",
+    errFirstName: "请填写名字。",
+    errLastName: "请填写姓氏。",
+    errEmail: "请输入有效的企业邮箱地址。",
+    errCompany: "请填写公司或机构名称。",
+    errPhone: "请输入有效的联系电话（至少 6 位数字）。",
+    errMessage: "请描述您的项目目标或咨询需求（至少 10 个字符）。",
+    errGeneric: "暂时无法提交您的咨询，请稍后重试或直接发送邮件至 support@hsglobalai.com。",
+    errNetwork: "网络错误导致提交失败，请检查网络连接后重试，或直接发送邮件至 support@hsglobalai.com。",
+    errRateLimited: "短时间内提交次数过多，请稍候几分钟再试，或直接发送邮件至 support@hsglobalai.com。",
   },
   ru: {
     heroBadge: "Корпоративное сотрудничество и пилотные проекты",
@@ -405,6 +445,19 @@ const LOCALIZED_CONTACT: Record<Locale, {
     directPdfBadge: "Прямой PDF",
     submitAnother: "Отправить еще один запрос",
     requestingDocLabel: "Запрашиваемый документ:",
+    referenceLabel: "Номер обращения",
+    queuedNotice: "Ваш запрос надежно сохранен и поставлен в очередь на немедленное уведомление отдела продаж.",
+    directSalesEmailLabel: "Прямой email отдела продаж:",
+    validationSummary: "Пожалуйста, проверьте выделенные поля ниже и попробуйте снова.",
+    errFirstName: "Укажите имя.",
+    errLastName: "Укажите фамилию.",
+    errEmail: "Введите корректный корпоративный email.",
+    errCompany: "Укажите название компании или организации.",
+    errPhone: "Введите корректный номер телефона (минимум 6 цифр).",
+    errMessage: "Опишите цели проекта или запрос (минимум 10 символов).",
+    errGeneric: "Не удалось отправить запрос прямо сейчас. Попробуйте позже или напишите напрямую на support@hsglobalai.com.",
+    errNetwork: "Сетевая ошибка помешала отправке запроса. Проверьте подключение и повторите попытку или напишите на support@hsglobalai.com.",
+    errRateLimited: "Слишком много запросов за короткое время. Подождите несколько минут или напишите на support@hsglobalai.com.",
   },
   es: {
     heroBadge: "Compromiso empresarial y pilotos técnicos",
@@ -468,6 +521,19 @@ const LOCALIZED_CONTACT: Record<Locale, {
     directPdfBadge: "PDF directo",
     submitAnother: "Enviar otra consulta",
     requestingDocLabel: "Documento técnico solicitado:",
+    referenceLabel: "Código de referencia",
+    queuedNotice: "Su consulta ha sido guardada de forma segura y está en cola para notificar inmediatamente a nuestro equipo de ventas.",
+    directSalesEmailLabel: "Correo directo de ventas:",
+    validationSummary: "Por favor, revise los campos resaltados e inténtelo de nuevo.",
+    errFirstName: "El nombre es obligatorio.",
+    errLastName: "El apellido es obligatorio.",
+    errEmail: "Introduzca un correo corporativo válido.",
+    errCompany: "El nombre de la empresa u organización es obligatorio.",
+    errPhone: "Introduzca un número de teléfono válido (al menos 6 dígitos).",
+    errMessage: "Describa los objetivos del proyecto o su consulta (al menos 10 caracteres).",
+    errGeneric: "No pudimos enviar su consulta en este momento. Inténtelo de nuevo o escriba directamente a support@hsglobalai.com.",
+    errNetwork: "Un error de red impidió enviar su consulta. Verifique su conexión e inténtelo de nuevo, o escriba a support@hsglobalai.com.",
+    errRateLimited: "Se han enviado demasiadas consultas en poco tiempo. Espere unos minutos o escriba directamente a support@hsglobalai.com.",
   },
   fr: {
     heroBadge: "Engagement entreprise et projets pilotes",
@@ -531,6 +597,19 @@ const LOCALIZED_CONTACT: Record<Locale, {
     directPdfBadge: "PDF direct",
     submitAnother: "Envoyer une autre demande",
     requestingDocLabel: "Document technique demandé :",
+    referenceLabel: "Code de référence",
+    queuedNotice: "Votre demande a été enregistrée en toute sécurité et est en file d'attente pour notification immédiate à notre équipe commerciale.",
+    directSalesEmailLabel: "E-mail commercial direct :",
+    validationSummary: "Veuillez vérifier les champs surlignés ci-dessous et réessayer.",
+    errFirstName: "Le prénom est requis.",
+    errLastName: "Le nom est requis.",
+    errEmail: "Veuillez saisir une adresse e-mail professionnelle valide.",
+    errCompany: "Le nom de l'entreprise ou de l'organisation est requis.",
+    errPhone: "Veuillez saisir un numéro de téléphone valide (au moins 6 chiffres).",
+    errMessage: "Veuillez décrire les objectifs de votre projet ou votre demande (au moins 10 caractères).",
+    errGeneric: "Nous n'avons pas pu envoyer votre demande pour le moment. Veuillez réessayer ou écrire directement à support@hsglobalai.com.",
+    errNetwork: "Une erreur réseau a empêché l'envoi de votre demande. Vérifiez votre connexion et réessayez, ou écrivez à support@hsglobalai.com.",
+    errRateLimited: "Trop de demandes ont été envoyées en peu de temps. Veuillez patienter quelques minutes ou écrire à support@hsglobalai.com.",
   },
 };
 
@@ -577,13 +656,30 @@ export default function ContactClient({
   };
 
   const [formData, setFormData] = useState(initialFormState);
+  const [honeypot, setHoneypot] = useState("");
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<keyof typeof initialFormState, string>>>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
+  const [referenceCode, setReferenceCode] = useState<string | null>(null);
+  const [emailDeliveryStatus, setEmailDeliveryStatus] = useState<"sent" | "pending_retry" | null>(null);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const isSubmittingRef = useRef(false);
+  const formLoadedAtRef = useRef<number>(0);
+  const idempotencyKeyRef = useRef<string>("");
+
+  const generateDraftKey = () => {
+    if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+      return crypto.randomUUID();
+    }
+    return `hsg_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 12)}`;
+  };
+
+  useEffect(() => {
+    formLoadedAtRef.current = Date.now();
+    idempotencyKeyRef.current = generateDraftKey();
+  }, []);
 
   const pathname = usePathname();
   const currentLocale: Locale = getLocaleFromPathname(pathname);
@@ -605,28 +701,42 @@ export default function ContactClient({
 
   const validateForm = () => {
     const errors: Partial<Record<keyof typeof initialFormState, string>> = {};
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
     if (!formData.firstName.trim()) {
-      errors.firstName = "First name is required.";
+      errors.firstName = t.errFirstName;
     }
     if (!formData.lastName.trim()) {
-      errors.lastName = "Last name is required.";
+      errors.lastName = t.errLastName;
     }
     if (!formData.email.trim() || !emailRegex.test(formData.email.trim())) {
-      errors.email = "Please enter a valid corporate email address.";
+      errors.email = t.errEmail;
     }
     if (!formData.company.trim()) {
-      errors.company = "Company or organization name is required.";
+      errors.company = t.errCompany;
     }
     if (formData.phone.trim() && formData.phone.replace(/\D/g, "").length < 6) {
-      errors.phone = "Please enter a valid phone number (at least 6 digits).";
+      errors.phone = t.errPhone;
     }
     if (!formData.message.trim() || formData.message.trim().length < 10) {
-      errors.message = "Please describe your project objectives or inquiry (at least 10 characters).";
+      errors.message = t.errMessage;
     }
 
     return errors;
+  };
+
+  const readUtmParams = () => {
+    if (typeof window === "undefined") {
+      return {};
+    }
+    const params = new URLSearchParams(window.location.search);
+    return {
+      utmSource: params.get("utm_source") || undefined,
+      utmMedium: params.get("utm_medium") || undefined,
+      utmCampaign: params.get("utm_campaign") || undefined,
+      utmTerm: params.get("utm_term") || undefined,
+      utmContent: params.get("utm_content") || undefined,
+    };
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -640,8 +750,12 @@ export default function ContactClient({
     const errors = validateForm();
     if (Object.keys(errors).length > 0) {
       setFieldErrors(errors);
-      setSubmitError("Please review the highlighted fields below and try again.");
+      setSubmitError(t.validationSummary);
       return;
+    }
+
+    if (!idempotencyKeyRef.current) {
+      idempotencyKeyRef.current = generateDraftKey();
     }
 
     isSubmittingRef.current = true;
@@ -651,6 +765,9 @@ export default function ContactClient({
 
     try {
       const fullName = `${formData.firstName.trim()} ${formData.lastName.trim()}`.trim();
+      const submittedIndustry = formData.industry;
+      const submittedDoc = requestedDocument || undefined;
+
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
@@ -665,13 +782,30 @@ export default function ContactClient({
           company: formData.company.trim(),
           countryCode: selectedCountryCode,
           phone: formData.phone.trim(),
-          industry: formData.industry,
+          industry: submittedIndustry,
           message: formData.message.trim(),
-          requestedDocument: requestedDocument || undefined,
+          requestedDocument: submittedDoc,
+          locale: currentLocale,
+          sourcePath: pathname,
+          referrer: typeof document !== "undefined" ? document.referrer || undefined : undefined,
+          utm: readUtmParams(),
+          idempotencyKey: idempotencyKeyRef.current,
+          website: honeypot,
+          formLoadedAt: formLoadedAtRef.current || undefined,
         }),
       });
 
-      let data: { success?: boolean; message?: string; error?: string } = {};
+      let data: {
+        success?: boolean;
+        persisted?: boolean;
+        duplicate?: boolean;
+        leadId?: string;
+        referenceCode?: string;
+        emailStatus?: "sent" | "pending_retry";
+        code?: string;
+        message?: string;
+        error?: string;
+      } = {};
       try {
         data = await response.json();
       } catch {
@@ -680,22 +814,50 @@ export default function ContactClient({
 
       if (!response.ok || data.success !== true) {
         setSubmitted(false);
-        setSubmitError(
-          data.error ||
-            "We could not submit your inquiry right now. Please try again or email sales@hsglobalai.com directly."
-        );
+        setReferenceCode(null);
+        setEmailDeliveryStatus(null);
+        if (response.status === 429 || data.code === "RATE_LIMITED") {
+          setSubmitError(t.errRateLimited);
+        } else {
+          setSubmitError(data.error || t.errGeneric);
+        }
         return;
+      }
+
+      // Fire GA4/GTM generate_lead event STRICTLY after confirmed database persistence (non-duplicate)
+      if (data.persisted === true && data.leadId && data.referenceCode) {
+        if (!data.duplicate) {
+          pushLeadPersistedEvent({
+            leadId: data.leadId,
+            referenceCode: data.referenceCode,
+            formType: submittedDoc ? "document_request" : "contact_inquiry",
+            industry: submittedIndustry,
+            locale: currentLocale,
+            pagePath: pathname,
+            emailDeliveryStatus: data.emailStatus || "sent",
+            requestedDocument: submittedDoc,
+          });
+        }
+        setReferenceCode(data.referenceCode);
+        setEmailDeliveryStatus(data.emailStatus || "sent");
+      } else {
+        setReferenceCode(null);
+        setEmailDeliveryStatus(null);
       }
 
       setSuccessMessage(data.message || t.successDesc);
       setSubmitted(true);
       setFormData(initialFormState);
+      setHoneypot("");
       setRequestedDocument(null);
+      // Prepare fresh draft idempotency key for any future inquiry
+      idempotencyKeyRef.current = generateDraftKey();
+      formLoadedAtRef.current = Date.now();
     } catch {
       setSubmitted(false);
-      setSubmitError(
-        "A network error prevented your inquiry from being sent. Please check your connection and try again, or email sales@hsglobalai.com directly."
-      );
+      setReferenceCode(null);
+      setEmailDeliveryStatus(null);
+      setSubmitError(t.errNetwork);
     } finally {
       isSubmittingRef.current = false;
       setIsSubmitting(false);
@@ -854,8 +1016,8 @@ export default function ContactClient({
                     <div className="mt-4 space-y-2 border-t border-[var(--lp-line)] pt-3.5 text-xs">
                       <div className="flex items-center justify-between">
                         <span className="font-medium text-[var(--lp-muted)]">{t.officialEmail}</span>
-                        <a href="mailto:sales@hsglobalai.com" className="font-semibold text-[var(--lp-ink)] hover:text-[var(--lp-accent)]">
-                          sales@hsglobalai.com
+                        <a href="mailto:support@hsglobalai.com" className="font-semibold text-[var(--lp-ink)] hover:text-[var(--lp-accent)]">
+                          support@hsglobalai.com
                         </a>
                       </div>
                       <div className="flex items-center justify-between">
@@ -1041,12 +1203,27 @@ export default function ContactClient({
                         <p className="mt-2 text-sm text-[var(--lp-ink-2)] max-w-md mx-auto">
                           {successMessage || t.successDesc}
                         </p>
+                        {referenceCode && (
+                          <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-white px-4 py-1.5 text-xs font-semibold text-[var(--lp-ink)]">
+                            <span className="text-[var(--lp-muted)]">{t.referenceLabel}:</span>
+                            <span className="font-mono tracking-tight">{referenceCode}</span>
+                          </div>
+                        )}
+                        {emailDeliveryStatus === "pending_retry" && (
+                          <p className="mt-3 text-xs text-emerald-800 max-w-md mx-auto">
+                            {t.queuedNotice}
+                          </p>
+                        )}
                         <button
                           type="button"
                           onClick={() => {
                             setSubmitted(false);
                             setSuccessMessage(null);
                             setSubmitError(null);
+                            setReferenceCode(null);
+                            setEmailDeliveryStatus(null);
+                            idempotencyKeyRef.current = generateDraftKey();
+                            formLoadedAtRef.current = Date.now();
                           }}
                           className="mt-6 inline-flex h-10 items-center justify-center rounded-full border border-[var(--lp-line)] bg-white px-5 text-xs font-semibold text-[var(--lp-ink)] hover:bg-[var(--lp-tile)] transition-colors cursor-pointer"
                         >
@@ -1055,6 +1232,19 @@ export default function ContactClient({
                       </div>
                     ) : (
                       <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                        {/* Off-screen honeypot field for automated spam filtering (invisible to users) */}
+                        <div className="sr-only" aria-hidden="true">
+                          <label htmlFor="contact-website">Website</label>
+                          <input
+                            id="contact-website"
+                            name="website"
+                            type="text"
+                            tabIndex={-1}
+                            autoComplete="off"
+                            value={honeypot}
+                            onChange={(e) => setHoneypot(e.target.value)}
+                          />
+                        </div>
                         {requestedDocument && (
                           <div className="flex items-start justify-between gap-3 rounded-xl border border-[rgba(255,90,31,0.25)] bg-[rgba(255,90,31,0.06)] px-4 py-3 text-xs text-[var(--lp-ink)]">
                             <div className="flex items-start gap-2">
@@ -1087,12 +1277,12 @@ export default function ContactClient({
                             <div className="space-y-1">
                               <p className="font-medium leading-snug">{submitError}</p>
                               <p className="text-xs text-red-700">
-                                Direct sales email:{" "}
+                                {t.directSalesEmailLabel}{" "}
                                 <a
-                                  href="mailto:sales@hsglobalai.com"
+                                  href="mailto:support@hsglobalai.com"
                                   className="font-semibold underline hover:text-red-950"
                                 >
-                                  sales@hsglobalai.com
+                                  support@hsglobalai.com
                                 </a>
                               </p>
                             </div>
