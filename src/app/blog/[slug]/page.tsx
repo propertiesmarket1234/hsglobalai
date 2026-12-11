@@ -358,14 +358,14 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
 
           {/* Hero Banner Image */}
           {post.bannerImage && (
-            <div className="mt-10 mx-auto max-w-4xl w-full overflow-hidden rounded-[24px] border border-[var(--lp-line)] relative aspect-[16/9] shadow-xs bg-[var(--lp-tile)]">
+            <div className="mt-10 mx-auto max-w-4xl w-full overflow-hidden rounded-[24px] border border-[var(--lp-line)] relative aspect-[16/9] shadow-xs bg-white">
               <Image
                 src={post.bannerImage}
                 alt={post.title}
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 896px"
-                className="object-cover"
+                className="object-contain"
               />
             </div>
           )}

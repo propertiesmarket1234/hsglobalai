@@ -146,14 +146,14 @@ export default function BlogClient() {
               >
                 <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
                   {/* FEATURED ARTWORK FRAME */}
-                  <div className="lg:col-span-5 mx-auto max-w-md w-full lg:max-w-none overflow-hidden rounded-[20px] relative aspect-[16/10] bg-[var(--lp-tile)] border border-[var(--lp-line)]">
+                  <div className="lg:col-span-5 mx-auto max-w-md w-full lg:max-w-none overflow-hidden rounded-[20px] relative aspect-[16/9] bg-white border border-[var(--lp-line)]">
                     <Image
                       src={featuredPost.bannerImage}
                       alt={featuredPost.title}
                       fill
                       priority
                       sizes="(max-width: 1024px) 100vw, 45vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      className="object-contain transition-transform duration-500 group-hover:scale-[1.02]"
                     />
                   </div>
 
@@ -272,14 +272,14 @@ export default function BlogClient() {
                       className="group flex h-full flex-col justify-between overflow-hidden rounded-[24px] border border-[var(--lp-line)] bg-[var(--lp-card)] p-5 sm:p-6 shadow-xs hover:-translate-y-1 hover:shadow-[var(--lp-shadow-card)] transition-all duration-300"
                     >
                       <div>
-                        {/* ARTWORK FRAME (1:1 square artwork framed cleanly edge-to-edge) */}
-                        <div className="relative aspect-square w-full overflow-hidden rounded-[18px] bg-[var(--lp-tile)] border border-[var(--lp-line)]">
+                        {/* ARTWORK FRAME (16:9 full-image display without cropping) */}
+                        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[18px] bg-white border border-[var(--lp-line)]">
                           <Image
                             src={post.bannerImage}
                             alt={artLoc.title}
                             fill
                             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                            className="object-contain transition-transform duration-500 group-hover:scale-[1.02]"
                           />
                         </div>
 
