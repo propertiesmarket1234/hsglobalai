@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import HomeClient from "./HomeClient";
 
 export const metadata: Metadata = {
-  title: "HS Global AI | Enterprise AI Digital Humans & Holographic AI",
+  title: {
+    absolute: "HS Global AI | Enterprise AI Digital Humans & Holograms",
+  },
   description:
-    "HS Global AI powers enterprise interactive experiences with DIHUAVA AI Digital Humans, 3D Hologram Boxes, and spatial display hardware for 100% offline customer engagement.",
+    "Deploy 100% offline DIHUAVA AI Digital Humans, 3D Hologram Boxes, and glasses-free Spatial Displays for enterprise customer engagement. Book a demo.",
   alternates: {
     canonical: "/",
   },

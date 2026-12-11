@@ -128,9 +128,9 @@ export const industriesData: Record<string, IndustryDetail> = {
       { label: "Hardware Support", value: "55\", 65\", 75\", 86\" 3D Hologram Enclosures & Interactive Kiosks" },
       { label: "Document Processing", value: "Real-Time Local PDF / DOCX RAG Neural Vector Engine" },
     ],
-    metaTitle: "AI Digital Humans & Holograms for Banking | HS Global AI",
+    metaTitle: "AI Digital Humans for Banking & Branches | HS Global AI",
     metaDescription:
-      "Explore HS Global AI banking solutions using AI Digital Humans, holographic displays, multilingual assistance, and on-device AI for customer-facing branch experiences.",
+      "Air-gapped AI digital humans and 3D hologram concierges for bank branches. Automate queue check-in, loan guidance, and 29+ language support 100% offline.",
     infoDepth: {
       what: "HS Global AI provides AI Digital Human and 3D holographic display solutions for banking and financial services, supporting customer-facing branch experiences including reception, visitor guidance, multilingual assistance, and interactive financial information.",
       why: "Banks deploy AI Digital Humans to modernize physical branch environments, reduce lobby queue congestion, automate routine front-desk inquiries, and provide 24/7 consistent assistance while allowing human staff to focus on complex advisory relationships.",
@@ -269,9 +269,9 @@ export const industriesData: Record<string, IndustryDetail> = {
       { label: "Try-On Engine (R&D Roadmap)", value: "Real-Time Neural Mesh Fitting & Accessory Overlay AI" },
       { label: "Content Delivery", value: "Offline High-Fidelity 3D Asset Render Pipeline" },
     ],
-    metaTitle: "AI Digital Humans & Holograms for Retail | HS Global AI",
+    metaTitle: "AI Digital Humans for Retail Stores & Malls | HS Global AI",
     metaDescription:
-      "Explore HS Global AI retail solutions using AI Digital Humans, 3D hologram brand ambassadors, smart mirrors, and interactive product catalog displays for stores.",
+      "Deploy offline AI digital human platforms, 3D hologram brand ambassadors, and interactive product catalog displays in retail stores to boost conversions.",
     infoDepth: {
       what: "HS Global AI provides AI Digital Human and 3D holographic display solutions for retail and advertising, supporting in-store customer engagement, product catalog navigation, Virtual Try-On smart mirrors, and brand ambassador presentations.",
       why: "Retail businesses can use AI Digital Humans to provide consistent multilingual product guidance, interactive customer assistance, and engaging physical-store experiences.",
@@ -410,9 +410,9 @@ export const industriesData: Record<string, IndustryDetail> = {
       { label: "Security Standard", value: "Enterprise Air-Gapped Storage & Local Vector Index" },
       { label: "Operating Mode", value: "24/7 Continuous Reception & Wayfinding Operation" },
     ],
-    metaTitle: "AI Digital Human Receptionists for Corporate Services & HR | HS Global AI",
+    metaTitle: "AI Digital Human Receptionist for Offices | HS Global AI",
     metaDescription:
-      "Automate corporate front-desk reception, visitor management check-in, and employee HR policy assistance with 3D hologram AI receptionists.",
+      "Automate corporate front-desk reception, visitor check-in, and employee HR policy queries with 100% offline 3D hologram AI receptionists. Book a demo.",
     infoDepth: {
       what: "HS Global AI provides AI Digital Human receptionist and 3D holographic concierge solutions for corporate office facilities, executive lobbies, visitor check-in stations, and HR departments.",
       why: "Enterprise organizations deploy AI Digital Humans to modernize front-desk reception, streamline visitor registration, and provide consistent workplace information assistance.",
@@ -706,9 +706,9 @@ export const industriesData: Record<string, IndustryDetail> = {
       { label: "Environment Rating", value: "High Ambient Light & Noise Resistant Commercial Hardware" },
       { label: "Operational Boundaries", value: "Provides historical, cultural, navigational, and administrative information support only; does not replace formal archaeological verification or museum-curation decisions" },
     ],
-    metaTitle: "3D Hologram Tour Guides & Museum Docents | HS Global AI",
+    metaTitle: "Interactive Hologram Tour Guides & Museums | HS Global AI",
     metaDescription:
-      "Engage museum and exhibition visitors with 3D hologram tour guides, multilingual storytelling docents, and interactive heritage kiosks.",
+      "Deploy interactive historical holograms, 3D hologram tour guides, and multilingual museum docents for heritage sites, attractions, and luxury hotel lobbies.",
     infoDepth: {
       what: "HS Global AI provides AI Digital Human and 3D holographic display solutions for tourism, museums, heritage sites, and exhibition halls, supporting visitor guidance, multilingual storytelling, historical document Q&A, and interactive docent presentations.",
       why: "Cultural institutions and exhibition spaces deploy AI Digital Humans to engage international tourists in native languages, provide 24/7 autonomous docent assistance, bring historical artifacts to life, and relieve front-desk information queues.",

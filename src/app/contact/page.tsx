@@ -3,9 +3,9 @@ import ContactClient from "./ContactClient";
 import { getAvailablePdfFilenames } from "@/lib/downloads";
 
 export const metadata: Metadata = {
-  title: "Contact HS Global AI | AI Digital Human Solutions",
+  title: "Contact Sales & Book a Live Demo",
   description:
-    "Contact HS Global AI to schedule a live product demo, consult on enterprise AI avatar deployments, or inquire about 3D Hologram Box hardware.",
+    "Schedule a live demo with HS Global AI for DIHUAVA offline AI Digital Humans, 3D Hologram Boxes, and Spatial Displays. Request enterprise pricing.",
   alternates: {
     canonical: "/contact",
   },

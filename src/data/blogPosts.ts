@@ -2,6 +2,8 @@ export interface BlogPost {
     id: string;
     slug: string;
     title: string;
+    metaTitle?: string;
+    metaDescription?: string;
     category: string;
     date: string;
     readTime: string;
@@ -291,6 +293,9 @@ DIHUAVA automatically detects the visitor's spoken language and accent, switchin
         id: "4",
         slug: "ai-product-catalogue",
         title: "AI Product Catalogue: The Future of Smart Selling & Interactive Displays",
+        metaTitle: "What Is an AI Product Catalogue? (Retail)",
+        metaDescription:
+            "Learn what an AI product catalogue is and how interactive 3D retail displays with conversational avatars drive product discovery and in-store sales.",
         category: "Smart Retail",
         date: "April 28, 2026",
         readTime: "9 min read",
@@ -534,6 +539,9 @@ Ready to bring AI digital human avatars to your retail stores or shopping center
         id: "7",
         slug: "why-100-offline-ai",
         title: "Why 100% Offline AI is the Future of Enterprise Technology",
+        metaTitle: "100% Offline AI for Enterprise Security",
+        metaDescription:
+            "Why enterprises choose 100% offline, air-gapped AI over cloud APIs: local LLMs, zero data leakage, low latency, and full data sovereignty on edge GPUs.",
         category: "Security & Privacy",
         date: "April 08, 2026",
         readTime: "9 min read",
@@ -663,6 +671,9 @@ Ready to evaluate an air-gapped deployment? Reach out to our engineering team to
         id: "8",
         slug: "what-is-a-digital-human-avatar",
         title: "What is a Digital Human Avatar? How AI Avatars Are Transforming Business",
+        metaTitle: "What Is a Digital Human Avatar? (B2B Guide)",
+        metaDescription:
+            "Learn what a digital human avatar is, how it differs from a chatbot or digital avatar, and how enterprises deploy offline 3D AI avatars across venues.",
         category: "Digital Humans",
         date: "April 07, 2026",
         readTime: "11 min read",
@@ -822,6 +833,9 @@ Want to see how a digital human avatar can work for your business?
         id: "9",
         slug: "ai-patient-triage-healthcare-guidance",
         title: "AI Patient Triage: How AI Digital Humans Can Support Healthcare Intake & Guidance",
+        metaTitle: "AI Patient Intake & Healthcare Guidance",
+        metaDescription:
+            "See how 100% offline AI Digital Humans support non-clinical hospital patient intake, check-in, wayfinding, and 29+ language guidance with full privacy.",
         category: "Healthcare AI",
         date: "September 4, 2026",
         readTime: "9 min read",
@@ -1019,6 +1033,9 @@ Explore how DIHUAVA Offline AI Digital Human Software can support non-clinical p
         id: "10",
         slug: "what-is-virtual-try-on-technology",
         title: "What Is Virtual Try-On Technology? How AI Is Transforming Interactive Retail",
+        metaTitle: "What Is Virtual Try-On Technology? (Retail)",
+        metaDescription:
+            "Discover how AI Virtual Try-On technology works for luxury watches, jewellery, and smart retail mirrors using computer vision and 3D Spatial Displays.",
         category: "Retail AI",
         date: "September 4, 2026",
         readTime: "9 min read",
@@ -1208,6 +1225,9 @@ Explore how AI Digital Humans, interactive spatial displays, and 3D hologram sho
         id: "11",
         slug: "ai-digital-human-fleet-management",
         title: "How to Manage AI Digital Human & Hologram Deployments Across Multiple Locations",
+        metaTitle: "AI Digital Human Fleet Management (Guide)",
+        metaDescription:
+            "Enterprise guide to managing multi-location AI Digital Human and 3D Hologram Box fleets with centralized governance, brand safety, and 100% offline AI.",
         category: "Enterprise AI",
         date: "September 5, 2026",
         readTime: "10 min read",

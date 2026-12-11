@@ -46,17 +46,19 @@ export async function generateMetadata({ params }: BlogPageProps): Promise<Metad
   const bannerImageUrl = post.bannerImage.startsWith("http")
     ? post.bannerImage
     : `${baseUrl}${post.bannerImage.startsWith("/") ? "" : "/"}${post.bannerImage}`;
+  const seoTitle = post.metaTitle || post.title;
+  const seoDescription = post.metaDescription || post.snippet;
 
   return {
-    title: post.title,
-    description: post.snippet,
+    title: seoTitle,
+    description: seoDescription,
     keywords: post.tags,
     alternates: {
       canonical: articleUrl,
     },
     openGraph: {
-      title: post.title,
-      description: post.snippet,
+      title: seoTitle,
+      description: seoDescription,
       type: "article",
       url: articleUrl,
       images: [
@@ -70,8 +72,8 @@ export async function generateMetadata({ params }: BlogPageProps): Promise<Metad
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
-      description: post.snippet,
+      title: seoTitle,
+      description: seoDescription,
       images: [bannerImageUrl],
     },
   };

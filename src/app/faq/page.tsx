@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import FaqClient from "./FaqClient";
 
 export const metadata: Metadata = {
-  title: "FAQ | HS Global AI",
+  title: "AI Digital Human & Hologram Box FAQ",
   description:
     "Find answers to common questions about DIHUAVA AI Digital Humans, 3D Hologram Box specs, on-device hardware requirements, data privacy, and integration.",
   alternates: {

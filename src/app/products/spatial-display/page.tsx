@@ -3,14 +3,14 @@ import SpatialDisplayClient from "./SpatialDisplayClient";
 import { getLocalizedAlternates } from "@/i18n/config";
 
 export const metadata: Metadata = {
-  title: "Spatial Display | Glasses-Free 3D Display | HS Global AI",
+  title: "Glasses-Free 3D Spatial Display — 4K Panel",
   description:
-    "Naked-eye 3D spatial AI displays delivering glasses-free immersive visual experiences and real-time interactive avatars for high-impact commercial environments.",
+    "Ultra-slim 6 cm glasses-free 3D Spatial Display in 32\" to 86\" 4K touch panels with naked-eye light-field optics and offline DIHUAVA AI avatars. Book a demo.",
   alternates: getLocalizedAlternates("/products/spatial-display"),
   openGraph: {
-    title: "Spatial Display | Glasses-Free 3D Display | HS Global AI",
+    title: "Glasses-Free 3D Spatial Display — 4K Panel | HS Global AI",
     description:
-      "Naked-eye 3D spatial AI displays delivering glasses-free immersive visual experiences and real-time interactive avatars for high-impact commercial environments.",
+      "Ultra-slim 6 cm glasses-free 3D Spatial Display in 32\" to 86\" 4K touch panels with naked-eye light-field optics and offline DIHUAVA AI avatars. Book a demo.",
     url: "https://www.hsglobalai.com/products/spatial-display",
     images: [
       {
@@ -23,9 +23,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Spatial Display | Glasses-Free 3D Display | HS Global AI",
+    title: "Glasses-Free 3D Spatial Display — 4K Panel | HS Global AI",
     description:
-      "Naked-eye 3D spatial AI displays delivering glasses-free immersive visual experiences and real-time interactive avatars for high-impact commercial environments.",
+      "Ultra-slim 6 cm glasses-free 3D Spatial Display in 32\" to 86\" 4K touch panels with naked-eye light-field optics and offline DIHUAVA AI avatars. Book a demo.",
     images: ["https://www.hsglobalai.com/products/spatial-display/spatial-display.png"],
   },
 };

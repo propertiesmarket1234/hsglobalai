@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import PrivacyClient from "./PrivacyClient";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | HS Global AI",
+  title: "Privacy Policy",
   description:
     "Read the HS Global AI Privacy Policy detailing our on-device air-gapped data privacy commitment, data collection practices, and user rights.",
   alternates: {

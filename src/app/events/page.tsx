@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import EventsClient from "./EventsClient";
 
 export const metadata: Metadata = {
-  title: "AI Exhibitions & Events | HS Global AI",
+  title: "AI Hologram Exhibitions & Live Events",
   description:
-    "Discover HS Global AI's global exhibitions, product launches, and industry tradeshow appearances showcasing AI Digital Humans and 3D Hologram displays.",
+    "See HS Global AI's 3D Hologram Boxes and AI Digital Humans at global tradeshows, exhibitions, and brand activations. Book an event hologram showcase.",
   alternates: {
     canonical: "/events",
   },

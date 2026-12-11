@@ -3,7 +3,7 @@ import ContactClient from "../ContactClient";
 import { getAvailablePdfFilenames } from "@/lib/downloads";
 
 export const metadata: Metadata = {
-  title: "Download Center & Product Specs | HS Global AI",
+  title: "Download Center & Product Datasheets",
   description:
     "Access technical datasheets, product specification briefs, and enterprise documentation for DIHUAVA AI Digital Humans and 3D Hologram Box displays.",
   alternates: {

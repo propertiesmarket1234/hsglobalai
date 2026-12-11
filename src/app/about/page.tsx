@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import AboutClient from "./AboutClient";
 
 export const metadata: Metadata = {
-  title: "About HS Global AI | AI Digital Humans & Immersive AI",
+  title: "About Us | Enterprise AI Digital Humans",
   description:
     "Learn about HS GLOBAL SG PTE LTD, leading innovation in AI Digital Humans, on-device neural processing, and 3D spatial display hardware for global enterprises.",
   alternates: {

@@ -3,14 +3,14 @@ import HolographicDisplayClient from "./HolographicDisplayClient";
 import { getLocalizedAlternates } from "@/i18n/config";
 
 export const metadata: Metadata = {
-  title: "AI Hologram Box & 3D Hologram Display | HS Global AI",
+  title: "AI Hologram Box & 3D Holographic Display",
   description:
-    "Explore HS Global AI's 3D Hologram Display Box in 55\", 65\", 75\", and 86\" sizes, with 4K Ultra-HD optical glass, AI computing, sensors, and DIHUAVA integration.",
+    "Commercial AI Hologram Box & 3D holographic display in 55\", 65\", 75\", and 86\" 4K optical glass with built-in offline DIHUAVA AI computing. Request specs.",
   alternates: getLocalizedAlternates("/products/holographic-display"),
   openGraph: {
-    title: "AI Hologram Box & 3D Hologram Display | HS Global AI",
+    title: "AI Hologram Box & 3D Holographic Display | HS Global AI",
     description:
-      "Explore HS Global AI's 3D Hologram Display Box in 55\", 65\", 75\", and 86\" sizes, with 4K Ultra-HD optical glass, AI computing, sensors, and DIHUAVA integration.",
+      "Commercial AI Hologram Box & 3D holographic display in 55\", 65\", 75\", and 86\" 4K optical glass with built-in offline DIHUAVA AI computing. Request specs.",
     url: "https://www.hsglobalai.com/products/holographic-display",
     images: [
       {
@@ -23,9 +23,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI Hologram Box & 3D Hologram Display | HS Global AI",
+    title: "AI Hologram Box & 3D Holographic Display | HS Global AI",
     description:
-      "Explore HS Global AI's 3D Hologram Display Box in 55\", 65\", 75\", and 86\" sizes, with 4K Ultra-HD optical glass, AI computing, sensors, and DIHUAVA integration.",
+      "Commercial AI Hologram Box & 3D holographic display in 55\", 65\", 75\", and 86\" 4K optical glass with built-in offline DIHUAVA AI computing. Request specs.",
     images: ["https://www.hsglobalai.com/products/digital-humans/digital-human-new.png"],
   },
 };
