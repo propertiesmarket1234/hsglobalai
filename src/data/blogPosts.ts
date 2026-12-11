@@ -28,7 +28,7 @@ export const blogPosts: BlogPost[] = [
             "How companies are leveraging local AI digital human avatars to automate workflow bottlenecks, streamline customer onboarding, and achieve 100% data privacy with Low Latency.",
         author: "HS Global AI Enterprise Team",
         featured: true,
-        bannerImage: "/images/blog/ai_business_automation_overview.jpg",
+        bannerImage: "/images/blog/ai_business_automation_overview_v2.jpg",
         bannerBg: "from-cyan-950 via-blue-950/80 to-black",
         accentColor: "cyan",
         icon: "bot",
@@ -141,7 +141,7 @@ Bring next-generation AI Digital Humans to your business locations, customer ser
             "An executive architectural guide comparing low latency, security, bandwidth consumption, and total cost of ownership between cloud-hosted AI APIs and local Edge AI processing.",
         author: "HS Global AI Infrastructure Team",
         featured: false,
-        bannerImage: "/images/blog/edge_ai_vs_cloud_ai_infrastructure.jpg",
+        bannerImage: "/images/blog/edge_ai_vs_cloud_ai_infrastructure_v2.jpg",
         bannerBg: "from-cyan-950 via-sky-950/80 to-black",
         accentColor: "cyan",
         icon: "zap",
@@ -166,7 +166,7 @@ Regulated industries—such as [banking and financial institutions](/industries/
 
 ## Infrastructure Breakdown
 
-![Edge AI vs. Cloud AI Infrastructure Architecture Comparison](/images/blog/edge_ai_vs_cloud_ai_infrastructure.jpg)
+![Edge AI vs. Cloud AI Infrastructure Architecture Comparison](/images/blog/edge_ai_vs_cloud_ai_infrastructure_v2.jpg)
 
 1. **Bandwidth Savings:** Local model execution eliminates continuous high-resolution video and audio streaming back and forth across WAN networks.
 2. **Deterministic Reliability:** Edge AI continues to function seamlessly during internet outages, regional ISP failures, or server downtime.
@@ -202,7 +202,7 @@ Because all data processing occurs locally on physical hardware inside your faci
             "How interactive 3D digital humans provide human-like customer engagement, personalized product recommendations, and instant query resolution in physical spaces.",
         author: "HS Global AI Customer Experience Team",
         featured: false,
-        bannerImage: "/images/blog/blog_banner_customer_support.png",
+        bannerImage: "/images/blog/ai_for_business_customer_engagement_support_v2.jpg",
         bannerBg: "from-cyan-950 via-sky-950/80 to-black",
         accentColor: "cyan",
         icon: "message",
@@ -298,7 +298,7 @@ DIHUAVA automatically detects the visitor's spoken language and accent, switchin
             "Transforming static retail displays into interactive digital product showcases driven by 3D holographic avatars that recommend products in real-time.",
         author: "HS Global AI Retail Division",
         featured: false,
-        bannerImage: "/images/blog/blog_banner_product_catalogue.png",
+        bannerImage: "/images/blog/ai_product_catalogue_smart_selling.jpg",
         bannerBg: "from-cyan-950 via-sky-950/80 to-black",
         accentColor: "cyan",
         icon: "retail",
@@ -356,7 +356,7 @@ Yes. Powered by DIHUAVA's multilingual speech engine, avatars detect spoken lang
             "Serving international customers with 29+ global languages, voice cloning, and automatic accent recognition using neural speech synthesis on edge hardware.",
         author: "HS Global AI Voice Engineering",
         featured: false,
-        bannerImage: "/images/blog/blog_banner_multilingual.png",
+        bannerImage: "/images/blog/multilingual_ai_global_business.jpg",
         bannerBg: "from-blue-950 via-cyan-950/80 to-black",
         accentColor: "blue",
         icon: "globe",
@@ -408,7 +408,7 @@ The speech recognition module analyzes the visitor's initial spoken words with r
             "In-store digital docents and hologram kiosks are doubling foot-traffic conversion rates and revolutionizing customer assistance in physical shopping centers.",
         author: "HS Global AI Retail Division",
         featured: false,
-        bannerImage: "/images/blog/blog_banner_retail.png",
+        bannerImage: "/images/blog/ai_in_retail_digital_human_avatars.jpg",
         bannerBg: "from-rose-950 via-pink-950/80 to-black",
         accentColor: "rose",
         icon: "store",
@@ -541,7 +541,7 @@ Ready to bring AI digital human avatars to your retail stores or shopping center
             "Exploring how strict privacy regulations, corporate compliance mandates, and air-gapped security policies are driving enterprise adoption of on-device AI.",
         author: "HS Global AI Cybersecurity Team",
         featured: false,
-        bannerImage: "/images/blog/blog_banner_offline_security.png",
+        bannerImage: "/images/blog/why_100_offline_ai_enterprise.jpg",
         bannerBg: "from-slate-900 via-zinc-950 to-black",
         accentColor: "slate",
         icon: "shield",
@@ -670,7 +670,7 @@ Ready to evaluate an air-gapped deployment? Reach out to our engineering team to
             "A complete technical guide to digital human technology, neural rendering, multi-modal LLMs, 3D spatial displays, and enterprise deployment.",
         author: "HS Global AI Team",
         featured: false,
-        bannerImage: "/images/blog/blog_banner_digital_human.png",
+        bannerImage: "/images/blog/what_is_a_digital_human_avatar.jpg",
         bannerBg: "from-indigo-950 via-purple-950/80 to-black",
         accentColor: "cyan",
         icon: "user",
@@ -829,7 +829,7 @@ Want to see how a digital human avatar can work for your business?
             "Learn how AI Digital Humans can support healthcare patient intake, guidance, navigation, multilingual assistance, and privacy-focused offline AI with DIHUAVA.",
         author: "HS Global AI Healthcare Solutions Team",
         featured: true,
-        bannerImage: "/images/blog/blog_banner_healthcare_triage.png",
+        bannerImage: "/images/blog/ai_patient_triage_healthcare_guidance.jpg",
         bannerBg: "from-cyan-950 via-teal-950/80 to-black",
         accentColor: "cyan",
         icon: "hospital",
@@ -1026,7 +1026,7 @@ Explore how DIHUAVA Offline AI Digital Human Software can support non-clinical p
             "Learn how Virtual Try-On technology uses AI and computer vision to create interactive retail product experiences across smart mirrors, kiosks and immersive displays.",
         author: "HS Global AI Retail AI Team",
         featured: true,
-        bannerImage: "/products/virtual-try-on/virtual-try-on.png",
+        bannerImage: "/images/blog/virtual_try_on_technology_retail.jpg",
         bannerBg: "from-cyan-950 via-sky-950/80 to-black",
         accentColor: "cyan",
         icon: "retail",
