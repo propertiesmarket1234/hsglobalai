@@ -9,7 +9,7 @@ export interface FeatureRelatedLink {
   category: "Industry" | "Guide";
 }
 
-export interface P1FeatureSeoConfig {
+export interface FeatureSeoConfig {
   slug: string;
   metaTitle: string;
   metaDescription: string;
@@ -26,10 +26,10 @@ export interface P1FeatureSeoConfig {
 }
 
 /**
- * Server-safe single source of truth strictly for Phase 2A (Track 2 P1) DIHUAVA feature pages.
- * P2 feature slugs (`avatar-customization`, `persona-management`) are intentionally excluded here.
+ * Server-safe single source of truth for all 5 DIHUAVA feature subpages
+ * (Phase 2A P1 + Phase 2B P2).
  */
-export const P1_DIHUAVA_FEATURE_SEO: Record<string, P1FeatureSeoConfig> = {
+export const DIHUAVA_FEATURE_SEO: Record<string, FeatureSeoConfig> = {
   "ai-product-catalog": {
     slug: "ai-product-catalog",
     metaTitle: "AI Product Catalog Software for Kiosks | DIHUAVA",
@@ -173,6 +173,106 @@ export const P1_DIHUAVA_FEATURE_SEO: Record<string, P1FeatureSeoConfig> = {
         question: "How fast is document indexing?",
         answer:
           "Document indexing typically takes 10 to 60 seconds per file, depending on document length and local GPU processing power.",
+      },
+    ],
+  },
+
+  "avatar-customization": {
+    slug: "avatar-customization",
+    metaTitle: "Custom AI Digital Human & Voice Cloning | DIHUAVA",
+    metaDescription:
+      "Create custom branded AI digital humans with zero-shot neural voice cloning from a 5–30s audio clip. Photoreal 60 FPS on-device rendering. Request a demo.",
+    softwareName: "DIHUAVA Custom AI Digital Human & Zero-Shot Voice Cloning",
+    featureList: [
+      "Real-Time On-Device Phoneme Lip-Sync Generation",
+      "State-Driven Presence Transitions (Idle, Listening, Thinking, Speaking)",
+      "Zero-Shot Neural Voice Cloning from a 5–30s Audio Clip",
+      "Per-Avatar Checksum-Verified 24kHz Voice Profiles",
+      "Multi-Avatar Instant Character Switching On-Device",
+    ],
+    headings: {
+      capabilities: "Custom Digital Human Rendering & Voice Cloning Capabilities",
+      workflow: "How Custom Branded AI Avatars Are Built & Deployed",
+      useCases: "Branded Digital Human Applications Across Industries",
+      faq: "Custom AI Avatar & Voice Cloning FAQs",
+    },
+    relatedLinks: [
+      { label: "Corporate Headquarters & Reception Solutions", href: "/industries/corporate", category: "Industry" },
+      { label: "Luxury Hospitality & Tourism Concierge", href: "/industries/tourism", category: "Industry" },
+      { label: "Banking & Financial Advisory Solutions", href: "/industries/banking", category: "Industry" },
+      { label: "Trade Shows, Expos & Events", href: "/events", category: "Industry" },
+      { label: "Guide: What Is a Digital Human Avatar?", href: "/blog/what-is-a-digital-human-avatar", category: "Guide" },
+    ],
+    faqs: [
+      {
+        question: "How long does voice cloning take to set up?",
+        answer:
+          "Voice cloning takes under 5 minutes. You upload a 5 to 30 second clean audio recording, and our system pre-encodes the neural voice profile automatically.",
+      },
+      {
+        question: "Does the voice cloning require cloud connections during operation?",
+        answer:
+          "No. Once the voice profile is encoded into the avatar package, all neural voice synthesis runs 100% locally on your device's GPU with zero internet connection required.",
+      },
+      {
+        question: "Can one kiosk host multiple different avatars?",
+        answer:
+          "Yes! A single kiosk can store multiple persona packages and allow visitors to switch between characters on screen instantly.",
+      },
+      {
+        question: "What happens if I don't provide a voice recording?",
+        answer:
+          "The platform automatically assigns a high-quality, gender-correct neural fallback voice matched to your avatar's persona.",
+      },
+    ],
+  },
+
+  "persona-management": {
+    slug: "persona-management",
+    metaTitle: "Enterprise AI Persona Management & Brand Safety | DIHUAVA",
+    metaDescription:
+      "Swap kiosk roles across retail, banking, and healthcare with zero-code persona packages, brand safety guardrails, and ephemeral session privacy on DIHUAVA.",
+    softwareName: "DIHUAVA Enterprise AI Persona Management & Brand Safety",
+    featureList: [
+      "Zero-Code Self-Contained Persona Package (.zip) Swaps",
+      "Pre-Generated Opening Greetings with Zero Thinking Pause",
+      "Domain Intent Classification and Multi-Turn Follow-Up Routing",
+      "Ephemeral Session Memory Auto-Wiped Upon Visitor Exit",
+      "Real-Time Visitor Barge-In and Idle Screen Video Advertising",
+    ],
+    headings: {
+      capabilities: "Multi-Vertical Persona Governance & Brand Safety Controls",
+      workflow: "How Zero-Code Persona Swapping Works Across Kiosks",
+      useCases: "Multi-Location Persona Deployments Across Verticals",
+      faq: "Enterprise AI Persona Management FAQs",
+    },
+    relatedLinks: [
+      { label: "Retail & Luxury Showroom Solutions", href: "/industries/retail", category: "Industry" },
+      { label: "Healthcare & Hospital Reception Solutions", href: "/industries/healthcare", category: "Industry" },
+      { label: "Banking VIP Lounge Solutions", href: "/industries/banking", category: "Industry" },
+      { label: "Trade Shows & Exhibition Booths", href: "/events", category: "Industry" },
+      { label: "Guide: AI Digital Human Fleet Management", href: "/blog/ai-digital-human-fleet-management", category: "Guide" },
+    ],
+    faqs: [
+      {
+        question: "Do we need software developers to change our avatar's role?",
+        answer:
+          "No! Persona packages are completely self-contained. You drop a new package into the dashboard, and the software transforms roles automatically.",
+      },
+      {
+        question: "Can a visitor interrupt the avatar while it is talking?",
+        answer:
+          "Yes. Our barge-in feature detects incoming visitor speech mid-sentence, causing the avatar to stop speaking immediately and listen.",
+      },
+      {
+        question: "Is customer data stored permanently during conversations?",
+        answer:
+          "No. Session memory retains context only while the visitor is present. As soon as the interaction ends, all personal data is wiped.",
+      },
+      {
+        question: "What does the kiosk display when no one is talking to it?",
+        answer:
+          "The display runs your brand's idle ad video reel, automatically waking and greeting visitors when someone approaches.",
       },
     ],
   },

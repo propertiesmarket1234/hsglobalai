@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getLocalizedAlternates } from "@/i18n/config";
 import { getDictionary } from "@/i18n/getDictionary";
-import { P1_DIHUAVA_FEATURE_SEO } from "@/data/dihuavaFeatureSeo";
+import { DIHUAVA_FEATURE_SEO } from "@/data/dihuavaFeatureSeo";
 import PlatformClient, { platformData } from "./PlatformClient";
 
 interface PageProps {
@@ -22,22 +22,22 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const p1Seo = P1_DIHUAVA_FEATURE_SEO[slug];
+  const featureSeo = DIHUAVA_FEATURE_SEO[slug];
 
-  if (p1Seo) {
+  if (featureSeo) {
     return {
-      title: { absolute: p1Seo.metaTitle },
-      description: p1Seo.metaDescription,
+      title: { absolute: featureSeo.metaTitle },
+      description: featureSeo.metaDescription,
       alternates: getLocalizedAlternates(`/products/ai-digital-human/${slug}`),
       openGraph: {
-        title: p1Seo.metaTitle,
-        description: p1Seo.metaDescription,
+        title: featureSeo.metaTitle,
+        description: featureSeo.metaDescription,
         url: `https://www.hsglobalai.com/products/ai-digital-human/${slug}`,
       },
       twitter: {
         card: "summary_large_image",
-        title: p1Seo.metaTitle,
-        description: p1Seo.metaDescription,
+        title: featureSeo.metaTitle,
+        description: featureSeo.metaDescription,
       },
     };
   }
@@ -99,19 +99,19 @@ export default async function DihuavaCapabilityPage({ params }: PageProps) {
     ],
   };
 
-  const p1Seo = P1_DIHUAVA_FEATURE_SEO[slug];
+  const featureSeo = DIHUAVA_FEATURE_SEO[slug];
 
-  const softwareSchema = p1Seo
+  const softwareSchema = featureSeo
     ? {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "@id": `https://www.hsglobalai.com/products/ai-digital-human/${slug}#software`,
-        name: p1Seo.softwareName,
+        name: featureSeo.softwareName,
         applicationCategory: "BusinessApplication",
         operatingSystem: "Windows 11 (64-bit), Linux (Ubuntu 22.04 LTS)",
-        description: p1Seo.metaDescription,
+        description: featureSeo.metaDescription,
         url: `https://www.hsglobalai.com/products/ai-digital-human/${slug}`,
-        featureList: p1Seo.featureList,
+        featureList: featureSeo.featureList,
         isPartOf: {
           "@type": "SoftwareApplication",
           "@id": "https://www.hsglobalai.com/products/ai-digital-human#software",
@@ -126,12 +126,12 @@ export default async function DihuavaCapabilityPage({ params }: PageProps) {
       }
     : null;
 
-  const faqSchema = p1Seo
+  const faqSchema = featureSeo
     ? {
         "@context": "https://schema.org",
         "@type": "FAQPage",
         "@id": `https://www.hsglobalai.com/products/ai-digital-human/${slug}#faq`,
-        mainEntity: p1Seo.faqs.map((item) => ({
+        mainEntity: featureSeo.faqs.map((item) => ({
           "@type": "Question",
           name: item.question,
           acceptedAnswer: {

@@ -1027,10 +1027,10 @@ export const en = {
     },
     "avatar-customization": {
       badge: "FEATURE DEEP DIVE",
-      title: "Avatar & Zero-Shot Voice Cloning",
+      title: "Custom AI Digital Human & Zero-Shot Voice Cloning",
       subtitle: "Your Brand's Face and Authentic Voice Generated Once, Running Real-Time On-Device",
       description: "A photoreal video persona paired with zero-shot neural voice cloning. Upload a single 5 to 30 second audio clip and reference photo to deploy an interactive digital human running locally at 60 FPS with zero cloud dependencies.",
-      overviewHeading: "Photoreal Persona & Zero-Shot Voice Synthesis Pipeline",
+      overviewHeading: "Branded Photoreal Avatar & Zero-Shot Voice Synthesis Pipeline",
       nextFeatureName: "Document Intelligence & Local RAG",
     },
     "document-intelligence": {
@@ -1051,10 +1051,10 @@ export const en = {
     },
     "persona-management": {
       badge: "FEATURE DEEP DIVE",
-      title: "Persona Management & Brand Safety",
+      title: "Enterprise AI Persona Management & Brand Safety",
       subtitle: "Transform Verticals by Uploading Self-Contained Persona Packages—Zero Code Required",
       description: "A persona is a self-contained package: avatar videos, voice profile, pre-generated greetings, domain knowledge, product catalogue, and on-screen skin. Drop in a new package to transform your kiosk instantly.",
-      overviewHeading: "Zero-Code Vertical Transformation & Empathetic Engagement",
+      overviewHeading: "Zero-Code Vertical Persona Packages & Session Privacy",
       nextFeatureName: "AI Product Catalogue & Upselling",
     },
     "ai-product-catalog": {

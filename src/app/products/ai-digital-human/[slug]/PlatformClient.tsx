@@ -9,7 +9,7 @@ import { useParams, usePathname } from "next/navigation";
 import { useState } from "react";
 import { Locale, getLocaleFromPathname, getLocalizedPath } from "@/i18n/config";
 import { getDictionary } from "@/i18n/getDictionary";
-import { P1_DIHUAVA_FEATURE_SEO } from "@/data/dihuavaFeatureSeo";
+import { DIHUAVA_FEATURE_SEO } from "@/data/dihuavaFeatureSeo";
 import {
   UserCheck,
   FileText,
@@ -1003,8 +1003,8 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
 
   const canonicalSlug = slugMap[rawSlug] || rawSlug;
   const data = platformData[canonicalSlug];
-  const p1Seo = currentLocale === "en" ? P1_DIHUAVA_FEATURE_SEO[canonicalSlug] : undefined;
-  const faqItems = p1Seo ? p1Seo.faqs : data?.faq || [];
+  const featureSeo = currentLocale === "en" ? DIHUAVA_FEATURE_SEO[canonicalSlug] : undefined;
+  const faqItems = featureSeo ? featureSeo.faqs : data?.faq || [];
 
   const capLoc = (dict.capabilityPages as any)?.[canonicalSlug] || {};
   const genLoc = (dict.capabilityPages as any)?.general || {};
@@ -1054,7 +1054,7 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
               <ChevronLeft className="w-4 h-4" /> {genLoc.returnOverview || "Return to DIHUAVA Platform Overview"}
             </Link>
             <Link
-              href={lPath(p1Seo ? "/products/ai-digital-human#specifications" : `/products/ai-digital-human/${data.slug}`)}
+              href={lPath(featureSeo ? "/products/ai-digital-human#specifications" : `/products/ai-digital-human/${data.slug}`)}
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--lp-ink)] border border-[var(--lp-line)] bg-[var(--lp-card)] px-3 py-1 rounded-full shadow-2xs transition-colors hover:bg-[var(--lp-tile)]"
             >
               <span>{genLoc.viewSpecs || "Platform Specs Brief"}</span>
@@ -1242,7 +1242,7 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
               {slugUI.technicalCapabilities}
             </span>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--lp-ink)] md:text-4xl">
-              {p1Seo?.headings.capabilities || slugUI.microFeaturesTitle}
+              {featureSeo?.headings.capabilities || slugUI.microFeaturesTitle}
             </h2>
           </div>
 
@@ -1273,7 +1273,7 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
               {slugUI.workflowBreakdown}
             </span>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--lp-ink)] md:text-4xl">
-              {p1Seo?.headings.workflow || genLoc.howItWorksTitle || slugUI.howItWorksTitle}
+              {featureSeo?.headings.workflow || genLoc.howItWorksTitle || slugUI.howItWorksTitle}
             </h2>
           </div>
 
@@ -1333,7 +1333,7 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
             Target Deployments
           </span>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--lp-ink)] sm:text-4xl">
-            {p1Seo?.headings.useCases || genLoc.useCasesTitle || "Primary Industry Applications"}
+            {featureSeo?.headings.useCases || genLoc.useCasesTitle || "Primary Industry Applications"}
           </h2>
 
           <div className="mt-10 grid gap-4 sm:grid-cols-2 text-left">
@@ -1345,9 +1345,9 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
             ))}
           </div>
 
-          {p1Seo && p1Seo.relatedLinks.length > 0 && (
+          {featureSeo && featureSeo.relatedLinks.length > 0 && (
             <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
-              {p1Seo.relatedLinks.map((link) => (
+              {featureSeo.relatedLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={lPath(link.href)}
@@ -1413,7 +1413,7 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
               FAQ
             </span>
             <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[var(--lp-ink)] sm:text-4xl">
-              {p1Seo?.headings.faq || genLoc.faqTitle || "Frequently Asked Questions"}
+              {featureSeo?.headings.faq || genLoc.faqTitle || "Frequently Asked Questions"}
             </h2>
           </div>
 
@@ -1443,7 +1443,7 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
                       <Plus className="h-4 w-4" />
                     </motion.div>
                   </button>
-                  {p1Seo ? (
+                  {featureSeo ? (
                     <div
                       id={answerId}
                       role="region"
