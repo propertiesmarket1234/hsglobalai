@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getLocalizedAlternates } from "@/i18n/config";
 import { getDictionary } from "@/i18n/getDictionary";
+import { P1_DIHUAVA_FEATURE_SEO } from "@/data/dihuavaFeatureSeo";
 import PlatformClient, { platformData } from "./PlatformClient";
 
 interface PageProps {
@@ -21,6 +22,26 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+  const p1Seo = P1_DIHUAVA_FEATURE_SEO[slug];
+
+  if (p1Seo) {
+    return {
+      title: { absolute: p1Seo.metaTitle },
+      description: p1Seo.metaDescription,
+      alternates: getLocalizedAlternates(`/products/ai-digital-human/${slug}`),
+      openGraph: {
+        title: p1Seo.metaTitle,
+        description: p1Seo.metaDescription,
+        url: `https://www.hsglobalai.com/products/ai-digital-human/${slug}`,
+      },
+      twitter: {
+        card: "summary_large_image",
+        title: p1Seo.metaTitle,
+        description: p1Seo.metaDescription,
+      },
+    };
+  }
+
   const dict = getDictionary("en");
   const capDict = (dict as Record<string, unknown> & { capabilityPages?: Record<string, { title?: string; description?: string }> }).capabilityPages?.[slug];
   const defaultData = platformData[slug];
@@ -78,12 +99,67 @@ export default async function DihuavaCapabilityPage({ params }: PageProps) {
     ],
   };
 
+  const p1Seo = P1_DIHUAVA_FEATURE_SEO[slug];
+
+  const softwareSchema = p1Seo
+    ? {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "@id": `https://www.hsglobalai.com/products/ai-digital-human/${slug}#software`,
+        name: p1Seo.softwareName,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Windows 11 (64-bit), Linux (Ubuntu 22.04 LTS)",
+        description: p1Seo.metaDescription,
+        url: `https://www.hsglobalai.com/products/ai-digital-human/${slug}`,
+        featureList: p1Seo.featureList,
+        isPartOf: {
+          "@type": "SoftwareApplication",
+          "@id": "https://www.hsglobalai.com/products/ai-digital-human#software",
+          name: "DIHUAVA",
+          url: "https://www.hsglobalai.com/products/ai-digital-human",
+        },
+        publisher: {
+          "@type": "Organization",
+          "@id": "https://www.hsglobalai.com/#organization",
+          name: "HS Global AI",
+        },
+      }
+    : null;
+
+  const faqSchema = p1Seo
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": `https://www.hsglobalai.com/products/ai-digital-human/${slug}#faq`,
+        mainEntity: p1Seo.faqs.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.answer,
+          },
+        })),
+      }
+    : null;
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
+      {softwareSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
+        />
+      )}
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
       <PlatformClient initialSlug={slug} />
     </>
   );

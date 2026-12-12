@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import CTA from "@/components/CTA";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   Maximize,
   Eye,
@@ -241,6 +241,14 @@ const faqsList = [
   {
     q: "Where can Spatial Display be deployed in enterprise settings?",
     a: "Spatial Display is purpose-built for high-traffic commercial environments including retail luxury showcases, corporate lobbies, hospital wayfinding, educational facilities, hospitality concierge desks, museums, and public exhibitions.",
+  },
+  {
+    q: "How do commercial pricing and quotes work for 3D Spatial Displays?",
+    a: "Commercial quotes depend on the selected 4K panel size (32-inch, 43-inch, 55-inch, 65-inch, 75-inch, or 86-inch), wall-mount or freestanding kiosk configuration, and optional DIHUAVA offline AI software licensing. Contact HS Global AI for a project-specific quote or download the Spatial Display datasheet from the Download Center.",
+  },
+  {
+    q: "How do I choose between 32-inch, 43-inch, 55-inch, 65-inch, 75-inch, and 86-inch Spatial Display sizes?",
+    a: "The 32-inch and 43-inch panels fit countertops, concierge desks, and luxury display cases; the 55-inch and 65-inch sizes suit retail aisles, clinic reception zones, and interactive kiosks; and the 75-inch and 86-inch 4K touch panels deliver large-format spatial visibility for showrooms, lobbies, and exhibitions.",
   },
 ];
 
@@ -549,7 +557,7 @@ export default function SpatialDisplayClient() {
           </div>
 
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--lp-ink)] mt-2 mb-4">
-            6 cm Ultra-Slim Profile &amp; 4K Resolution
+            {sPage.hardwareHighlightHeading || "6 cm Ultra-Slim 4K Naked-Eye 3D Display Specifications"}
           </h2>
 
           <div className="flex items-center justify-center gap-4 sm:gap-8 my-4">
@@ -776,6 +784,32 @@ export default function SpatialDisplayClient() {
             <p className="mt-4 text-base text-[var(--lp-ink-2)]">
               {sPage.targetDeploymentsSubtitle || "Tailored volumetric solutions engineered for high-traffic physical customer touchpoints."}
             </p>
+            {currentLocale === "en" && (
+              <p className="mt-3 text-sm text-[var(--lp-ink-2)]">
+                Also deployed across{" "}
+                <Link
+                  href={lPath("/industries/banking")}
+                  className="font-semibold text-[var(--lp-ink)] underline decoration-[var(--lp-line)] underline-offset-4 hover:text-[var(--lp-accent)] transition-colors"
+                >
+                  banking and financial services branches
+                </Link>
+                , paired with{" "}
+                <Link
+                  href={lPath("/products/ai-digital-human/ai-product-catalog")}
+                  className="font-semibold text-[var(--lp-ink)] underline decoration-[var(--lp-line)] underline-offset-4 hover:text-[var(--lp-accent)] transition-colors"
+                >
+                  DIHUAVA AI Product Catalog software
+                </Link>{" "}
+                and{" "}
+                <Link
+                  href={lPath("/blog/what-is-virtual-try-on-technology")}
+                  className="font-semibold text-[var(--lp-ink)] underline decoration-[var(--lp-line)] underline-offset-4 hover:text-[var(--lp-accent)] transition-colors"
+                >
+                  interactive virtual try-on retail experiences
+                </Link>
+                .
+              </p>
+            )}
           </div>
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -1085,7 +1119,7 @@ export default function SpatialDisplayClient() {
               {sPage.faqBadge || "Frequently Asked Questions"}
             </span>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--lp-ink)] sm:text-5xl">
-              {sPage.faqTitle || "Spatial Display FAQs"}
+              {sPage.faqTitle || "Glasses-Free 3D Spatial Display FAQs & Procurement Guide"}
             </h2>
             <p className="mt-4 max-w-2xl mx-auto text-base leading-[1.7] text-[var(--lp-ink-2)]">
               {sPage.faqDescription ||
@@ -1096,14 +1130,20 @@ export default function SpatialDisplayClient() {
           <div className="space-y-4">
             {localizedFaqs.map((faq: any, index: number) => {
               const isOpen = openFaq === index;
+              const questionId = `spatial-faq-question-${index}`;
+              const answerId = `spatial-faq-answer-${index}`;
               return (
                 <div
                   key={faq.q}
                   className="rounded-2xl border border-[var(--lp-line)] bg-[var(--lp-card)] overflow-hidden transition-all shadow-xs"
                 >
                   <button
+                    type="button"
+                    id={questionId}
+                    aria-expanded={isOpen}
+                    aria-controls={answerId}
                     onClick={() => setOpenFaq(isOpen ? null : index)}
-                    className="flex w-full items-center justify-between p-6 text-left"
+                    className="flex w-full items-center justify-between p-6 text-left cursor-pointer"
                   >
                     <span className="text-base font-semibold text-[var(--lp-ink)] pr-4">
                       {faq.q}
@@ -1116,21 +1156,22 @@ export default function SpatialDisplayClient() {
                       <Plus className="h-4 w-4" />
                     </motion.div>
                   </button>
-                  <AnimatePresence>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.25, ease: "easeInOut" }}
-                        className="overflow-hidden"
-                      >
-                        <div className="px-6 pb-6 pt-0 text-sm leading-relaxed text-[var(--lp-ink-2)]">
-                          {faq.a}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  <div
+                    id={answerId}
+                    role="region"
+                    aria-labelledby={questionId}
+                    className={`grid transition-all duration-300 ease-out ${
+                      isOpen
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "grid-rows-[0fr] opacity-0 pointer-events-none"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="px-6 pb-6 pt-0 text-sm leading-relaxed text-[var(--lp-ink-2)]">
+                        {faq.a}
+                      </div>
+                    </div>
+                  </div>
                 </div>
               );
             })}

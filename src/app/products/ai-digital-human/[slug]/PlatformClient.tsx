@@ -9,6 +9,7 @@ import { useParams, usePathname } from "next/navigation";
 import { useState } from "react";
 import { Locale, getLocaleFromPathname, getLocalizedPath } from "@/i18n/config";
 import { getDictionary } from "@/i18n/getDictionary";
+import { P1_DIHUAVA_FEATURE_SEO } from "@/data/dihuavaFeatureSeo";
 import {
   UserCheck,
   FileText,
@@ -1002,6 +1003,8 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
 
   const canonicalSlug = slugMap[rawSlug] || rawSlug;
   const data = platformData[canonicalSlug];
+  const p1Seo = currentLocale === "en" ? P1_DIHUAVA_FEATURE_SEO[canonicalSlug] : undefined;
+  const faqItems = p1Seo ? p1Seo.faqs : data?.faq || [];
 
   const capLoc = (dict.capabilityPages as any)?.[canonicalSlug] || {};
   const genLoc = (dict.capabilityPages as any)?.general || {};
@@ -1051,7 +1054,7 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
               <ChevronLeft className="w-4 h-4" /> {genLoc.returnOverview || "Return to DIHUAVA Platform Overview"}
             </Link>
             <Link
-              href={lPath(`/products/ai-digital-human/${data.slug}`)}
+              href={lPath(p1Seo ? "/products/ai-digital-human#specifications" : `/products/ai-digital-human/${data.slug}`)}
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--lp-ink)] border border-[var(--lp-line)] bg-[var(--lp-card)] px-3 py-1 rounded-full shadow-2xs transition-colors hover:bg-[var(--lp-tile)]"
             >
               <span>{genLoc.viewSpecs || "Platform Specs Brief"}</span>
@@ -1239,7 +1242,7 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
               {slugUI.technicalCapabilities}
             </span>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--lp-ink)] md:text-4xl">
-              {slugUI.microFeaturesTitle}
+              {p1Seo?.headings.capabilities || slugUI.microFeaturesTitle}
             </h2>
           </div>
 
@@ -1270,7 +1273,7 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
               {slugUI.workflowBreakdown}
             </span>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--lp-ink)] md:text-4xl">
-              {genLoc.howItWorksTitle || slugUI.howItWorksTitle}
+              {p1Seo?.headings.workflow || genLoc.howItWorksTitle || slugUI.howItWorksTitle}
             </h2>
           </div>
 
@@ -1330,7 +1333,7 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
             Target Deployments
           </span>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--lp-ink)] sm:text-4xl">
-            {genLoc.useCasesTitle || "Primary Industry Applications"}
+            {p1Seo?.headings.useCases || genLoc.useCasesTitle || "Primary Industry Applications"}
           </h2>
 
           <div className="mt-10 grid gap-4 sm:grid-cols-2 text-left">
@@ -1341,6 +1344,21 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
               </div>
             ))}
           </div>
+
+          {p1Seo && p1Seo.relatedLinks.length > 0 && (
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+              {p1Seo.relatedLinks.map((link) => (
+                <Link
+                  key={link.href}
+                  href={lPath(link.href)}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--lp-line)] bg-[var(--lp-card)] px-4 py-2 text-xs font-semibold text-[var(--lp-ink)] shadow-2xs transition-colors hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
+                >
+                  <span>{link.label}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              ))}
+            </div>
+          )}
 
           {/* Compatible Hardware Touchpoints */}
           <div className="mt-8 rounded-2xl border border-[var(--lp-line)] bg-[var(--lp-card)] p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-left shadow-2xs">
@@ -1395,18 +1413,24 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
               FAQ
             </span>
             <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[var(--lp-ink)] sm:text-4xl">
-              {genLoc.faqTitle || "Frequently Asked Questions"}
+              {p1Seo?.headings.faq || genLoc.faqTitle || "Frequently Asked Questions"}
             </h2>
           </div>
 
           <div className="space-y-4">
-            {data.faq.map((faq, i) => {
+            {faqItems.map((faq, i) => {
               const isOpen = openFaq === i;
+              const questionId = `feature-faq-question-${i}`;
+              const answerId = `feature-faq-answer-${i}`;
               return (
                 <div key={i} className="rounded-2xl border border-[var(--lp-line)] bg-[var(--lp-card)] overflow-hidden shadow-xs">
                   <button
+                    type="button"
+                    id={questionId}
+                    aria-expanded={isOpen}
+                    aria-controls={answerId}
                     onClick={() => setOpenFaq(isOpen ? null : i)}
-                    className="flex w-full items-center justify-between p-6 text-left"
+                    className="flex w-full items-center justify-between p-6 text-left cursor-pointer"
                   >
                     <span className="text-base font-semibold text-[var(--lp-ink)] pr-4">
                       {faq.question}
@@ -1419,10 +1443,29 @@ export default function PlatformClient({ initialSlug }: { initialSlug?: string }
                       <Plus className="h-4 w-4" />
                     </motion.div>
                   </button>
-                  {isOpen && (
-                    <div className="px-6 pb-6 pt-0 text-sm leading-relaxed text-[var(--lp-ink-2)] border-t border-[var(--lp-line)] pt-4">
-                      {faq.answer}
+                  {p1Seo ? (
+                    <div
+                      id={answerId}
+                      role="region"
+                      aria-labelledby={questionId}
+                      className={`grid transition-all duration-300 ease-out ${
+                        isOpen
+                          ? "grid-rows-[1fr] opacity-100"
+                          : "grid-rows-[0fr] opacity-0 pointer-events-none"
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="px-6 pb-6 text-sm leading-relaxed text-[var(--lp-ink-2)] border-t border-[var(--lp-line)] pt-4">
+                          {faq.answer}
+                        </div>
+                      </div>
                     </div>
+                  ) : (
+                    isOpen && (
+                      <div className="px-6 pb-6 pt-0 text-sm leading-relaxed text-[var(--lp-ink-2)] border-t border-[var(--lp-line)] pt-4">
+                        {faq.answer}
+                      </div>
+                    )
                   )}
                 </div>
               );

@@ -676,8 +676,8 @@ export const en = {
   },
   dihuavaPage: {
     heroBadge: "DIHUAVA Enterprise Platform",
-    heroTitle: "The AI Digital Human ",
-    heroTitleHighlight: "software layer.",
+    heroTitle: "Offline AI Digital Human Software ",
+    heroTitleHighlight: "& On-Device Platform",
     heroDescription: "DIHUAVA is our proprietary AI Digital Human software platform. It powers real-time avatars across kiosks, hologram boxes, and spatial displays with 100% offline edge execution.",
     heroSubDescription: "Air-gapped by default with 29+ global language support, document RAG, and custom zero-shot voice cloning.",
     heroCtaPrimary: "Book a Live Demo",
@@ -686,22 +686,22 @@ export const en = {
       title: "Offline AI Digital Human Software Platform | DIHUAVA",
       description: "DIHUAVA is an offline AI digital human software platform for enterprise deployment with 100% local processing, on-device RAG, and multilingual capabilities.",
     },
-    modulesTitle: "Platform Core Subsystems",
+    modulesTitle: "Modular AI Digital Human Software Capabilities",
     modulesSubtitle: "7 integrated modules powering autonomous conversational avatars and interactive kiosks.",
-    pillarsTitle: "8 Architectural Pillars",
+    pillarsTitle: "On-Device AI Digital Human Architecture and Offline Processing",
     pillarsSubtitle: "Industrial-grade edge computing & real-time graphics pipeline.",
-    howItWorksTitle: "How DIHUAVA Operates",
+    howItWorksTitle: "How DIHUAVA Works: From Local Speech Recognition to 3D Rendering",
     howItWorksSubtitle: "From local data input to interactive hardware execution in 4 seamless steps.",
     voiceTitle: "Neural Voice Synthesis Engine",
     voiceSubtitle: "29+ Global Languages, regional accents, and zero-shot brand voice cloning.",
-    personaTitle: "Pre-Built Vertical Personas",
+    personaTitle: "Pre-Built Enterprise AI Personas & Kiosk Packaging",
     personaSubtitle: "Zero-code vertical drop-in packages for retail, healthcare, banking, and corporate environments.",
     customPersonaTitle: "Custom AI Persona Blueprint",
     customPersonaSubtitle: "Tailor visual appearance, voice, personality, and brand identity to your exact specifications.",
     comparisonTitle: "Platform Feature Comparison",
-    comparisonSubtitle: "Why enterprise leaders choose DIHUAVA on-device stack over standard cloud avatar services.",
-    specsTitle: "Technical Platform Specifications",
-    faqTitle: "Frequently Asked Questions",
+    comparisonSubtitle: "Offline AI Digital Human Platform vs. Cloud & Creator Avatar Services",
+    specsTitle: "Hardware, GPU & Deployment Specifications for DIHUAVA",
+    faqTitle: "Frequently Asked Questions About DIHUAVA Offline AI Software",
     coreModules: [
       {
         id: "selfie-engine",
@@ -920,46 +920,92 @@ export const en = {
       },
     ],
     comparisonTable: [
-      { feature: "AI Processing", dihuava: "Local / On-Device", cloud: "Cloud-Based" },
-      { feature: "Internet Dependency", dihuava: "Designed for Offline Operation", cloud: "Typically Requires Connectivity" },
-      { feature: "Voice Processing", dihuava: "Local Processing", cloud: "May Use Remote Processing" },
-      { feature: "Languages", dihuava: "29+ Local Languages", cloud: "Depends on Provider" },
-      { feature: "Selfie Experience", dihuava: "Local Compositing", cloud: "Cloud-Dependent Workflows" },
-      { feature: "Live Character", dihuava: "Real-Time Face Tracking", cloud: "Depends on Implementation" },
-      { feature: "Data Architecture", dihuava: "Edge / Air-Gapped Deployment", cloud: "Cloud Infrastructure" },
+      {
+        feature: "Data Privacy & Data Residency",
+        dihuava: "Local on-device execution; voice input and document queries remain on premises without mandatory cloud transmission",
+        cloud: "Queries streamed to third-party cloud servers with external logging and multi-tenant residency",
+      },
+      {
+        feature: "Network Dependency",
+        dihuava: "Operates offline locally; continuous broadband is not required for daily autonomous avatar interactions",
+        cloud: "Requires continuous high-bandwidth internet connectivity; sessions fail during network outages",
+      },
+      {
+        feature: "Conversational Latency",
+        dihuava: "Local GPU inference avoids cloud network round-trips and external API queue delays",
+        cloud: "Subject to variable WAN latency, router jitter, and public cloud queue backpressure",
+      },
+      {
+        feature: "Licensing & Operating Cost",
+        dihuava: "On-premise deployment can avoid recurring cloud API usage charges. Software licensing, maintenance, updates, and support terms depend on the agreed commercial package.",
+        cloud: "Unpredictable recurring expenses scaling linearly with customer conversation minutes and token volume",
+      },
+      {
+        feature: "Deployment Form Factors",
+        dihuava: "Native hardware driver integration for interactive touch kiosks, 3D hologram boxes, and spatial displays",
+        cloud: "Primarily web browser embeds with limited native peripheral hardware support",
+      },
+      {
+        feature: "Real-Time Enterprise Interaction vs. Creator Video Tools",
+        dihuava: "Built for live two-way voice, on-device document RAG, and physical venue kiosks rather than pre-rendered marketing clips",
+        cloud: "Creator-focused avatar services primarily render asynchronous videos or browser widgets tied to external cloud APIs",
+      },
     ],
     productSpecs: [
-      { label: "Core AI Architecture", value: "Fully local on-device voice & conversation platform" },
-      { label: "Supported Languages", value: "29+ Global Languages" },
-      { label: "Speech & Voice Engine", value: "Speech recognition, synthesis & voice cloning" },
-      { label: "Document RAG", value: "PDF, TXT, CSV & Markdown" },
-      { label: "Product Catalog", value: "Product recommendation & screen synchronization" },
-      { label: "Photo & Character", value: "Selfie With Avatar + Live Character" },
+      { label: "Software & Hardware Packaging", value: "Available as a standalone DIHUAVA software license for compatible Windows/Linux GPU hardware, or paired with optional touchscreen kiosks, 3D Hologram Boxes (55″–86″), and Spatial Displays (32″–86″)" },
+      { label: "Supported Operating Systems", value: "Windows 11 (64-bit), Linux (Ubuntu 22.04 LTS)" },
+      { label: "Processor & GPU Requirements", value: "Modern multi-core CPU, dedicated NVIDIA RTX GPU (8GB VRAM baseline recommendation; actual requirements depend on model selection, avatar resolution, and concurrent workloads)" },
+      { label: "Offline Operation Scope", value: "Core speech recognition, document retrieval (RAG), LLM reasoning, and 3D lip-sync execute locally on-device without continuous internet" },
+      { label: "Network Connectivity Role", value: "Optional for daily interaction; utilized for initial setup, software updates, remote management, and optional mobile QR photo sharing" },
+      { label: "Physical Display Outputs", value: "Interactive Touch Kiosks, 3D Hologram Boxes (55″–86″), Spatial Displays (32″–86″) via HDMI / DisplayPort" },
+      { label: "Audio & Vision Peripherals", value: "Standard directional USB microphone arrays and HD / 4K optical webcams for face tracking" },
+      { label: "Multilingual Language Coverage", value: "29+ Global Languages plus 7 Indian Regional Languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, Gujarati) with on-device language detection" },
+      { label: "Enterprise Knowledge Formats", value: "PDF, DOCX, CSV Product Catalogs, TXT, and Markdown ingested into local on-device RAG" },
     ],
     faqs: [
       {
-        q: "Does DIHUAVA require internet connectivity?",
-        a: "DIHUAVA is designed for on-device deployment where core speech recognition, document retrieval (RAG), and avatar rendering function completely offline. An active internet connection is not required for daily autonomous customer interactions, though network connectivity is used for initial installation, software updates, remote fleet management, or optional mobile QR photo sharing.",
+        q: "What is offline AI digital human software?",
+        a: "Offline AI digital human software is an application that runs conversational artificial intelligence, speech recognition, local knowledge retrieval, and real-time 3D avatar animation directly on local edge hardware without streaming voice or video to third-party cloud servers. DIHUAVA executes its entire conversational loop on-device to deliver low-latency, private interactions for physical kiosks and interactive displays.",
       },
       {
-        q: "How many languages are supported on-device?",
-        a: "29+ global languages fully local, including English, Mandarin, Hindi, Spanish, Arabic, French, German, Japanese, Korean, Tamil, Telugu, Kannada, Bengali, Marathi, Gujarati, and major international languages.",
+        q: "How does DIHUAVA run 100% offline without continuous internet connectivity?",
+        a: "DIHUAVA executes Voice Activity Detection (VAD), Speech-to-Text (STT), local document Retrieval-Augmented Generation (RAG), language model reasoning, and 3D facial lip-sync rendering entirely on the local workstation's CPU and dedicated NVIDIA RTX GPU. Daily visitor interactions operate autonomously without internet access. Network connectivity remains optional for initial setup, software updates, centralized fleet oversight, or mobile QR sharing.",
       },
       {
-        q: "Is visitor voice or conversation data transmitted to the cloud?",
-        a: "Zero voice or conversation data is sent to external servers. All AI processing occurs locally on physical edge hardware, supporting GDPR, PDPA, and HIPAA privacy principles through complete local data residency.",
+        q: "What hardware and GPU specifications are required to run DIHUAVA?",
+        a: "DIHUAVA requires a dedicated workstation or industrial embedded PC running 64-bit Windows 11 or Linux (Ubuntu 22.04 LTS), a modern multi-core processor, and a dedicated NVIDIA RTX GPU. An 8GB VRAM GPU provides a baseline recommendation for standard full-HD and 4K avatars; actual requirements depend on model selection, avatar complexity, and concurrent workloads. The system connects via HDMI or DisplayPort to touch kiosks, 3D hologram boxes, or spatial displays.",
       },
       {
-        q: "Can we clone our own corporate brand voice?",
-        a: "Yes. Custom persona packages can include short reference audio recordings. The platform clones the persona's voice automatically across English and multilingual synthesis tiers with no manual voice-training step.",
+        q: "Which languages does DIHUAVA support for offline conversational interaction?",
+        a: "DIHUAVA supports real-time conversational interaction across 29+ global languages—including English, Mandarin, Spanish, French, German, Japanese, and Korean—as well as 7 Indian regional languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati). Spoken language detection executes on-device without external cloud translation APIs.",
       },
       {
-        q: "What is Selfie With Avatar?",
-        a: "Selfie With Avatar allows visitors to tap Selfie on screen and instantly capture a photo standing next to the avatar. Real-time compositing matches face size and vertical height, applies creative filters, and generates a 24-hour QR share link.",
+        q: "How does DIHUAVA compare with cloud-based digital human platforms?",
+        a: "Cloud-based digital human platforms stream audio and video over the public internet, introducing variable network latency, recurring per-minute usage fees, and external data residency risks. In contrast, DIHUAVA runs on-premise on dedicated edge hardware, avoiding recurring cloud API usage charges while keeping daily voice and document processing local; software licensing, maintenance, updates, and support terms depend on the agreed commercial package.",
       },
       {
-        q: "What is Live Character Experience?",
-        a: "Live Character Experience is a real-time cartoon face mode. The camera tracks visitor facial movements (smiles, blinks, head turns) and warps a stylized character skin directly onto their face with ultra-low latency.",
+        q: "Can enterprises centrally manage multiple offline DIHUAVA kiosks?",
+        a: "Yes. While daily conversational interactions execute autonomously offline on each individual display, DIHUAVA supports optional local-area network (LAN) and cloud-management configurations. Enterprise administrators can remotely update knowledge documents, manage avatar assets, adjust interaction parameters, and monitor hardware health across multi-location fleets from a centralized administrative console.",
+      },
+      {
+        q: "How does on-device document RAG prevent hallucinations and keep customer data local?",
+        a: "DIHUAVA utilizes an on-device Retrieval-Augmented Generation (RAG) engine with two-stage cross-encoder re-ranking and a post-generation grounding guard. Responses are strictly grounded in verified local corporate documents (PDF, DOCX, CSV, TXT, and Markdown). If a visitor asks a question not covered in the local knowledge base, the avatar politely indicates that the information is unavailable rather than inventing unverified claims. When operating in offline on-device mode, document indexing and vector processing execute locally on venue hardware without mandatory cloud transmission.",
+      },
+      {
+        q: "Can DIHUAVA be deployed as an AI digital human teacher or educational assistant?",
+        a: "Yes. DIHUAVA is designed for deployment across universities, K-12 schools, and corporate academies as an interactive AI digital human teacher and campus assistant. Operating on interactive kiosks or life-size 3D hologram boxes, the avatar can ingest approved textbook PDFs, campus directories, and syllabus materials via on-device RAG to answer student inquiries and conduct multilingual conversational practice 100% offline without exposing institutional queries to third-party cloud servers.",
+      },
+      {
+        q: "Is DIHUAVA licensed as standalone software, or does it require purchasing display hardware?",
+        a: "DIHUAVA is a standalone offline AI digital human software platform developed by HS Global AI. Organizations can deploy DIHUAVA software on their own compatible 64-bit Windows 11 or Ubuntu 22.04 LTS workstations with a modern multi-core CPU, dedicated NVIDIA RTX GPU (8GB VRAM baseline recommendation), directional USB microphones, HD/4K webcams, and HDMI or DisplayPort screens—or pair it with optional turnkey touchscreen kiosks, 3D Hologram Boxes (55″–86″), and Glasses-Free Spatial Displays (32″–86″). Commercial licensing, maintenance, updates, and optional hardware integration depend on the selected deployment package.",
+      },
+      {
+        q: "How does DIHUAVA answer customer questions from documents and recommend products in real time?",
+        a: "DIHUAVA pairs an on-device document RAG engine with a CSV-driven AI Product Catalog. Organizations ingest local PDF, DOCX, CSV, TXT, and Markdown files alongside 9-column product catalog spreadsheets containing product images and optional MP4 demo clips. During spoken conversations, cross-encoder re-ranking and grounding checks keep answers tied to approved files, while synchronized picture-in-picture product cards and side-by-side comparison trays present relevant recommendations verified against local CSV product IDs and prices.",
+      },
+      {
+        q: "Can organizations customize the digital human avatar's appearance, brand wardrobe, and voice?",
+        a: "Yes. Organizations can select existing enterprise personas or create custom digital humans tailored in appearance, corporate wardrobe, and conversational tone. Using zero-shot neural voice cloning, a single 5 to 30 second clean WAV or MP3 recording pre-encodes a 24kHz voice profile that synthesizes speech locally on-device without ongoing cloud voice API calls, while self-contained persona packages let teams switch kiosk roles without code changes.",
       },
     ],
   },
@@ -989,10 +1035,10 @@ export const en = {
     },
     "document-intelligence": {
       badge: "FEATURE DEEP DIVE",
-      title: "Document Intelligence & Local RAG Engine",
+      title: "On-Device Document Intelligence & Local RAG Engine",
       subtitle: "Ingest Corporate Knowledge Files Locally with On-Device Reranking & Zero Cloud Exposure",
       description: "Transform static enterprise PDFs, CSVs, TXT, and Markdown documents into grounded conversational knowledge. Features local vector indexing, cross-encoder reranking, and zero cloud data transmission.",
-      overviewHeading: "On-Device Vector Search & Relevance Reranking Pipeline",
+      overviewHeading: "Air-Gapped Vector Search & Cross-Encoder Reranking Pipeline",
       nextFeatureName: "Multilingual Engine & Voice Synthesis",
     },
     "multilingual-support": {
@@ -1000,7 +1046,7 @@ export const en = {
       title: "Multilingual AI Avatar Software & Speech Synthesis",
       subtitle: "29+ Global Languages Supported Natively On-Device with Automatic Language Switching",
       description: "Enterprise multilingual AI avatar software delivering on-device speech recognition, neural voice synthesis, and real-time translation across 29+ global languages and 7 Indian regional languages without recurring cloud API fees.",
-      overviewHeading: "29+ Global Language & On-Device Translation Pipeline",
+      overviewHeading: "29+ Global & 7 Indian Regional Languages Running 100% On-Device",
       nextFeatureName: "Persona Management & Brand Safety",
     },
     "persona-management": {
@@ -1013,10 +1059,10 @@ export const en = {
     },
     "ai-product-catalog": {
       badge: "FEATURE DEEP DIVE",
-      title: "AI Product Catalogue & Interactive Discovery",
+      title: "AI Product Catalog Software for Interactive Kiosks",
       subtitle: "Spreadsheet-Driven Picture-in-Picture Cards & MP4 Demo Video Sales Engine",
       description: "Upload a 9-column CSV spreadsheet and asset bundle. The avatar sells directly from your product catalogue, presenting picture-in-picture cards and MP4 demo clips while speaking.",
-      overviewHeading: "Spreadsheet to Interactive Sales Floor in Minutes",
+      overviewHeading: "Turn 9-Column Product CSVs Into an Interactive Kiosk Sales Floor",
       nextFeatureName: "Avatar & Zero-Shot Voice Cloning",
     },
   },
@@ -1137,8 +1183,8 @@ export const en = {
     ctaPrimaryText: "Book a Demo",
     ctaSecondaryText: "Download Datasheets (PDF)",
     heroBadge: "3D Optical Glass Hardware",
-    heroTitle: "AI Hologram Box ",
-    heroTitleHighlight: "3D Holographic Display",
+    heroTitle: "AI Hologram Box — ",
+    heroTitleHighlight: "Life-Size 3D Holographic Display",
     heroSubtitle: "Interactive 3D AI Digital Humans in Glass Showcase",
     heroDescription: "Bring intelligent AI Digital Humans into physical environments through 3D holographic experiences supporting 29+ global languages, interactive speech recognition, and custom voice cloning.",
     ctaPrimary: "Book a Demo",
@@ -1173,6 +1219,10 @@ export const en = {
       {
         label: "Operating Environment",
         value: "Designed for continuous 24/7 commercial operation"
+      },
+      {
+        label: "Software Compatibility",
+        value: "DIHUAVA AI Digital Human Platform (100% Offline Edge)"
       }
     ],
     hologramFeatures: [
@@ -1207,8 +1257,8 @@ export const en = {
     breadcrumbProducts: "Products",
     breadcrumbCurrent: "Spatial Display",
     heroBadge: "Naked-Eye 3D AI Display",
-    heroTitle: "Spatial Display ",
-    heroTitleHighlight: "(3D Volumetric)",
+    heroTitle: "Glasses-Free 3D Spatial Display ",
+    heroTitleHighlight: "(4K Light-Field Panel)",
     heroSubtitle: "Glasses-Free 3D AI Experience Panel",
     heroDescription:
       "Naked-eye 3D spatial AI displays delivering glasses-free immersive visual experiences and real-time interactive avatars for high-impact commercial environments.",
@@ -1238,7 +1288,7 @@ export const en = {
     cardPanelLabel: "Interactive Panel",
     cardPanelVal: "4K Touch Screen",
     defSectionBadge: "Product Definition",
-    defSectionTitle: "What is Spatial Display?",
+    defSectionTitle: "What Is a Glasses-Free 3D Spatial Display?",
     defSectionDesc:
       "Spatial Display is a glasses-free 3D display technology that uses spatial optical techniques to present immersive visual depth directly to viewers without requiring 3D glasses or headsets. HS Global AI's Spatial Display can integrate with DIHUAVA AI Digital Humans for interactive customer and enterprise experiences.",
     definitionPoints: [
@@ -1297,7 +1347,7 @@ export const en = {
       "• 100% Offline GPU Processing",
     ],
     techOverviewBadge: "Technology Overview",
-    techOverviewHeading: "Next-generation spatial visuals for real-world spaces.",
+    techOverviewHeading: "Light-Field Optics, Eye Tracking & 4K Touch Capabilities",
     featuresTitle: "Spatial Display Technology",
     features: [
       {

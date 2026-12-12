@@ -103,6 +103,22 @@ const faqJsonLd = {
         "@type": "Answer",
         "text": "Yes. It is natively integrated with DIHUAVA AI Digital Human software, supporting life-size 1:1 digital avatars, 29+ global languages, custom voice cloning, and multimodal sensor interaction."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I choose between 55-inch, 65-inch, 75-inch, and 86-inch AI Hologram Box sizes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The 55-inch and 65-inch enclosures fit compact retail counters, branch desks, and reception niches, while the 75-inch and 86-inch vertical showcases are designed for life-size 1:1 full-body digital human presence in flagship showrooms, corporate lobbies, museums, and exhibition halls."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do commercial quotes and deployment configurations work for the AI Hologram Box?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Commercial configurations are scoped by display size (55-inch, 65-inch, 75-inch, or 86-inch), venue deployment requirements, and DIHUAVA offline AI software licensing. Contact HS Global AI for a tailored configuration brief or download the product spec sheets from the Download Center."
+      }
     }
   ]
 };

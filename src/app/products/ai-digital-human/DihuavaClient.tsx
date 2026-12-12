@@ -312,6 +312,11 @@ const comparisonTable = [
     dihuava: "Native hardware driver integration for interactive touch kiosks, 3D hologram boxes, and spatial displays",
     cloud: "Primarily web browser embeds with limited native peripheral hardware support",
   },
+  {
+    feature: "Real-Time Enterprise Interaction vs. Creator Video Tools",
+    dihuava: "Built for live two-way voice, on-device document RAG, and physical venue kiosks rather than pre-rendered marketing clips",
+    cloud: "Creator-focused avatar services primarily render asynchronous videos or browser widgets tied to external cloud APIs",
+  },
 ];
 
 const productSpecs = [
@@ -917,7 +922,21 @@ export default function DihuavaClient() {
                 Standalone Software Licensing vs. Optional Kiosk &amp; Display Hardware
               </h3>
               <p className="mt-2 text-sm text-[var(--lp-ink-2)] leading-relaxed">
-                DIHUAVA is licensed by HS Global AI as standalone offline AI digital human software for compatible Windows 11 or Ubuntu 22.04 LTS workstations with dedicated NVIDIA RTX GPUs. Organizations can run DIHUAVA on their own approved displays or procure turnkey physical kiosk enclosures, transparent OLED displays, and 3D hologram boxes manufactured and integrated with hardware partners such as Siddhartha Industries Private Limited across retail, banking, transit, and exhibition venues.
+                DIHUAVA is licensed by HS Global AI as standalone offline AI digital human software for compatible Windows 11 or Ubuntu 22.04 LTS workstations with dedicated NVIDIA RTX GPUs. Organizations can run DIHUAVA on their own approved displays or procure turnkey physical kiosk enclosures, transparent OLED displays,{" "}
+                <Link
+                  href={lPath("/products/holographic-display")}
+                  className="text-[var(--lp-ink)] font-semibold underline decoration-[var(--lp-line)] underline-offset-4 hover:text-[var(--lp-accent)] transition-colors"
+                >
+                  3D hologram boxes
+                </Link>
+                , and{" "}
+                <Link
+                  href={lPath("/products/spatial-display")}
+                  className="text-[var(--lp-ink)] font-semibold underline decoration-[var(--lp-line)] underline-offset-4 hover:text-[var(--lp-accent)] transition-colors"
+                >
+                  glasses-free spatial displays
+                </Link>{" "}
+                manufactured and integrated with hardware partners such as Siddhartha Industries Private Limited across retail, banking, transit, and exhibition venues.
               </p>
             </div>
 
@@ -948,7 +967,14 @@ export default function DihuavaClient() {
                   <h4 className="text-sm font-bold text-[var(--lp-ink)]">Autonomous Offline Reliability</h4>
                 </div>
                 <p className="text-xs text-[var(--lp-ink-2)] leading-relaxed">
-                  Core dialogue, speech synthesis, and facial lip-sync execute 100% on-device by default, ensuring uninterrupted visitor assistance during venue network outages.
+                  Core dialogue, speech synthesis, and facial lip-sync execute 100% on-device by default, ensuring uninterrupted visitor assistance during venue network outages — see{" "}
+                  <Link
+                    href={lPath("/blog/why-100-offline-ai")}
+                    className="text-[var(--lp-ink)] font-semibold underline decoration-[var(--lp-line)] underline-offset-4 hover:text-[var(--lp-accent)] transition-colors"
+                  >
+                    why 100% offline AI matters for enterprise security
+                  </Link>
+                  .
                 </p>
               </div>
             </div>
@@ -1082,7 +1108,7 @@ export default function DihuavaClient() {
       </section>
 
       {/* TECHNICAL SPECIFICATIONS TABLE */}
-      <section className="px-4 py-20 sm:px-6 md:py-28 bg-[var(--lp-tile)] border-b border-[var(--lp-line)]">
+      <section id="specifications" className="px-4 py-20 sm:px-6 md:py-28 bg-[var(--lp-tile)] border-b border-[var(--lp-line)] scroll-mt-24">
         <div className="mx-auto max-w-[960px]">
           <div className="text-center mb-12">
             <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-wider text-[var(--lp-accent-ink)]">
