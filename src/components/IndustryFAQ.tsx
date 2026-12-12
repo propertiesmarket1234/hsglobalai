@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { useState } from "react";
 import { Plus } from "lucide-react";
 
@@ -42,11 +42,17 @@ export default function IndustryFAQ({ title, faqs }: IndustryFAQProps) {
         <div className="divide-y divide-[var(--lp-line)] border-y border-[var(--lp-line)]">
           {faqs.map((faq, idx) => {
             const isOpen = openIndex === idx;
+            const questionId = `industry-faq-question-${idx}`;
+            const answerId = `industry-faq-answer-${idx}`;
             return (
               <div key={faq.question} className="py-6">
                 <button
+                  type="button"
+                  id={questionId}
+                  aria-expanded={isOpen}
+                  aria-controls={answerId}
                   onClick={() => toggle(idx)}
-                  className="group flex w-full items-start justify-between gap-4 text-left transition-colors"
+                  className="group flex w-full items-start justify-between gap-4 text-left transition-colors cursor-pointer"
                 >
                   <span className={`text-[17px] font-semibold tracking-[-0.015em] sm:text-[18px] transition-colors ${
                     isOpen ? "text-[var(--lp-accent)]" : "text-[var(--lp-ink)] group-hover:text-[var(--lp-accent)]"
@@ -66,21 +72,22 @@ export default function IndustryFAQ({ title, faqs }: IndustryFAQProps) {
                   </motion.span>
                 </button>
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.25, ease: "easeOut" }}
-                      className="overflow-hidden"
-                    >
-                      <p className="mt-4 max-w-3xl text-[15px] leading-[1.65] text-[var(--lp-ink-2)]">
-                        {faq.answer}
-                      </p>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                <div
+                  id={answerId}
+                  role="region"
+                  aria-labelledby={questionId}
+                  className={`grid transition-all duration-300 ease-out ${
+                    isOpen
+                      ? "grid-rows-[1fr] opacity-100"
+                      : "grid-rows-[0fr] opacity-0 pointer-events-none"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <p className="mt-4 max-w-3xl text-[15px] leading-[1.65] text-[var(--lp-ink-2)]">
+                      {faq.answer}
+                    </p>
+                  </div>
+                </div>
               </div>
             );
           })}

@@ -11,6 +11,20 @@ import { getDictionary } from "@/i18n/getDictionary";
 import { Locale, nonDefaultLocales, getLocalizedPath } from "@/i18n/config";
 import { LOCALIZED_ARTICLES } from "@/components/LatestInsights";
 
+const RELATED_BLOG_SLUGS: Record<string, string[]> = {
+  "ai-business-automation": ["ai-for-business", "edge-ai-vs-cloud-ai", "why-100-offline-ai"],
+  "edge-ai-vs-cloud-ai": ["why-100-offline-ai", "ai-business-automation", "ai-digital-human-fleet-management"],
+  "ai-for-business": ["what-is-a-digital-human-avatar", "ai-business-automation", "how-ai-in-retail"],
+  "ai-product-catalogue": ["how-ai-in-retail", "what-is-virtual-try-on-technology", "what-is-a-digital-human-avatar"],
+  "multilingual-ai": ["ai-digital-human-fleet-management", "ai-for-business", "why-100-offline-ai"],
+  "how-ai-in-retail": ["ai-product-catalogue", "what-is-virtual-try-on-technology", "what-is-a-digital-human-avatar"],
+  "why-100-offline-ai": ["edge-ai-vs-cloud-ai", "ai-patient-triage-healthcare-guidance", "ai-digital-human-fleet-management"],
+  "what-is-a-digital-human-avatar": ["ai-for-business", "how-ai-in-retail", "why-100-offline-ai"],
+  "ai-patient-triage-healthcare-guidance": ["why-100-offline-ai", "multilingual-ai", "what-is-a-digital-human-avatar"],
+  "what-is-virtual-try-on-technology": ["how-ai-in-retail", "ai-product-catalogue", "what-is-a-digital-human-avatar"],
+  "ai-digital-human-fleet-management": ["why-100-offline-ai", "edge-ai-vs-cloud-ai", "multilingual-ai"],
+};
+
 export const dynamicParams = true;
 
 interface BlogPageProps {
@@ -195,10 +209,20 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
     );
   }
 
-  // Find related articles (excluding current post)
-  const relatedPosts = blogPosts
-    .filter((p) => p.slug !== post.slug)
-    .slice(0, 3);
+  // Find topically related articles (excluding current post)
+  const preferredSlugs = RELATED_BLOG_SLUGS[post.slug] || [];
+  const preferredPosts = preferredSlugs
+    .map((s) => blogPosts.find((p) => p.slug === s && p.slug !== post.slug))
+    .filter((p): p is (typeof blogPosts)[number] => Boolean(p));
+  const relatedPosts =
+    preferredPosts.length >= 3
+      ? preferredPosts.slice(0, 3)
+      : [
+          ...preferredPosts,
+          ...blogPosts.filter(
+            (p) => p.slug !== post.slug && !preferredPosts.some((sel) => sel.slug === p.slug)
+          ),
+        ].slice(0, 3);
 
   // Structured Data (JSON-LD) for Search Engine Indexing
   const baseUrl = "https://www.hsglobalai.com";
@@ -260,13 +284,25 @@ export default async function BlogPostPage({ params }: BlogPageProps) {
     ],
   };
 
-  const rawContentBlocks = post.content.split("\n\n");
+  const rawContentBlocks = post.content.replace(/\r\n/g, "\n").split("\n\n");
 
-  // Extract FAQ items for FAQPage JSON-LD schema
-  const faqItems = rawContentBlocks
+  // Extract genuine FAQ items strictly from inside the "## Frequently Asked Questions" section
+  const faqSectionStart = rawContentBlocks.findIndex((b) =>
+    /^##\s+Frequently Asked Questions/i.test(b.trim())
+  );
+  const faqSectionBlocks: string[] = [];
+  if (faqSectionStart >= 0) {
+    for (let i = faqSectionStart + 1; i < rawContentBlocks.length; i++) {
+      const trimmed = rawContentBlocks[i].trim();
+      if (trimmed.startsWith("## ")) break;
+      faqSectionBlocks.push(rawContentBlocks[i]);
+    }
+  }
+
+  const faqItems = faqSectionBlocks
     .filter((b) => b.trim().startsWith("### ") && b.trim().includes("\n"))
     .map((b) => {
-      const fullContent = b.trim().replace("### ", "").trim();
+      const fullContent = b.trim().replace(/^###\s+/, "").trim();
       const lines = fullContent.split("\n").map((l) => l.trim()).filter(Boolean);
       const question = lines[0].replace(/\*\*/g, "").replace(/^Q:\s*/i, "").trim();
       const answer = lines.slice(1).join(" ").replace(/\*\*/g, "").replace(/\[(.*?)\]\(.*?\)/g, "$1").trim();

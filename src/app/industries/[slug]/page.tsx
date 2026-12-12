@@ -577,6 +577,27 @@ export default async function IndustrySubPage({ params }: IndustryPageProps) {
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
+
+          {lang === "en" && industry.relatedResources && industry.relatedResources.length > 0 && (
+            <div className="mt-6 rounded-[24px] border border-[var(--lp-line)] bg-[var(--lp-tile)] p-6 shadow-xs">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--lp-accent-ink)]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--lp-accent)]" />
+                Recommended DIHUAVA Capabilities &amp; Guides
+              </span>
+              <div className="mt-4 flex flex-wrap gap-2.5">
+                {industry.relatedResources.map((res) => (
+                  <Link
+                    key={res.href}
+                    href={res.href}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--lp-line)] bg-[var(--lp-card)] px-4 py-2 text-xs font-semibold text-[var(--lp-ink)] shadow-2xs transition-colors hover:border-[var(--lp-accent)] hover:text-[var(--lp-accent)]"
+                  >
+                    <span>{res.label}</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -652,15 +673,33 @@ export default async function IndustrySubPage({ params }: IndustryPageProps) {
               const isCurrent = ind.slug === industry.slug;
               const indHref = lang === "en" ? `/industries/${ind.slug}` : `/${lang}/industries/${ind.slug}`;
               const IndIcon = getIconComponent(ind.icon);
+              if (isCurrent) {
+                return (
+                  <div
+                    key={ind.slug}
+                    aria-current="page"
+                    className="flex items-center justify-between rounded-[20px] border border-[var(--lp-ink)] bg-[var(--lp-card)] p-4 shadow-xs"
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--lp-tile)] text-[var(--lp-accent)] border border-[var(--lp-line)]">
+                        <IndIcon className="w-4 h-4" strokeWidth={1.75} />
+                      </span>
+                      <div>
+                        <h4 className="text-sm font-bold text-[var(--lp-ink)]">
+                          {ind.title}
+                        </h4>
+                        <p className="text-xs text-[var(--lp-muted)]">0{ind.number}</p>
+                      </div>
+                    </div>
+                    <CheckCircle2 className="h-4 w-4 text-[var(--lp-accent)] shrink-0" />
+                  </div>
+                );
+              }
               return (
                 <Link
                   key={ind.slug}
                   href={indHref}
-                  className={`group flex items-center justify-between rounded-[20px] border p-4 transition-all ${
-                    isCurrent
-                      ? "border-[var(--lp-ink)] bg-[var(--lp-card)] shadow-xs"
-                      : "border-[var(--lp-line)] bg-[var(--lp-card)] hover:bg-[var(--lp-tile)]"
-                  }`}
+                  className="group flex items-center justify-between rounded-[20px] border border-[var(--lp-line)] bg-[var(--lp-card)] p-4 transition-all hover:bg-[var(--lp-tile)]"
                 >
                   <div className="flex items-center gap-3">
                     <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--lp-tile)] text-[var(--lp-accent)] border border-[var(--lp-line)]">

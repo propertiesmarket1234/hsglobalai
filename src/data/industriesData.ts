@@ -28,6 +28,11 @@ export interface IndustryDetail {
     question: string;
     answer: string;
   }[];
+  relatedResources?: {
+    label: string;
+    href: string;
+    type: "Feature" | "Guide";
+  }[];
 }
 
 export const industriesData: Record<string, IndustryDetail> = {
@@ -168,6 +173,12 @@ export const industriesData: Record<string, IndustryDetail> = {
         question: "Is the banking solution suitable for privacy-focused environments?",
         answer: "Yes. DIHUAVA is engineered to run 100% offline on-device by default. Speech recognition, document intelligence, and avatar rendering execute locally on physical GPU hardware inside the branch, ensuring customer queries and documents remain air-gapped with zero cloud data transmission.",
       },
+    ],
+    relatedResources: [
+      { label: "On-Device Document Intelligence & Local RAG", href: "/products/ai-digital-human/document-intelligence", type: "Feature" },
+      { label: "Enterprise AI Persona Management & Brand Safety", href: "/products/ai-digital-human/persona-management", type: "Feature" },
+      { label: "Guide: 100% Offline AI for Enterprise Security", href: "/blog/why-100-offline-ai", type: "Guide" },
+      { label: "Guide: AI Digital Human Fleet Management", href: "/blog/ai-digital-human-fleet-management", type: "Guide" },
     ],
   },
 
@@ -310,6 +321,12 @@ export const industriesData: Record<string, IndustryDetail> = {
         answer: "Retail AI Digital Humans can be deployed in storefront display windows, shopping mall concourses, luxury watch and jewellery boutiques, fashion retail floors, trade show exhibition booths, and pop-up brand activation events.",
       },
     ],
+    relatedResources: [
+      { label: "AI Product Catalog Software for Kiosks", href: "/products/ai-digital-human/ai-product-catalog", type: "Feature" },
+      { label: "Custom AI Digital Human & Voice Cloning", href: "/products/ai-digital-human/avatar-customization", type: "Feature" },
+      { label: "Guide: How AI in Retail Improves Customer Experience", href: "/blog/how-ai-in-retail", type: "Guide" },
+      { label: "Guide: What Is Virtual Try-On Technology?", href: "/blog/what-is-virtual-try-on-technology", type: "Guide" },
+    ],
   },
 
   corporate: {
@@ -451,12 +468,18 @@ export const industriesData: Record<string, IndustryDetail> = {
         answer: "Corporate AI Digital Humans can be deployed in main corporate building lobbies, multi-tenant elevator banks, executive VIP suites, HR onboarding centers, IT support helpdesks, and facility management service desks.",
       },
     ],
+    relatedResources: [
+      { label: "On-Device Document Intelligence & Local RAG", href: "/products/ai-digital-human/document-intelligence", type: "Feature" },
+      { label: "Enterprise AI Persona Management & Brand Safety", href: "/products/ai-digital-human/persona-management", type: "Feature" },
+      { label: "Guide: AI Business Automation with Digital Humans", href: "/blog/ai-business-automation", type: "Guide" },
+      { label: "Guide: 100% Offline AI for Enterprise Security", href: "/blog/why-100-offline-ai", type: "Guide" },
+    ],
   },
 
   healthcare: {
     slug: "healthcare",
     number: "04",
-    title: "Healthcare & Telemedicine",
+    title: "Healthcare & Hospital Guidance",
     h1Title: "AI Digital Humans & Holograms for Healthcare & Hospital Navigation",
     subtitle: "Compassionate Patient Intake & Hospital Navigation AI",
     icon: "hospital",
@@ -564,9 +587,9 @@ export const industriesData: Record<string, IndustryDetail> = {
       { label: "Physical Hardware Enclosure", value: "Life-Size 3D Hologram Box Enclosure or Ultra-Slim 6 cm Spatial Display Kiosk" },
       { label: "Operational Boundaries", value: "Provides administrative, navigational, and informational support only; does not provide medical diagnoses or clinical decisions" },
     ],
-    metaTitle: "AI Digital Humans for Healthcare & Hospital Navigation | HS Global AI",
+    metaTitle: "AI Digital Humans for Healthcare & Clinics | HS Global AI",
     metaDescription:
-      "Enhance hospital patient guidance, administrative intake support, and department navigation with 100% offline, on-device AI digital human healthcare assistants.",
+      "Offline AI digital humans for hospital patient intake, wayfinding, and 29+ language outpatient guidance—100% on-device privacy with zero cloud leakage.",
     infoDepth: {
       what: "An AI Digital Human in healthcare is an interactive, lifelike avatar rendered on 3D Hologram Boxes or Spatial Displays to assist patients, families, and visitors in physical healthcare environments.",
       why: "Healthcare facilities deploy AI Digital Humans to streamline front-desk operations, reduce patient waiting anxiety, overcome language barriers, and allow healthcare staff to focus on direct patient care.",
@@ -605,13 +628,19 @@ export const industriesData: Record<string, IndustryDetail> = {
         answer: "No. It acts as an administrative and navigational assistant to support hospital staff, reducing waiting room congestion and allowing nurses and doctors to concentrate on direct medical care.",
       },
     ],
+    relatedResources: [
+      { label: "On-Device Document Intelligence & Local RAG", href: "/products/ai-digital-human/document-intelligence", type: "Feature" },
+      { label: "Multilingual AI Avatar Software (29+ Languages)", href: "/products/ai-digital-human/multilingual-support", type: "Feature" },
+      { label: "Guide: AI Patient Intake & Healthcare Guidance", href: "/blog/ai-patient-triage-healthcare-guidance", type: "Guide" },
+      { label: "Guide: 100% Offline AI for Enterprise Security", href: "/blog/why-100-offline-ai", type: "Guide" },
+    ],
   },
 
   tourism: {
     slug: "tourism",
     number: "05",
     title: "Tourism & Exhibitions",
-    h1Title: "AI Digital Humans & 3D Holograms for Tourism & Exhibitions",
+    h1Title: "Interactive Historical Holograms & AI Tour Guides for Museums & Tourism",
     subtitle: "Multilingual Hologram Tour Guides & Exhibition Docents",
     icon: "castle",
     badge: "CULTURAL & EXHIBITION AI",
@@ -747,13 +776,19 @@ export const industriesData: Record<string, IndustryDetail> = {
         answer: "Appropriate deployment locations include museum entrance lobbies, heritage site visitor centers, art gallery exhibition rooms, city tourism information kiosks, and trade show pavilions. Operational Boundary Notice: DIHUAVA Digital Humans provide historical, cultural, navigational, and administrative information support only; they do not perform formal archaeological verification, issue academic provenance certifications, or substitute for certified museum curators.",
       },
     ],
+    relatedResources: [
+      { label: "Multilingual AI Avatar Software (29+ Languages)", href: "/products/ai-digital-human/multilingual-support", type: "Feature" },
+      { label: "Custom AI Digital Human & Voice Cloning", href: "/products/ai-digital-human/avatar-customization", type: "Feature" },
+      { label: "Events, Trade Shows & Exhibitions", href: "/events", type: "Guide" },
+      { label: "Guide: Multilingual AI for Global Business", href: "/blog/multilingual-ai", type: "Guide" },
+    ],
   },
 
   education: {
     slug: "education",
     number: "06",
     title: "Education & Training",
-    h1Title: "AI Digital Humans & 3D Holograms for Education & Training",
+    h1Title: "AI Digital Humans, 3D Hologram Teachers & Campus Wayfinding",
     subtitle: "Interactive 3D Hologram Tutors & Virtual Lecturers",
     icon: "education",
     badge: "NEXT-GEN EDTECH AI",
@@ -847,7 +882,7 @@ export const industriesData: Record<string, IndustryDetail> = {
     ],
     metaTitle: "AI Digital Humans for Education & Training | HS Global AI",
     metaDescription:
-      "Explore HS Global AI education solutions using AI Digital Humans, 3D hologram tutors, virtual lab assistants, and 100% on-device AI for schools and academies.",
+      "Deploy 3D hologram teachers, interactive campus wayfinding, and offline AI student assistants for universities, schools, and academies. Request a demo.",
     infoDepth: {
       what: "HS Global AI provides AI Digital Human and 3D holographic display solutions for education and corporate training, supporting campus orientation, multilingual student guidance, virtual science lab walkthroughs, and interactive learning assistance.",
       why: "Educational institutions and academies deploy AI Digital Humans to modernize campus facilities, provide 24/7 student guidance, relieve administrative front-desk queues, and offer engaging interactive learning aids without replacing teaching faculty.",
@@ -885,6 +920,12 @@ export const industriesData: Record<string, IndustryDetail> = {
         question: "What are the appropriate deployment environments and operational limitations in education?",
         answer: "Appropriate deployment environments include university lobbies, admissions centers, libraries, science lab entryways, and corporate academies. DIHUAVA Digital Humans provide administrative, navigational, and supplementary informational support only; they do not replace teachers, conduct student grading, monitor behavior, or guarantee learning results.",
       },
+    ],
+    relatedResources: [
+      { label: "On-Device Document Intelligence & Local RAG", href: "/products/ai-digital-human/document-intelligence", type: "Feature" },
+      { label: "Multilingual AI Avatar Software (29+ Languages)", href: "/products/ai-digital-human/multilingual-support", type: "Feature" },
+      { label: "Guide: What Is a Digital Human Avatar?", href: "/blog/what-is-a-digital-human-avatar", type: "Guide" },
+      { label: "Guide: 100% Offline AI for Enterprise Security", href: "/blog/why-100-offline-ai", type: "Guide" },
     ],
   },
 };
