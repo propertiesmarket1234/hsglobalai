@@ -58,7 +58,7 @@ export const LOCALIZED_ARTICLES: Record<Locale, Record<string, LocalizedArticle>
       title: "How AI in Retail is Transforming Customer Experience with Digital Human Avatars",
       category: "Smart Retail",
       readTime: "8 min read",
-      snippet: "In-store digital docents and hologram kiosks are doubling foot-traffic conversion rates and revolutionizing customer assistance in physical shopping centers.",
+      snippet: "See how in-store AI digital human avatars and 3D hologram kiosks guide shoppers, answer product questions, and elevate physical retail experiences.",
       tag: "Retail Transformation",
     },
     "7": {
@@ -137,7 +137,7 @@ export const LOCALIZED_ARTICLES: Record<Locale, Record<string, LocalizedArticle>
       title: "零售业 AI 转型：数字人阿凡达如何重构顾客店内消费体验",
       category: "智慧零售",
       readTime: "阅读时长 8 分钟",
-      snippet: "商场数字导购员与全息展舱如何实现客流进店转化率翻倍，并在实体购物中心提供令人惊喜的互动体验。",
+      snippet: "了解门店 AI 数字人导购与 3D 全息交互展舱如何引导顾客购物、实时解答商品疑问，并全面提升实体零售消费体验。",
       tag: "智慧零售",
     },
     "7": {
@@ -216,7 +216,7 @@ export const LOCALIZED_ARTICLES: Record<Locale, Record<string, LocalizedArticle>
       title: "Как ИИ в ритейле преобразует опыт покупателей с помощью цифровых людей",
       category: "Умный ритейл",
       readTime: "8 мин чтения",
-      snippet: "Цифровые консультанты и голографические боксы удваивают конверсию трафика и меняют формат обслуживания в торговых залах.",
+      snippet: "Узнайте, как цифровые ИИ-аватары и 3D-голографические киоски помогают покупателям в зале, отвечают на вопросы о товарах и улучшают опыт в ритейле.",
       tag: "Трансформация ритейла",
     },
     "7": {
@@ -295,7 +295,7 @@ export const LOCALIZED_ARTICLES: Record<Locale, Record<string, LocalizedArticle>
       title: "Cómo la IA en el retail transforma la experiencia del cliente con avatares digitales",
       category: "Retail inteligente",
       readTime: "8 min de lectura",
-      snippet: "Los asesores digitales y quioscos holográficos duplican la conversión del tráfico y revolucionan la asistencia en tiendas.",
+      snippet: "Descubra cómo los avatares de humanos digitales con IA y los quioscos holográficos 3D orientan a los compradores, resuelven dudas de productos y elevan la experiencia en tiendas físicas.",
       tag: "Transformación del retail",
     },
     "7": {
@@ -374,7 +374,7 @@ export const LOCALIZED_ARTICLES: Record<Locale, Record<string, LocalizedArticle>
       title: "Comment l'IA dans le retail transforme l'expérience client avec les humains virtuels",
       category: "Retail intelligent",
       readTime: "8 min de lecture",
-      snippet: "Les conseillers virtuels et bornes holographiques doublent les taux de conversion et révolutionnent l'accueil en point de vente.",
+      snippet: "Découvrez comment les avatars d'humains virtuels IA et les bornes holographiques 3D guident les clients, répondent aux questions sur les produits et enrichissent l'expérience en point de vente.",
       tag: "Transformation retail",
     },
     "7": {
