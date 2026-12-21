@@ -1,5 +1,5 @@
 import "server-only";
-import nodemailer from "nodemailer";
+import crypto from "node:crypto";
 import {
   stripControlChars,
   type ContactInquiryRecord,
@@ -13,10 +13,25 @@ if (typeof window !== "undefined") {
   throw new Error("contactEmail.ts must never be imported in browser code.");
 }
 
-const DEFAULT_SMTP_HOST = "smtpout.secureserver.net";
-const DEFAULT_SMTP_PORT = 465;
-const DEFAULT_FROM_EMAIL = "HS Global AI <support@hsglobalai.com>";
-const DEFAULT_RECEIVER_EMAIL = "support@hsglobalai.com";
+export const MICROSOFT_GRAPH_PROVIDER = "microsoft_graph";
+const DEFAULT_SALES_EMAIL = "sales@hsglobalai.com";
+const GRAPH_SCOPE = "https://graph.microsoft.com/.default";
+const TOKEN_TIMEOUT_MS = 10_000;
+const SEND_MAIL_TIMEOUT_MS = 15_000;
+const TOKEN_REFRESH_BUFFER_MS = 120_000;
+const EMAIL_PATTERN = /^[^\s@<>/\\]+@[^\s@<>/\\]+\.[^\s@<>/\\]+$/;
+
+interface CachedGraphToken {
+  cacheKey: string;
+  accessToken: string;
+  expiresAtMs: number;
+}
+
+let cachedGraphToken: CachedGraphToken | null = null;
+
+export function clearMicrosoftGraphTokenCache(): void {
+  cachedGraphToken = null;
+}
 
 function isPlaceholderValue(val?: string): boolean {
   if (!val) return true;
@@ -31,51 +46,72 @@ function isPlaceholderValue(val?: string): boolean {
   );
 }
 
-export function getSmtpConfig() {
-  const host = process.env.SMTP_HOST?.trim() || DEFAULT_SMTP_HOST;
-  const parsedPort = Number(process.env.SMTP_PORT?.trim() || DEFAULT_SMTP_PORT);
-  const port =
-    Number.isFinite(parsedPort) && parsedPort > 0
-      ? parsedPort
-      : DEFAULT_SMTP_PORT;
+export interface MicrosoftGraphConfig {
+  tenantId: string;
+  clientId: string;
+  clientSecret: string;
+  senderEmail: string;
+  receiverEmail: string;
+  backupEmail: string | null;
+}
 
-  const rawSecure = process.env.SMTP_SECURE?.trim().toLowerCase();
-  const secure =
-    rawSecure === "true"
-      ? true
-      : rawSecure === "false"
-        ? false
-        : port === 465;
+export function getMicrosoftGraphConfig(): MicrosoftGraphConfig {
+  const tenantId = process.env.MICROSOFT_TENANT_ID?.trim() || "";
+  const clientId = process.env.MICROSOFT_CLIENT_ID?.trim() || "";
+  const clientSecret = process.env.MICROSOFT_CLIENT_SECRET?.trim() || "";
+  const rawSender = process.env.MICROSOFT_SENDER_EMAIL?.trim() || "";
+  const senderEmail = !isPlaceholderValue(rawSender)
+    ? rawSender
+    : DEFAULT_SALES_EMAIL;
 
-  const user = process.env.SMTP_USER?.trim() || "";
-  const pass = process.env.SMTP_PASS?.trim() || "";
-  const fromEmail = process.env.SMTP_FROM_EMAIL?.trim() || DEFAULT_FROM_EMAIL;
+  // Explicitly route inquiries to MICROSOFT_RECEIVER_EMAIL if configured,
+  // otherwise default directly to MICROSOFT_SENDER_EMAIL (sales@hsglobalai.com)
+  // so legacy SMTP CONTACT_RECEIVER_EMAIL values cannot misroute notifications.
+  const rawGraphReceiver = process.env.MICROSOFT_RECEIVER_EMAIL?.trim();
   const receiverEmail =
-    process.env.CONTACT_RECEIVER_EMAIL?.trim() || DEFAULT_RECEIVER_EMAIL;
+    rawGraphReceiver && !isPlaceholderValue(rawGraphReceiver)
+      ? rawGraphReceiver
+      : senderEmail;
 
   const rawBackup = process.env.CONTACT_BACKUP_EMAIL?.trim();
   const backupEmail =
     rawBackup && !isPlaceholderValue(rawBackup) ? rawBackup : null;
 
   return {
-    host,
-    port,
-    secure,
-    user,
-    pass,
-    fromEmail,
+    tenantId,
+    clientId,
+    clientSecret,
+    senderEmail,
     receiverEmail,
     backupEmail,
   };
 }
 
-export function isSmtpConfigured(): boolean {
-  const { host, user, pass } = getSmtpConfig();
+export function getDefaultReceiverEmail(): string {
+  return getMicrosoftGraphConfig().receiverEmail;
+}
+
+export function isMicrosoftGraphConfigured(): boolean {
+  const { tenantId, clientId, clientSecret } = getMicrosoftGraphConfig();
+  const rawSender = process.env.MICROSOFT_SENDER_EMAIL?.trim() || "";
   return (
-    !isPlaceholderValue(host) &&
-    !isPlaceholderValue(user) &&
-    !isPlaceholderValue(pass)
+    !isPlaceholderValue(tenantId) &&
+    !isPlaceholderValue(clientId) &&
+    !isPlaceholderValue(clientSecret) &&
+    !isPlaceholderValue(rawSender) &&
+    EMAIL_PATTERN.test(rawSender)
   );
+}
+
+function computeCredentialSignature(
+  tenantId: string,
+  clientId: string,
+  clientSecret: string
+): string {
+  return crypto
+    .createHash("sha256")
+    .update(`${tenantId}|${clientId}|${clientSecret}`, "utf8")
+    .digest("hex");
 }
 
 function escapeHtml(str: string): string {
@@ -265,134 +301,407 @@ export function buildInquiryEmailContent(inquiry: ContactInquiryRecord): {
   };
 }
 
-function classifySmtpError(err: unknown): { message: string; httpStatus: number } {
-  const errObj =
-    err && typeof err === "object"
-      ? (err as { code?: string; responseCode?: number; message?: string })
-      : {};
-  const code = errObj.code || "";
-  const responseCode = errObj.responseCode;
-  const rawMsg =
-    err instanceof Error
-      ? err.message
-      : typeof err === "string"
-        ? err
-        : "Unexpected SMTP delivery error.";
+async function fetchWithTimeout(
+  fetchImpl: typeof fetch,
+  url: string,
+  init: RequestInit,
+  timeoutMs: number
+): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetchImpl(url, {
+      ...init,
+      signal: controller.signal,
+    });
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
-  if (code === "EAUTH" || responseCode === 535 || responseCode === 534) {
+interface GraphTokenResult {
+  ok: boolean;
+  accessToken?: string;
+  error?: string;
+  httpStatus?: number;
+}
+
+export async function acquireMicrosoftGraphToken(
+  config: Pick<MicrosoftGraphConfig, "tenantId" | "clientId" | "clientSecret">,
+  options?: { fetchImpl?: typeof fetch; forceRefresh?: boolean; nowMs?: number }
+): Promise<GraphTokenResult> {
+  const fetchImpl = options?.fetchImpl ?? fetch;
+  const nowMs = options?.nowMs ?? Date.now();
+  const cacheKey = computeCredentialSignature(
+    config.tenantId,
+    config.clientId,
+    config.clientSecret
+  );
+
+  if (
+    !options?.forceRefresh &&
+    cachedGraphToken &&
+    cachedGraphToken.cacheKey === cacheKey &&
+    cachedGraphToken.expiresAtMs - TOKEN_REFRESH_BUFFER_MS > nowMs
+  ) {
     return {
-      message: "GoDaddy SMTP authentication failed (check SMTP_USER / SMTP_PASS).",
+      ok: true,
+      accessToken: cachedGraphToken.accessToken,
+      httpStatus: 200,
+    };
+  }
+
+  const tokenUrl = `https://login.microsoftonline.com/${encodeURIComponent(config.tenantId)}/oauth2/v2.0/token`;
+  const formBody = new URLSearchParams({
+    client_id: config.clientId,
+    client_secret: config.clientSecret,
+    grant_type: "client_credentials",
+    scope: GRAPH_SCOPE,
+  });
+
+  let response: Response;
+  try {
+    response = await fetchWithTimeout(
+      fetchImpl,
+      tokenUrl,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          Accept: "application/json",
+        },
+        body: formBody.toString(),
+        cache: "no-store",
+      },
+      TOKEN_TIMEOUT_MS
+    );
+  } catch (err) {
+    const isAbort = err instanceof Error && err.name === "AbortError";
+    return {
+      ok: false,
+      error: isAbort
+        ? "Microsoft Entra ID token request timed out."
+        : `Microsoft Entra ID token request network error: ${err instanceof Error ? err.message : "Unknown error"}`.slice(
+            0,
+            450
+          ),
       httpStatus: 502,
     };
   }
 
-  if (
-    code === "ETIMEDOUT" ||
-    code === "ESOCKET" ||
-    code === "ECONNECTION" ||
-    code === "ENOTFOUND"
-  ) {
+  let data: {
+    access_token?: string;
+    expires_in?: number | string;
+    error?: string;
+    error_description?: string;
+  } = {};
+  try {
+    data = (await response.json()) as typeof data;
+  } catch {
+    data = {};
+  }
+
+  if (!response.ok || !data.access_token) {
+    const errCode = data.error || `HTTP_${response.status}`;
+    const errDesc =
+      typeof data.error_description === "string"
+        ? data.error_description.split(/\r?\n/)[0]?.trim()
+        : "Failed to acquire Microsoft Graph OAuth access token.";
     return {
-      message: `GoDaddy SMTP connection failed (${code}): ${rawMsg}`.slice(0, 500),
-      httpStatus: 502,
+      ok: false,
+      error: `Microsoft OAuth token error (${errCode}): ${errDesc}`.slice(
+        0,
+        450
+      ),
+      httpStatus: response.status || 502,
+    };
+  }
+
+  const expiresInSeconds = Number(data.expires_in);
+  const validExpiresIn =
+    Number.isFinite(expiresInSeconds) && expiresInSeconds > 0
+      ? expiresInSeconds
+      : 3599;
+
+  cachedGraphToken = {
+    cacheKey,
+    accessToken: data.access_token,
+    expiresAtMs: nowMs + validExpiresIn * 1000,
+  };
+
+  return {
+    ok: true,
+    accessToken: data.access_token,
+    httpStatus: response.status,
+  };
+}
+
+function classifyGraphSendError(
+  status: number,
+  bodyText: string
+): { message: string; httpStatus: number } {
+  let code = "";
+  let detail = "";
+  try {
+    const parsed = JSON.parse(bodyText) as {
+      error?: { code?: string; message?: string };
+    };
+    code = parsed?.error?.code || "";
+    detail = parsed?.error?.message || "";
+  } catch {
+    detail = bodyText.trim();
+  }
+
+  if (status === 401) {
+    return {
+      message: `Microsoft Graph authentication rejected (401 ${code || "Unauthorized"}): verify MICROSOFT_TENANT_ID, MICROSOFT_CLIENT_ID, and MICROSOFT_CLIENT_SECRET value.`.slice(
+        0,
+        480
+      ),
+      httpStatus: 401,
+    };
+  }
+
+  if (status === 403) {
+    return {
+      message: `Microsoft Graph permission denied (403 ${code || "ErrorAccessDenied"}): verify Mail.Send Application permission, admin consent, and Exchange access policy. ${detail}`.slice(
+        0,
+        480
+      ),
+      httpStatus: 403,
+    };
+  }
+
+  if (status === 404) {
+    return {
+      message: `Microsoft Graph sender mailbox not found (404 ${code || "ErrorInvalidUser"}): verify MICROSOFT_SENDER_EMAIL is a valid Exchange Online mailbox. ${detail}`.slice(
+        0,
+        480
+      ),
+      httpStatus: 404,
+    };
+  }
+
+  if (status === 429) {
+    return {
+      message: `Microsoft Graph rate limited (429 ${code || "TooManyRequests"}): ${detail || "retry scheduled."}`.slice(
+        0,
+        480
+      ),
+      httpStatus: 429,
     };
   }
 
   return {
-    message: rawMsg.slice(0, 500),
-    httpStatus: 502,
+    message: `Microsoft Graph sendMail failed (${status}${code ? ` ${code}` : ""}): ${detail || "Unexpected Graph API error."}`.slice(
+      0,
+      480
+    ),
+    httpStatus: status || 502,
   };
 }
 
-export function createSmtpEmailDispatcher(): ContactEmailDispatcher {
+export function buildGraphSendMailUrl(senderEmail: string): string {
+  return `https://graph.microsoft.com/v1.0/users/${encodeURIComponent(senderEmail)}/sendMail`;
+}
+
+export function createMicrosoftGraphEmailDispatcher(options?: {
+  fetchImpl?: typeof fetch;
+  nowMs?: () => number;
+}): ContactEmailDispatcher {
+  const fetchImpl = options?.fetchImpl ?? fetch;
+  const getNowMs = options?.nowMs ?? (() => Date.now());
+
   return {
     async sendInquiryNotification(
       inquiry: ContactInquiryRecord
     ): Promise<EmailSendResult> {
-      const {
-        host,
-        port,
-        secure,
-        user,
-        pass,
-        fromEmail,
-        receiverEmail,
-        backupEmail,
-      } = getSmtpConfig();
+      const config = getMicrosoftGraphConfig();
 
-      if (!isSmtpConfigured()) {
+      if (!isMicrosoftGraphConfigured()) {
         return {
           ok: false,
-          recipientEmail: receiverEmail,
+          provider: MICROSOFT_GRAPH_PROVIDER,
+          recipientEmail: config.receiverEmail,
           error:
-            "GoDaddy SMTP credentials (SMTP_USER, SMTP_PASS) are not configured.",
+            "Microsoft Graph credentials (MICROSOFT_TENANT_ID, MICROSOFT_CLIENT_ID, MICROSOFT_CLIENT_SECRET, MICROSOFT_SENDER_EMAIL) are missing or invalid.",
           httpStatus: 503,
         };
       }
 
-      const { subject, html, text } = buildInquiryEmailContent(inquiry);
+      const { subject, html } = buildInquiryEmailContent(inquiry);
       const replyToAddress = stripControlChars(inquiry.email);
+      const replyToName = stripControlChars(inquiry.full_name);
 
-      // Ephemeral serverless-safe Nodemailer transport (closed immediately after send)
-      const transporter = nodemailer.createTransport({
-        host,
-        port,
-        secure,
-        auth: {
-          user,
-          pass,
-        },
-        connectionTimeout: 10_000,
-        greetingTimeout: 10_000,
-        socketTimeout: 15_000,
-        tls: {
-          minVersion: "TLSv1.2",
-        },
-      });
-
-      try {
-        const info = await transporter.sendMail({
-          from: fromEmail,
-          to: receiverEmail,
-          ...(backupEmail ? { bcc: backupEmail } : {}),
-          replyTo: replyToAddress,
+      const graphPayload = {
+        message: {
           subject,
-          html,
-          text,
-          headers: {
-            "X-HSG-Reference-Code": stripControlChars(inquiry.reference_code),
-            "X-HSG-Inquiry-Id": stripControlChars(inquiry.id),
-            "X-HSG-Locale": stripControlChars(inquiry.locale),
+          body: {
+            contentType: "HTML",
+            content: html,
           },
+          toRecipients: [
+            {
+              emailAddress: {
+                address: config.receiverEmail,
+              },
+            },
+          ],
+          replyTo: [
+            {
+              emailAddress: {
+                address: replyToAddress,
+                ...(replyToName ? { name: replyToName } : {}),
+              },
+            },
+          ],
+          ...(config.backupEmail
+            ? {
+                bccRecipients: [
+                  {
+                    emailAddress: {
+                      address: config.backupEmail,
+                    },
+                  },
+                ],
+              }
+            : {}),
+          internetMessageHeaders: [
+            {
+              name: "X-HSG-Reference-Code",
+              value: stripControlChars(inquiry.reference_code),
+            },
+            {
+              name: "X-HSG-Inquiry-Id",
+              value: stripControlChars(inquiry.id),
+            },
+            {
+              name: "X-HSG-Locale",
+              value: stripControlChars(inquiry.locale),
+            },
+          ],
+        },
+        saveToSentItems: true,
+      };
+
+      const sendUrl = buildGraphSendMailUrl(config.senderEmail);
+
+      const attemptSend = async (forceRefresh: boolean) => {
+        const tokenRes = await acquireMicrosoftGraphToken(config, {
+          fetchImpl,
+          forceRefresh,
+          nowMs: getNowMs(),
         });
 
-        const messageId =
-          typeof info.messageId === "string" && info.messageId.trim().length > 0
-            ? info.messageId.trim()
-            : null;
+        if (!tokenRes.ok || !tokenRes.accessToken) {
+          return {
+            ok: false as const,
+            status: tokenRes.httpStatus ?? 502,
+            providerMessageId: null,
+            error:
+              tokenRes.error ||
+              "Unable to acquire Microsoft Graph access token.",
+          };
+        }
 
+        let response: Response;
+        try {
+          response = await fetchWithTimeout(
+            fetchImpl,
+            sendUrl,
+            {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${tokenRes.accessToken}`,
+                "Content-Type": "application/json",
+                Accept: "application/json",
+              },
+              body: JSON.stringify(graphPayload),
+              cache: "no-store",
+            },
+            SEND_MAIL_TIMEOUT_MS
+          );
+        } catch (err) {
+          const isAbort = err instanceof Error && err.name === "AbortError";
+          return {
+            ok: false as const,
+            status: 502,
+            providerMessageId: null,
+            error: isAbort
+              ? "Microsoft Graph sendMail request timed out."
+              : `Microsoft Graph sendMail network error: ${err instanceof Error ? err.message : "Unknown error"}`.slice(
+                  0,
+                  480
+                ),
+          };
+        }
+
+        const requestId =
+          response.headers.get("request-id") ||
+          response.headers.get("client-request-id") ||
+          null;
+
+        // Microsoft Graph /sendMail returns HTTP 202 Accepted (empty body) when the
+        // mail request is accepted for processing. Acceptance does not guarantee final
+        // mailbox inbox delivery (which depends on Exchange transport/filtering).
+        if (response.status === 202 || response.status === 200) {
+          return {
+            ok: true as const,
+            status: response.status,
+            providerMessageId: requestId,
+            error: null,
+          };
+        }
+
+        let errorBody = "";
+        try {
+          errorBody = await response.text();
+        } catch {
+          errorBody = "";
+        }
+
+        const classified = classifyGraphSendError(response.status, errorBody);
+        return {
+          ok: false as const,
+          status: classified.httpStatus,
+          providerMessageId: requestId,
+          error: classified.message,
+        };
+      };
+
+      let result = await attemptSend(false);
+
+      // If a cached token was rejected with 401, clear cache and retry once with a fresh token
+      if (!result.ok && result.status === 401) {
+        clearMicrosoftGraphTokenCache();
+        result = await attemptSend(true);
+      }
+
+      if (result.ok) {
         return {
           ok: true,
-          providerMessageId: messageId,
-          recipientEmail: receiverEmail,
+          accepted: true,
+          provider: MICROSOFT_GRAPH_PROVIDER,
+          providerMessageId: result.providerMessageId,
+          recipientEmail: config.receiverEmail,
           error: null,
-          httpStatus: 200,
+          httpStatus: result.status,
         };
-      } catch (err) {
-        const classified = classifySmtpError(err);
-        return {
-          ok: false,
-          recipientEmail: receiverEmail,
-          error: classified.message,
-          httpStatus: classified.httpStatus,
-        };
-      } finally {
-        try {
-          transporter.close();
-        } catch {
-          // Ignore close errors on already-terminated sockets
-        }
       }
+
+      console.error(
+        `[Contact Email / Microsoft Graph] sendMail failed (status=${result.status}, ref=${inquiry.reference_code}): ${result.error}`
+      );
+
+      return {
+        ok: false,
+        accepted: false,
+        provider: MICROSOFT_GRAPH_PROVIDER,
+        providerMessageId: result.providerMessageId,
+        recipientEmail: config.receiverEmail,
+        error: result.error,
+        httpStatus: result.status,
+      };
     },
   };
 }

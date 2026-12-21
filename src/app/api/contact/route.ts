@@ -12,7 +12,7 @@ import {
   createSupabaseContactStore,
   isSupabaseConfigured,
 } from "@/lib/supabaseAdmin";
-import { createSmtpEmailDispatcher } from "@/lib/contactEmail";
+import { createMicrosoftGraphEmailDispatcher } from "@/lib/contactEmail";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -122,7 +122,7 @@ export async function POST(request: Request) {
           persisted: false,
           code: "DB_NOT_CONFIGURED",
           error:
-            "Our automated inquiry service is temporarily unavailable. Please email support@hsglobalai.com directly so our team can assist you right away.",
+            "Our automated inquiry service is temporarily unavailable. Please email sales@hsglobalai.com directly so our team can assist you right away.",
         },
         { status: 503 }
       );
@@ -134,7 +134,7 @@ export async function POST(request: Request) {
       userAgent: request.headers.get("user-agent"),
       ipHashSalt: process.env.CONTACT_IP_HASH_SALT,
       store: createSupabaseContactStore(),
-      emailDispatcher: createSmtpEmailDispatcher(),
+      emailDispatcher: createMicrosoftGraphEmailDispatcher(),
     });
 
     return NextResponse.json(result.body, {
@@ -152,7 +152,7 @@ export async function POST(request: Request) {
         persisted: false,
         code: "INTERNAL_ERROR",
         error:
-          "An unexpected error occurred while submitting your inquiry. Please try again or email support@hsglobalai.com directly.",
+          "An unexpected error occurred while submitting your inquiry. Please try again or email sales@hsglobalai.com directly.",
       },
       { status: 500 }
     );

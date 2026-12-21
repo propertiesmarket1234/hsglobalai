@@ -47,6 +47,7 @@ export interface EmailAuditLogInput {
   inquiryReferenceCode: string;
   attemptNumber: number;
   triggerSource: EmailLogTriggerSource;
+  provider?: string;
   status: "sent" | "failed";
   providerMessageId: string | null;
   recipientEmail: string;
@@ -73,6 +74,9 @@ export interface ContactStore {
 
 export interface EmailSendResult {
   ok: boolean;
+  /** True when the email provider accepted the message (e.g. Microsoft Graph HTTP 202 Accepted). */
+  accepted?: boolean;
+  provider?: string;
   providerMessageId?: string | null;
   recipientEmail: string;
   error?: string | null;
@@ -258,7 +262,7 @@ export async function processContactSubmission(params: {
             persisted: false,
             code: "RATE_LIMITED",
             error:
-              "Too many inquiries submitted in a short period. Please wait a few minutes or email support@hsglobalai.com directly.",
+              "Too many inquiries submitted in a short period. Please wait a few minutes or email sales@hsglobalai.com directly.",
           },
         };
       }
@@ -277,7 +281,7 @@ export async function processContactSubmission(params: {
           persisted: false,
           code: "RATE_LIMITED",
           error:
-            "Multiple inquiries were recently received for this email address. Please wait a few minutes or email support@hsglobalai.com directly.",
+            "Multiple inquiries were recently received for this email address. Please wait a few minutes or email sales@hsglobalai.com directly.",
         },
       };
     }
@@ -290,7 +294,7 @@ export async function processContactSubmission(params: {
         persisted: false,
         code: "DB_PERSISTENCE_FAILED",
         error:
-          "We could not record your inquiry right now due to a temporary service issue. Please try again or email support@hsglobalai.com directly.",
+          "We could not record your inquiry right now due to a temporary service issue. Please try again or email sales@hsglobalai.com directly.",
       },
     };
   }
@@ -319,7 +323,7 @@ export async function processContactSubmission(params: {
         persisted: false,
         code: "DB_PERSISTENCE_FAILED",
         error:
-          "We could not save your inquiry right now. Please try again shortly or email support@hsglobalai.com directly.",
+          "We could not save your inquiry right now. Please try again shortly or email sales@hsglobalai.com directly.",
       },
     };
   }
@@ -344,21 +348,26 @@ export async function processContactSubmission(params: {
     };
   }
 
-  // 6. Attempt immediate GoDaddy SMTP email notification (Lead is ALREADY safely stored!)
+  // 6. Attempt immediate Microsoft Graph email notification (Lead is ALREADY safely stored!)
   let sendResult: EmailSendResult;
   try {
     sendResult = await params.emailDispatcher.sendInquiryNotification(inquiry);
   } catch (err) {
     sendResult = {
       ok: false,
+      accepted: false,
+      provider: "microsoft_graph",
       recipientEmail:
-        process.env.CONTACT_RECEIVER_EMAIL || "support@hsglobalai.com",
+        process.env.MICROSOFT_RECEIVER_EMAIL?.trim() ||
+        process.env.MICROSOFT_SENDER_EMAIL?.trim() ||
+        "sales@hsglobalai.com",
       error: sanitizeErrorMessage(err),
       httpStatus: 500,
     };
   }
 
   const attemptNumber = 1;
+  const emailProvider = sendResult.provider || "microsoft_graph";
 
   if (sendResult.ok) {
     try {
@@ -378,14 +387,15 @@ export async function processContactSubmission(params: {
         inquiryReferenceCode: inquiry.reference_code,
         attemptNumber,
         triggerSource: "initial",
+        provider: emailProvider,
         status: "sent",
         providerMessageId: sendResult.providerMessageId ?? null,
         recipientEmail: sendResult.recipientEmail,
         errorMessage: null,
-        httpStatus: sendResult.httpStatus ?? 200,
+        httpStatus: sendResult.httpStatus ?? 202,
       });
     } catch (logErr) {
-      // Email succeeded AND lead is persisted; log the status-update warning but do not mislead user
+      // Email request was accepted AND lead is persisted; log status-update warning without misleading user
       console.error(
         "[Contact API] Post-send status update warning:",
         sanitizeErrorMessage(logErr)
@@ -401,14 +411,14 @@ export async function processContactSubmission(params: {
         referenceCode: inquiry.reference_code,
         emailStatus: "sent",
         message:
-          "Inquiry submitted successfully! Our team will contact you within 24 business hours.",
+          "Inquiry received! Your request has been saved and accepted for delivery to our sales team. We will contact you within 24 business hours.",
       },
     };
   }
 
   // Email delivery failed -> schedule automatic exponential-backoff retry & return honest 202
   const errorMsg = sanitizeErrorMessage(
-    sendResult.error || "SMTP delivery failed"
+    sendResult.error || "Microsoft Graph email delivery failed"
   );
   const nextRetryAt = computeNextRetryIso(
     attemptNumber,
@@ -433,8 +443,9 @@ export async function processContactSubmission(params: {
       inquiryReferenceCode: inquiry.reference_code,
       attemptNumber,
       triggerSource: "initial",
+      provider: emailProvider,
       status: "failed",
-      providerMessageId: null,
+      providerMessageId: sendResult.providerMessageId ?? null,
       recipientEmail: sendResult.recipientEmail,
       errorMessage: errorMsg,
       httpStatus: sendResult.httpStatus ?? 502,
@@ -455,7 +466,7 @@ export async function processContactSubmission(params: {
       referenceCode: inquiry.reference_code,
       emailStatus: "pending_retry",
       message:
-        "Your inquiry has been safely recorded in our system. Our notification service is queuing confirmation to our sales team, who will respond within 24 business hours.",
+        "Your inquiry has been received and safely recorded. Email notification to our sales team is currently being processed.",
     },
   };
 }
@@ -504,12 +515,18 @@ export async function processPendingEmailRetries(params: {
     } catch (err) {
       sendResult = {
         ok: false,
+        accepted: false,
+        provider: "microsoft_graph",
         recipientEmail:
-          process.env.CONTACT_RECEIVER_EMAIL || "support@hsglobalai.com",
+          process.env.MICROSOFT_RECEIVER_EMAIL?.trim() ||
+          process.env.MICROSOFT_SENDER_EMAIL?.trim() ||
+          "sales@hsglobalai.com",
         error: sanitizeErrorMessage(err),
         httpStatus: 500,
       };
     }
+
+    const emailProvider = sendResult.provider || "microsoft_graph";
 
     if (sendResult.ok) {
       await params.store.updateEmailState(inquiry.id, {
@@ -528,11 +545,12 @@ export async function processPendingEmailRetries(params: {
         inquiryReferenceCode: inquiry.reference_code,
         attemptNumber,
         triggerSource,
+        provider: emailProvider,
         status: "sent",
         providerMessageId: sendResult.providerMessageId ?? null,
         recipientEmail: sendResult.recipientEmail,
         errorMessage: null,
-        httpStatus: sendResult.httpStatus ?? 200,
+        httpStatus: sendResult.httpStatus ?? 202,
       });
 
       summary.sent += 1;
@@ -544,7 +562,7 @@ export async function processPendingEmailRetries(params: {
       });
     } else {
       const errorMsg = sanitizeErrorMessage(
-        sendResult.error || "SMTP retry failed"
+        sendResult.error || "Microsoft Graph email retry failed"
       );
       const nextRetryAt = computeNextRetryIso(attemptNumber, maxAttempts, now);
       const nextStatus: ContactEmailStatus = nextRetryAt
@@ -567,8 +585,9 @@ export async function processPendingEmailRetries(params: {
         inquiryReferenceCode: inquiry.reference_code,
         attemptNumber,
         triggerSource,
+        provider: emailProvider,
         status: "failed",
-        providerMessageId: null,
+        providerMessageId: sendResult.providerMessageId ?? null,
         recipientEmail: sendResult.recipientEmail,
         errorMessage: errorMsg,
         httpStatus: sendResult.httpStatus ?? 502,

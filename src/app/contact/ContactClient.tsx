@@ -114,7 +114,7 @@ export const FACILITY_LOCATIONS: FacilityLocation[] = [
     address: "60 Paya Lebar Road, #07-54, Paya Lebar Square, Singapore 409051",
     fullPostalAddress: "60 Paya Lebar Road, #07-54, Paya Lebar Square, Singapore 409051",
     landmarkTransit: "Direct internal lift access via Paya Lebar MRT (East-West EW8 / Circle Line CC9)",
-    email: "support@hsglobalai.com",
+    email: "sales@hsglobalai.com",
     hours: "Mon–Fri: 9:00 AM – 6:00 PM (SGT)",
     mapsSearchUrl: "https://www.google.com/maps/search/?api=1&query=60+Paya+Lebar+Road,+%2307-54,+Paya+Lebar+Square,+Singapore+409051",
     mapsEmbedUrl: "https://maps.google.com/maps?q=60+Paya+Lebar+Road,+%2307-54,+Paya+Lebar+Square,+Singapore+409051&t=&z=17&ie=UTF8&iwloc=&output=embed",
@@ -294,7 +294,7 @@ const LOCALIZED_CONTACT: Record<Locale, {
     submitAnother: "Submit Another Inquiry",
     requestingDocLabel: "Requesting specification document:",
     referenceLabel: "Reference Code",
-    queuedNotice: "Your inquiry is permanently saved and queued for immediate notification to our sales team.",
+    queuedNotice: "Your inquiry is saved safely in our system, and email notification to our sales team is currently being processed.",
     directSalesEmailLabel: "Direct sales email:",
     validationSummary: "Please review the highlighted fields below and try again.",
     errFirstName: "First name is required.",
@@ -303,9 +303,9 @@ const LOCALIZED_CONTACT: Record<Locale, {
     errCompany: "Company or organization name is required.",
     errPhone: "Please enter a valid phone number (at least 6 digits).",
     errMessage: "Please describe your project objectives or inquiry (at least 10 characters).",
-    errGeneric: "We could not submit your inquiry right now. Please try again or email support@hsglobalai.com directly.",
-    errNetwork: "A network error prevented your inquiry from being sent. Please check your connection and try again, or email support@hsglobalai.com directly.",
-    errRateLimited: "Too many inquiries were submitted in a short period. Please wait a few minutes or email support@hsglobalai.com directly.",
+    errGeneric: "We could not submit your inquiry right now. Please try again or email sales@hsglobalai.com directly.",
+    errNetwork: "A network error prevented your inquiry from being sent. Please check your connection and try again, or email sales@hsglobalai.com directly.",
+    errRateLimited: "Too many inquiries were submitted in a short period. Please wait a few minutes or email sales@hsglobalai.com directly.",
   },
   zh: {
     heroBadge: "企业合作与技术试点",
@@ -379,9 +379,9 @@ const LOCALIZED_CONTACT: Record<Locale, {
     errCompany: "请填写公司或机构名称。",
     errPhone: "请输入有效的联系电话（至少 6 位数字）。",
     errMessage: "请描述您的项目目标或咨询需求（至少 10 个字符）。",
-    errGeneric: "暂时无法提交您的咨询，请稍后重试或直接发送邮件至 support@hsglobalai.com。",
-    errNetwork: "网络错误导致提交失败，请检查网络连接后重试，或直接发送邮件至 support@hsglobalai.com。",
-    errRateLimited: "短时间内提交次数过多，请稍候几分钟再试，或直接发送邮件至 support@hsglobalai.com。",
+    errGeneric: "暂时无法提交您的咨询，请稍后重试或直接发送邮件至 sales@hsglobalai.com。",
+    errNetwork: "网络错误导致提交失败，请检查网络连接后重试，或直接发送邮件至 sales@hsglobalai.com。",
+    errRateLimited: "短时间内提交次数过多，请稍候几分钟再试，或直接发送邮件至 sales@hsglobalai.com。",
   },
   ru: {
     heroBadge: "Корпоративное сотрудничество и пилотные проекты",
@@ -455,9 +455,9 @@ const LOCALIZED_CONTACT: Record<Locale, {
     errCompany: "Укажите название компании или организации.",
     errPhone: "Введите корректный номер телефона (минимум 6 цифр).",
     errMessage: "Опишите цели проекта или запрос (минимум 10 символов).",
-    errGeneric: "Не удалось отправить запрос прямо сейчас. Попробуйте позже или напишите напрямую на support@hsglobalai.com.",
-    errNetwork: "Сетевая ошибка помешала отправке запроса. Проверьте подключение и повторите попытку или напишите на support@hsglobalai.com.",
-    errRateLimited: "Слишком много запросов за короткое время. Подождите несколько минут или напишите на support@hsglobalai.com.",
+    errGeneric: "Не удалось отправить запрос прямо сейчас. Попробуйте позже или напишите напрямую на sales@hsglobalai.com.",
+    errNetwork: "Сетевая ошибка помешала отправке запроса. Проверьте подключение и повторите попытку или напишите на sales@hsglobalai.com.",
+    errRateLimited: "Слишком много запросов за короткое время. Подождите несколько минут или напишите на sales@hsglobalai.com.",
   },
   es: {
     heroBadge: "Compromiso empresarial y pilotos técnicos",
@@ -531,9 +531,9 @@ const LOCALIZED_CONTACT: Record<Locale, {
     errCompany: "El nombre de la empresa u organización es obligatorio.",
     errPhone: "Introduzca un número de teléfono válido (al menos 6 dígitos).",
     errMessage: "Describa los objetivos del proyecto o su consulta (al menos 10 caracteres).",
-    errGeneric: "No pudimos enviar su consulta en este momento. Inténtelo de nuevo o escriba directamente a support@hsglobalai.com.",
-    errNetwork: "Un error de red impidió enviar su consulta. Verifique su conexión e inténtelo de nuevo, o escriba a support@hsglobalai.com.",
-    errRateLimited: "Se han enviado demasiadas consultas en poco tiempo. Espere unos minutos o escriba directamente a support@hsglobalai.com.",
+    errGeneric: "No pudimos enviar su consulta en este momento. Inténtelo de nuevo o escriba directamente a sales@hsglobalai.com.",
+    errNetwork: "Un error de red impidió enviar su consulta. Verifique su conexión e inténtelo de nuevo, o escriba a sales@hsglobalai.com.",
+    errRateLimited: "Se han enviado demasiadas consultas en poco tiempo. Espere unos minutos o escriba directamente a sales@hsglobalai.com.",
   },
   fr: {
     heroBadge: "Engagement entreprise et projets pilotes",
@@ -607,9 +607,9 @@ const LOCALIZED_CONTACT: Record<Locale, {
     errCompany: "Le nom de l'entreprise ou de l'organisation est requis.",
     errPhone: "Veuillez saisir un numéro de téléphone valide (au moins 6 chiffres).",
     errMessage: "Veuillez décrire les objectifs de votre projet ou votre demande (au moins 10 caractères).",
-    errGeneric: "Nous n'avons pas pu envoyer votre demande pour le moment. Veuillez réessayer ou écrire directement à support@hsglobalai.com.",
-    errNetwork: "Une erreur réseau a empêché l'envoi de votre demande. Vérifiez votre connexion et réessayez, ou écrivez à support@hsglobalai.com.",
-    errRateLimited: "Trop de demandes ont été envoyées en peu de temps. Veuillez patienter quelques minutes ou écrire à support@hsglobalai.com.",
+    errGeneric: "Nous n'avons pas pu envoyer votre demande pour le moment. Veuillez réessayer ou écrire directement à sales@hsglobalai.com.",
+    errNetwork: "Une erreur réseau a empêché l'envoi de votre demande. Vérifiez votre connexion et réessayez, ou écrivez à sales@hsglobalai.com.",
+    errRateLimited: "Trop de demandes ont été envoyées en peu de temps. Veuillez patienter quelques minutes ou écrire à sales@hsglobalai.com.",
   },
 };
 
@@ -1016,8 +1016,8 @@ export default function ContactClient({
                     <div className="mt-4 space-y-2 border-t border-[var(--lp-line)] pt-3.5 text-xs">
                       <div className="flex items-center justify-between">
                         <span className="font-medium text-[var(--lp-muted)]">{t.officialEmail}</span>
-                        <a href="mailto:support@hsglobalai.com" className="font-semibold text-[var(--lp-ink)] hover:text-[var(--lp-accent)]">
-                          support@hsglobalai.com
+                        <a href="mailto:sales@hsglobalai.com" className="font-semibold text-[var(--lp-ink)] hover:text-[var(--lp-accent)]">
+                          sales@hsglobalai.com
                         </a>
                       </div>
                       <div className="flex items-center justify-between">
@@ -1210,9 +1210,18 @@ export default function ContactClient({
                           </div>
                         )}
                         {emailDeliveryStatus === "pending_retry" && (
-                          <p className="mt-3 text-xs text-emerald-800 max-w-md mx-auto">
-                            {t.queuedNotice}
-                          </p>
+                          <div className="mt-4 mx-auto max-w-md rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900">
+                            <p className="font-semibold">{t.queuedNotice}</p>
+                            <p className="mt-1 text-amber-800">
+                              {t.directSalesEmailLabel}{" "}
+                              <a
+                                href="mailto:sales@hsglobalai.com"
+                                className="font-semibold underline hover:text-amber-950"
+                              >
+                                sales@hsglobalai.com
+                              </a>
+                            </p>
+                          </div>
                         )}
                         <button
                           type="button"
@@ -1279,10 +1288,10 @@ export default function ContactClient({
                               <p className="text-xs text-red-700">
                                 {t.directSalesEmailLabel}{" "}
                                 <a
-                                  href="mailto:support@hsglobalai.com"
+                                  href="mailto:sales@hsglobalai.com"
                                   className="font-semibold underline hover:text-red-950"
                                 >
-                                  support@hsglobalai.com
+                                  sales@hsglobalai.com
                                 </a>
                               </p>
                             </div>

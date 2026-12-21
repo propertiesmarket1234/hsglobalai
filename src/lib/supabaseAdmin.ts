@@ -252,7 +252,7 @@ export function createSupabaseContactStore(): ContactStore {
         inquiry_reference_code: log.inquiryReferenceCode,
         attempt_number: log.attemptNumber,
         trigger_source: log.triggerSource,
-        provider: "godaddy_smtp",
+        provider: log.provider || "microsoft_graph",
         status: log.status,
         provider_message_id: log.providerMessageId,
         recipient_email: log.recipientEmail,

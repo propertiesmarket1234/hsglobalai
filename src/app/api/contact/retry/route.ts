@@ -5,7 +5,7 @@ import {
   createSupabaseContactStore,
   isSupabaseConfigured,
 } from "@/lib/supabaseAdmin";
-import { createSmtpEmailDispatcher } from "@/lib/contactEmail";
+import { createMicrosoftGraphEmailDispatcher } from "@/lib/contactEmail";
 import type { EmailLogTriggerSource } from "@/lib/contactValidation";
 
 export const runtime = "nodejs";
@@ -100,7 +100,7 @@ async function handleRetryRequest(
   try {
     const summary = await processPendingEmailRetries({
       store: createSupabaseContactStore(),
-      emailDispatcher: createSmtpEmailDispatcher(),
+      emailDispatcher: createMicrosoftGraphEmailDispatcher(),
       triggerSource,
       batchLimit,
     });
