@@ -77,7 +77,7 @@ export default function FAQ() {
           </h2>
           <p className="mt-3 text-sm sm:text-base leading-relaxed text-[var(--lp-muted)]">
             {faqSec.subheading ||
-              "Questions on on-device AI hardware, domain accuracy, or physical kiosk installation? Contact contact@hsglobalai.com."}
+              "Questions on on-device AI hardware, domain accuracy, or physical kiosk installation? Contact sales@hsglobalai.com."}
           </p>
         </div>
 

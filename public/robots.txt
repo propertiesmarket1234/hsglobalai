@@ -1,4 +1,67 @@
+# HS Global AI — Robots & Crawler Access Policy
+# Search engines and AI search/citation crawlers are explicitly permitted.
+# Bulk AI model training crawlers are separated below.
+
+# 1. Core Search Engines (Explicitly Allowed)
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+
+User-agent: Applebot
+Allow: /
+Disallow: /api/
+
+# 2. AI Search & Real-Time Citation Crawlers (Explicitly Allowed)
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /api/
+
+# 3. Bulk AI Model Training Crawlers (Separated From Search Access)
+User-agent: GPTBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: meta-externalagent
+Disallow: /
+
+# 4. Default Rule for All Other Crawlers
 User-agent: *
 Allow: /
+Disallow: /api/
 
 Sitemap: https://www.hsglobalai.com/sitemap.xml

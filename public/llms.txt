@@ -1,0 +1,48 @@
+# HS Global AI
+
+> HS Global AI (HS GLOBAL SG PTE LTD) builds enterprise physical AI solutions combining 100% offline on-device AI Digital Human software (DIHUAVA) with commercial 3D Hologram Box enclosures and glasses-free 4K Spatial Displays.
+
+## Company Identity
+- **Brand Name:** HS Global AI
+- **Legal Entity:** HS GLOBAL SG PTE LTD (Global Headquarters: 60 Paya Lebar Road, #07-54, Paya Lebar Square, Singapore 409051)
+- **Regional Presence:** Singapore Global HQ, India Engineering Center (Vijayawada, Andhra Pradesh), China Hardware Lab (Bao'an District, Shenzhen)
+- **Official Website:** https://www.hsglobalai.com
+- **Sales Contact:** sales@hsglobalai.com
+
+## Core Products & Verified Specifications
+- [DIHUAVA AI Digital Human Software](https://www.hsglobalai.com/products/ai-digital-human): Proprietary on-device AI digital human platform running 100% offline by default (optional cloud-management configurations available). Runs on 64-bit Windows 11 or Ubuntu 22.04 LTS with an NVIDIA RTX GPU (8GB VRAM baseline). Supports 29+ global languages including 7 Indian regional languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, Gujarati), local document intelligence (RAG) with two-stage cross-encoder reranking, 9-column CSV AI Product Catalog, and zero-shot voice cloning from a 5–30 second reference clip.
+- [AI Hologram Box (3D Holographic Display)](https://www.hsglobalai.com/products/holographic-display): Commercial 3D optical glass display enclosures in 55", 65", 75", and 86" Ultra-HD 4K formats with built-in offline DIHUAVA edge AI computing, camera tracking, and directional acoustic soundbar.
+- [Glasses-Free 3D Spatial Display](https://www.hsglobalai.com/products/spatial-display): Ultra-slim 6 cm naked-eye 3D light-field 4K touch panels in 32", 43", 55", 65", 75", and 86" sizes with optical eye tracking and DIHUAVA integration.
+- [Products Overview](https://www.hsglobalai.com/products): Full portfolio of software and commercial 3D display hardware.
+
+## DIHUAVA Platform Capabilities
+- [Avatar Customization & Voice Cloning](https://www.hsglobalai.com/products/ai-digital-human/avatar-customization): Branded 3D avatars and zero-shot neural voice cloning from 5–30s audio samples.
+- [On-Device Document Intelligence (RAG)](https://www.hsglobalai.com/products/ai-digital-human/document-intelligence): Air-gapped local PDF, DOCX, CSV, TXT, and Markdown retrieval with cross-encoder reranking and grounding guardrails.
+- [Multilingual Voice Support](https://www.hsglobalai.com/products/ai-digital-human/multilingual-support): Automatic language detection across 29+ global languages and 7 Indian regional languages offline.
+- [AI Product Catalog](https://www.hsglobalai.com/products/ai-digital-human/ai-product-catalog): 9-column CSV product catalog engine with synchronized product cards, MP4 demo playback, and price grounding.
+- [Enterprise Persona Management](https://www.hsglobalai.com/products/ai-digital-human/persona-management): Zero-code role, tone, and brand guardrail management across single or multi-location deployments.
+
+## Industry Solutions
+- [Retail & Smart Showrooms](https://www.hsglobalai.com/industries/retail)
+- [Banking & Financial Services](https://www.hsglobalai.com/industries/banking)
+- [Healthcare (Non-Clinical Intake & Wayfinding)](https://www.hsglobalai.com/industries/healthcare): Strictly non-clinical administrative intake, multilingual guidance, and campus wayfinding; does not diagnose or prescribe.
+- [Corporate Lobbies & Enterprise Offices](https://www.hsglobalai.com/industries/corporate)
+- [Tourism, Museums & Hospitality](https://www.hsglobalai.com/industries/tourism)
+- [Education & Campuses](https://www.hsglobalai.com/industries/education)
+
+## Key Educational Guides & Technical Resources
+- [What Is a Digital Human Avatar?](https://www.hsglobalai.com/blog/what-is-a-digital-human-avatar)
+- [Why 100% Offline AI Is the Future of Enterprise Technology](https://www.hsglobalai.com/blog/why-100-offline-ai)
+- [Edge AI vs. Cloud AI for Business](https://www.hsglobalai.com/blog/edge-ai-vs-cloud-ai)
+- [Multilingual AI for Global Business](https://www.hsglobalai.com/blog/multilingual-ai)
+- [AI Product Catalogue for Interactive Retail](https://www.hsglobalai.com/blog/ai-product-catalogue)
+- [AI Digital Human Fleet Management Guide](https://www.hsglobalai.com/blog/ai-digital-human-fleet-management)
+- [AI Patient Intake & Healthcare Guidance](https://www.hsglobalai.com/blog/ai-patient-triage-healthcare-guidance)
+- [What Is Virtual Try-On Technology? (R&D Roadmap)](https://www.hsglobalai.com/blog/what-is-virtual-try-on-technology)
+
+## Company, Support & Documentation
+- [About HS Global AI](https://www.hsglobalai.com/about)
+- [Exhibitions & Live Events](https://www.hsglobalai.com/events)
+- [Frequently Asked Questions](https://www.hsglobalai.com/faq)
+- [Contact Sales & Book a Demo](https://www.hsglobalai.com/contact)
+- [Technical Datasheets & Download Center](https://www.hsglobalai.com/contact/download-center)

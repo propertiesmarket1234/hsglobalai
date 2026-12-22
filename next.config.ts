@@ -5,6 +5,12 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve(__dirname),
   },
+  experimental: {
+    globalNotFound: true,
+  },
+  images: {
+    formats: ["image/avif", "image/webp"],
+  },
   async redirects() {
     return [
       {
@@ -38,13 +44,13 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/platform/:slug*",
-        destination: "/products/ai-digital-human/:slug*",
+        source: "/platform",
+        destination: "/products/ai-digital-human",
         permanent: true,
       },
       {
-        source: "/platform",
-        destination: "/products/ai-digital-human",
+        source: "/platform/:slug+",
+        destination: "/products/ai-digital-human/:slug+",
         permanent: true,
       },
       {
@@ -73,13 +79,13 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
-        source: "/products/dihuava/:slug*",
-        destination: "/products/ai-digital-human/:slug*",
+        source: "/products/dihuava",
+        destination: "/products/ai-digital-human",
         permanent: true,
       },
       {
-        source: "/products/dihuava",
-        destination: "/products/ai-digital-human",
+        source: "/products/dihuava/:slug+",
+        destination: "/products/ai-digital-human/:slug+",
         permanent: true,
       },
       // Legacy Core & Hardware Slugs

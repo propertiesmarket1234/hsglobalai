@@ -85,6 +85,21 @@ export function getLocalizedPath(currentPathname: string, targetLocale: Locale):
   return basePath === "/" ? `/${targetLocale}` : `/${targetLocale}${basePath}`;
 }
 
+export const OG_LOCALE_MAP: Record<Locale, string> = {
+  en: "en_US",
+  zh: "zh_CN",
+  ru: "ru_RU",
+  es: "es_ES",
+  fr: "fr_FR",
+};
+
+export function getOpenGraphLocale(lang?: string): string {
+  if (lang && isValidLocale(lang)) {
+    return OG_LOCALE_MAP[lang];
+  }
+  return OG_LOCALE_MAP.en;
+}
+
 /** Gets full SEO alternates (canonical and hreflang annotations) for a path and language */
 export function getLocalizedAlternates(path: string, lang?: string) {
   const baseUrl = "https://www.hsglobalai.com";
