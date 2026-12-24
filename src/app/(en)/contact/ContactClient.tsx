@@ -27,40 +27,22 @@ import {
   Navigation,
   AlertCircle,
   Loader2,
-  X,
 } from "lucide-react";
 
-export interface SheetItem {
+export interface DownloadItem {
   title: string;
   filename: string;
-  lang?: string;
 }
 
-const dataSheetsAndPriceList: SheetItem[] = [
+// Each filename must exist in /public/downloads; items without a PDF are not shown.
+const downloadItems: DownloadItem[] = [
   { title: "86 Inch HOLOGRAM BOX DATA SHEET", filename: "86_Inch_Hologram_Box_Data_Sheet.pdf" },
-  { title: "Hologram Box With Software Specification Sheet", filename: "Hologram_Box_Software_Data_Sheet.pdf" },
   { title: "Hologram Box Product Comparison Sheet", filename: "Hologram_Box_Product_Comparison_Sheet.pdf" },
-  { title: "OEM License Specification Sheet", filename: "OEM_License_Data_Sheet_ZH.pdf", lang: "Chinese" },
   { title: "86 Inch SPATIAL DISPLAY Data Sheet", filename: "86_Inch_Spatial_Display_Data_Sheet.pdf" },
   { title: "32 Inch SPATIAL DISPLAY Data Sheet", filename: "32_Inch_Spatial_Display_Data_Sheet.pdf" },
   { title: "43 Inch LED Display Data Sheet", filename: "43_Inch_LED_Display_Data_Sheet.pdf" },
-  { title: "DIHUAVA Product Brochure 2026 JUN", filename: "Dihuava_Product_Brochure_2026_JUN.pdf" },
-  { title: "AI Digital Human Software Guide", filename: "AI_Digital_Human_Software_Intro_2026_JUN_Bilingual.pdf", lang: "Bilingual" },
-  { title: "Spatial Display Engineering Sheet", filename: "Spatial_Display_Data_Sheet_ZH.pdf", lang: "Chinese" },
-  { title: "HS International Business Profile", filename: "HS_International_Business_Card.pdf" },
-];
-
-const dihuavaBrochures: SheetItem[] = [
   { title: "DIHUAVA Platform Brochure", filename: "Dihuava_Brochure_Overview.pdf" },
-  { title: "DIHUAVA Digital Human Avatar Brochure", filename: "Dihuava_Digital_Human_Avatar_Product_Brochure.pdf" },
   { title: "HS Global AI Education Brochure", filename: "HS_Global_AI_Education_Brochure.pdf" },
-];
-
-const dihuavaTemplates: SheetItem[] = [
-  { title: "Template For Commercial Partners", filename: "Dihuava_Template_For_Traders.pdf" },
-  { title: "Enterprise Inquiry Template", filename: "Dihuava_General_Inquiry_Templates.pdf" },
-  { title: "Hardware OEM Partner Template", filename: "Dihuava_Template_For_Hardware_Manufacturers.pdf" },
-  { title: "System Integrator Deployment Template", filename: "Dihuava_Template_For_System_Integrators.pdf" },
 ];
 
 export interface CountryCodeItem {
@@ -211,15 +193,10 @@ const LOCALIZED_CONTACT: Record<Locale, {
   addressCopied: string;
   downloadBadge: string;
   downloadTitle: string;
-  commercialBadge: string;
-  commercialTitle: string;
   downloadPdf: string;
   downloading: string;
-  requestPdfByEmail: string;
-  emailDeliveryBadge: string;
   directPdfBadge: string;
   submitAnother: string;
-  requestingDocLabel: string;
   referenceLabel: string;
   queuedNotice: string;
   directSalesEmailLabel: string;
@@ -287,15 +264,10 @@ const LOCALIZED_CONTACT: Record<Locale, {
     addressCopied: "Address Copied to Clipboard!",
     downloadBadge: "Engineering Datasheets & Technical Specifications",
     downloadTitle: "Official Hardware & Platform Literature",
-    commercialBadge: "DIHUAVA Brochures & Partner Templates",
-    commercialTitle: "Commercial & Integration Kits",
     downloadPdf: "Download PDF",
     downloading: "Downloading...",
-    requestPdfByEmail: "Request PDF by Email",
-    emailDeliveryBadge: "Sent via Email",
     directPdfBadge: "Direct PDF",
     submitAnother: "Submit Another Inquiry",
-    requestingDocLabel: "Requesting specification document:",
     referenceLabel: "Reference Code",
     queuedNotice: "Your inquiry is saved safely in our system, and email notification to our sales team is currently being processed.",
     directSalesEmailLabel: "Direct sales email:",
@@ -363,15 +335,10 @@ const LOCALIZED_CONTACT: Record<Locale, {
     addressCopied: "地址已复制到剪贴板！",
     downloadBadge: "工程规格书与技术参数",
     downloadTitle: "官方硬件与平台文档",
-    commercialBadge: "DIHUAVA 手册与合作模版",
-    commercialTitle: "商业与系统集成套件",
     downloadPdf: "下载 PDF",
     downloading: "下载中...",
-    requestPdfByEmail: "通过邮件获取 PDF",
-    emailDeliveryBadge: "邮件发送",
     directPdfBadge: "直接下载 PDF",
     submitAnother: "提交另一条咨询",
-    requestingDocLabel: "正在索取技术文档：",
     referenceLabel: "咨询编号",
     queuedNotice: "您的咨询已永久保存，系统正在自动向我们的销售团队发送通知。",
     directSalesEmailLabel: "官方销售邮箱：",
@@ -439,15 +406,10 @@ const LOCALIZED_CONTACT: Record<Locale, {
     addressCopied: "Адрес скопирован в буфер обмена!",
     downloadBadge: "Инженерные спецификации и технические данные",
     downloadTitle: "Официальная документация по оборудованию и ПО",
-    commercialBadge: "Брошюры DIHUAVA и партнерские шаблоны",
-    commercialTitle: "Коммерческие и интеграционные комплекты",
     downloadPdf: "Скачать PDF",
     downloading: "Загрузка...",
-    requestPdfByEmail: "Запросить PDF по Email",
-    emailDeliveryBadge: "Отправка на Email",
     directPdfBadge: "Прямой PDF",
     submitAnother: "Отправить еще один запрос",
-    requestingDocLabel: "Запрашиваемый документ:",
     referenceLabel: "Номер обращения",
     queuedNotice: "Ваш запрос надежно сохранен и поставлен в очередь на немедленное уведомление отдела продаж.",
     directSalesEmailLabel: "Прямой email отдела продаж:",
@@ -515,15 +477,10 @@ const LOCALIZED_CONTACT: Record<Locale, {
     addressCopied: "¡Dirección copiada al portapapeles!",
     downloadBadge: "Fichas técnicas y especificaciones de ingeniería",
     downloadTitle: "Documentación oficial de hardware y plataforma",
-    commercialBadge: "Folletos DIHUAVA y plantillas para socios",
-    commercialTitle: "Kits comerciales y de integración",
     downloadPdf: "Descargar PDF",
     downloading: "Descargando...",
-    requestPdfByEmail: "Solicitar PDF por correo",
-    emailDeliveryBadge: "Envío por correo",
     directPdfBadge: "PDF directo",
     submitAnother: "Enviar otra consulta",
-    requestingDocLabel: "Documento técnico solicitado:",
     referenceLabel: "Código de referencia",
     queuedNotice: "Su consulta ha sido guardada de forma segura y está en cola para notificar inmediatamente a nuestro equipo de ventas.",
     directSalesEmailLabel: "Correo directo de ventas:",
@@ -591,15 +548,10 @@ const LOCALIZED_CONTACT: Record<Locale, {
     addressCopied: "Adresse copiée dans le presse-papier !",
     downloadBadge: "Fichas techniques et spécifications d'ingénierie",
     downloadTitle: "Documentation officielle matériel et plateforme",
-    commercialBadge: "Brochures DIHUAVA et modèles partenaires",
-    commercialTitle: "Kits commerciaux et d'intégration",
     downloadPdf: "Télécharger le PDF",
     downloading: "Téléchargement...",
-    requestPdfByEmail: "Recevoir le PDF par e-mail",
-    emailDeliveryBadge: "Envoi par e-mail",
     directPdfBadge: "PDF direct",
     submitAnother: "Envoyer une autre demande",
-    requestingDocLabel: "Document technique demandé :",
     referenceLabel: "Code de référence",
     queuedNotice: "Votre demande a été enregistrée en toute sécurité et est en file d'attente pour notification immédiate à notre équipe commerciale.",
     directSalesEmailLabel: "E-mail commercial direct :",
@@ -627,9 +579,8 @@ export default function ContactClient({
   const [activeLocationMap, setActiveLocationMap] = useState<"singapore" | "india" | "china">("singapore");
   const [selectedCountryCode, setSelectedCountryCode] = useState("+65");
   const [copiedAddress, setCopiedAddress] = useState(false);
-  const [requestedDocument, setRequestedDocument] = useState<string | null>(null);
 
-  const availablePdfSet = new Set(availablePdfFilenames);
+  const availableDownloads = downloadItems.filter((item) => availablePdfFilenames.includes(item.filename));
   const activeFacility = FACILITY_LOCATIONS.find((f) => f.id === activeLocationMap) || FACILITY_LOCATIONS[0];
 
   const handleSelectAndScrollLocation = (locId: "singapore" | "india" | "china") => {
@@ -769,7 +720,6 @@ export default function ContactClient({
     try {
       const fullName = `${formData.firstName.trim()} ${formData.lastName.trim()}`.trim();
       const submittedIndustry = formData.industry;
-      const submittedDoc = requestedDocument || undefined;
 
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -787,7 +737,6 @@ export default function ContactClient({
           phone: formData.phone.trim(),
           industry: submittedIndustry,
           message: formData.message.trim(),
-          requestedDocument: submittedDoc,
           locale: currentLocale,
           sourcePath: pathname,
           referrer: typeof document !== "undefined" ? document.referrer || undefined : undefined,
@@ -833,12 +782,11 @@ export default function ContactClient({
           pushLeadPersistedEvent({
             leadId: data.leadId,
             referenceCode: data.referenceCode,
-            formType: submittedDoc ? "document_request" : "contact_inquiry",
+            formType: "contact_inquiry",
             industry: submittedIndustry,
             locale: currentLocale,
             pagePath: pathname,
             emailDeliveryStatus: data.emailStatus || "sent",
-            requestedDocument: submittedDoc,
           });
         }
         setReferenceCode(data.referenceCode);
@@ -852,7 +800,6 @@ export default function ContactClient({
       setSubmitted(true);
       setFormData(initialFormState);
       setHoneypot("");
-      setRequestedDocument(null);
       // Prepare fresh draft idempotency key for any future inquiry
       idempotencyKeyRef.current = generateDraftKey();
       formLoadedAtRef.current = Date.now();
@@ -865,28 +812,6 @@ export default function ContactClient({
       isSubmittingRef.current = false;
       setIsSubmitting(false);
     }
-  };
-
-  const handleRequestDocument = (item: SheetItem) => {
-    setRequestedDocument(item.title);
-    setSubmitted(false);
-    setSubmitError(null);
-    setFormData((prev) => ({
-      ...prev,
-      message: `I would like to request the official technical specification document: "${item.title}" (${item.filename}). Please send the PDF to my work email.`,
-    }));
-    setFieldErrors((prev) => {
-      const next = { ...prev };
-      delete next.message;
-      return next;
-    });
-    setActiveTab("contact");
-    setTimeout(() => {
-      const formElement = document.getElementById("inquiry-form");
-      if (formElement) {
-        formElement.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    }, 80);
   };
 
   return (
@@ -1257,28 +1182,6 @@ export default function ContactClient({
                             onChange={(e) => setHoneypot(e.target.value)}
                           />
                         </div>
-                        {requestedDocument && (
-                          <div className="flex items-start justify-between gap-3 rounded-xl border border-[rgba(255,90,31,0.25)] bg-[rgba(255,90,31,0.06)] px-4 py-3 text-xs text-[var(--lp-ink)]">
-                            <div className="flex items-start gap-2">
-                              <FileText className="h-4 w-4 text-[var(--lp-accent)] shrink-0 mt-0.5" />
-                              <div>
-                                <span className="font-semibold text-[var(--lp-accent-ink)]">
-                                  {t.requestingDocLabel}{" "}
-                                </span>
-                                <span className="font-semibold">{requestedDocument}</span>
-                              </div>
-                            </div>
-                            <button
-                              type="button"
-                              aria-label="Clear requested document"
-                              onClick={() => setRequestedDocument(null)}
-                              className="text-[var(--lp-muted)] hover:text-[var(--lp-ink)] cursor-pointer"
-                            >
-                              <X className="h-4 w-4" />
-                            </button>
-                          </div>
-                        )}
-
                         {submitError && (
                           <div
                             role="alert"
@@ -1738,138 +1641,46 @@ export default function ContactClient({
       {/* TAB CONTENT 2: DOWNLOAD CENTER */}
       {activeTab === "downloads" && (
         <section className="px-4 py-20 sm:px-6 md:py-28 bg-[var(--lp-bg)]">
-          <div className="mx-auto max-w-[1200px] space-y-16">
-            <div>
-              <div className="text-center mb-10">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[rgba(255,90,31,0.08)] px-3.5 py-1 text-xs font-semibold text-[var(--lp-accent-ink)]">
-                  <FileText className="h-3.5 w-3.5 text-[var(--lp-accent)]" />
-                  {t.downloadBadge}
-                </span>
-                <h2 className="mt-3 text-3xl font-bold tracking-tight text-[var(--lp-ink)]">
-                  {t.downloadTitle}
-                </h2>
-              </div>
-
-              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {dataSheetsAndPriceList.map((item) => {
-                  const isAvailable = availablePdfSet.has(item.filename);
-                  return (
-                    <div
-                      key={item.title}
-                      className="flex flex-col justify-between rounded-[24px] border border-[var(--lp-line)] bg-[var(--lp-card)] p-6 shadow-[var(--lp-shadow-card)]"
-                    >
-                      <div>
-                        <div className="flex flex-wrap items-center gap-1.5 mb-2">
-                          {item.lang && (
-                            <span className="rounded-full bg-[var(--lp-tile)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--lp-muted)] inline-block">
-                              {item.lang} Edition
-                            </span>
-                          )}
-                          <span
-                            className={`rounded-full px-2.5 py-0.5 text-[10px] font-semibold inline-block ${
-                              isAvailable
-                                ? "bg-emerald-50 text-emerald-700 border border-emerald-200/70"
-                                : "bg-[var(--lp-tile)] text-[var(--lp-muted)]"
-                            }`}
-                          >
-                            {isAvailable ? t.directPdfBadge : t.emailDeliveryBadge}
-                          </span>
-                        </div>
-                        <h3 className="text-base font-semibold text-[var(--lp-ink)] leading-snug">
-                          {item.title}
-                        </h3>
-                        <p className="mt-1 text-xs text-[var(--lp-muted)] break-all">
-                          {item.filename}
-                        </p>
-                      </div>
-
-                      {isAvailable ? (
-                        <a
-                          href={`/downloads/${encodeURIComponent(item.filename)}`}
-                          download={item.filename}
-                          className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[var(--lp-line)] bg-[var(--lp-tile)] px-5 text-xs font-semibold text-[var(--lp-ink)] hover:bg-[var(--lp-tile-2)] transition-all active:scale-[0.98]"
-                        >
-                          <Download className="h-3.5 w-3.5 text-[var(--lp-accent)]" />
-                          <span>{t.downloadPdf}</span>
-                        </a>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => handleRequestDocument(item)}
-                          className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[var(--lp-line)] bg-[var(--lp-tile)] px-5 text-xs font-semibold text-[var(--lp-ink)] hover:bg-[var(--lp-tile-2)] transition-all active:scale-[0.98] cursor-pointer"
-                        >
-                          <Mail className="h-3.5 w-3.5 text-[var(--lp-accent)]" />
-                          <span>{t.requestPdfByEmail}</span>
-                        </button>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+          <div className="mx-auto max-w-[1200px]">
+            <div className="text-center mb-10">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[rgba(255,90,31,0.08)] px-3.5 py-1 text-xs font-semibold text-[var(--lp-accent-ink)]">
+                <FileText className="h-3.5 w-3.5 text-[var(--lp-accent)]" />
+                {t.downloadBadge}
+              </span>
+              <h2 className="mt-3 text-3xl font-bold tracking-tight text-[var(--lp-ink)]">
+                {t.downloadTitle}
+              </h2>
             </div>
 
-            <div>
-              <div className="text-center mb-10">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--lp-tile)] px-3.5 py-1 text-xs font-semibold text-[var(--lp-ink)]">
-                  <Download className="h-3.5 w-3.5 text-[var(--lp-accent)]" />
-                  {t.commercialBadge}
-                </span>
-                <h2 className="mt-3 text-2xl font-bold tracking-tight text-[var(--lp-ink)]">
-                  {t.commercialTitle}
-                </h2>
-              </div>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {availableDownloads.map((item) => (
+                <div
+                  key={item.filename}
+                  className="flex flex-col justify-between rounded-[24px] border border-[var(--lp-line)] bg-[var(--lp-card)] p-6 shadow-[var(--lp-shadow-card)]"
+                >
+                  <div>
+                    <span className="mb-2 rounded-full px-2.5 py-0.5 text-[10px] font-semibold inline-block bg-emerald-50 text-emerald-700 border border-emerald-200/70">
+                      {t.directPdfBadge}
+                    </span>
+                    <h3 className="text-base font-semibold text-[var(--lp-ink)] leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1 text-xs text-[var(--lp-muted)] break-all">
+                      {item.filename}
+                    </p>
+                  </div>
 
-              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {[...dihuavaBrochures, ...dihuavaTemplates].map((item) => {
-                  const isAvailable = availablePdfSet.has(item.filename);
-                  return (
-                    <div
-                      key={item.title}
-                      className="flex flex-col justify-between rounded-[24px] border border-[var(--lp-line)] bg-[var(--lp-card)] p-6 shadow-[var(--lp-shadow-card)]"
-                    >
-                      <div>
-                        <span
-                          className={`mb-2 rounded-full px-2.5 py-0.5 text-[10px] font-semibold inline-block ${
-                            isAvailable
-                              ? "bg-emerald-50 text-emerald-700 border border-emerald-200/70"
-                              : "bg-[var(--lp-tile)] text-[var(--lp-muted)]"
-                          }`}
-                        >
-                          {isAvailable ? t.directPdfBadge : t.emailDeliveryBadge}
-                        </span>
-                        <h3 className="text-base font-semibold text-[var(--lp-ink)] leading-snug">
-                          {item.title}
-                        </h3>
-                        <p className="mt-1 text-xs text-[var(--lp-muted)] break-all">
-                          {item.filename}
-                        </p>
-                      </div>
-
-                      {isAvailable ? (
-                        <a
-                          href={`/downloads/${encodeURIComponent(item.filename)}`}
-                          download={item.filename}
-                          className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[var(--lp-line)] bg-[var(--lp-tile)] px-5 text-xs font-semibold text-[var(--lp-ink)] hover:bg-[var(--lp-tile-2)] transition-all active:scale-[0.98]"
-                        >
-                          <Download className="h-3.5 w-3.5 text-[var(--lp-accent)]" />
-                          <span>{t.downloadPdf}</span>
-                        </a>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => handleRequestDocument(item)}
-                          className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[var(--lp-line)] bg-[var(--lp-tile)] px-5 text-xs font-semibold text-[var(--lp-ink)] hover:bg-[var(--lp-tile-2)] transition-all active:scale-[0.98] cursor-pointer"
-                        >
-                          <Mail className="h-3.5 w-3.5 text-[var(--lp-accent)]" />
-                          <span>{t.requestPdfByEmail}</span>
-                        </button>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+                  <a
+                    href={`/downloads/${encodeURIComponent(item.filename)}`}
+                    download={item.filename}
+                    className="mt-5 inline-flex h-10 items-center justify-center gap-2 rounded-full border border-[var(--lp-line)] bg-[var(--lp-tile)] px-5 text-xs font-semibold text-[var(--lp-ink)] hover:bg-[var(--lp-tile-2)] transition-all active:scale-[0.98]"
+                  >
+                    <Download className="h-3.5 w-3.5 text-[var(--lp-accent)]" />
+                    <span>{t.downloadPdf}</span>
+                  </a>
+                </div>
+              ))}
             </div>
-
           </div>
         </section>
       )}
