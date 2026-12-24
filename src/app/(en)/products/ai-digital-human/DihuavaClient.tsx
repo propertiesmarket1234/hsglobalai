@@ -1082,8 +1082,8 @@ export default function DihuavaClient() {
             </p>
           </div>
 
-          <div className="overflow-hidden rounded-[24px] border border-[var(--lp-line)] bg-[var(--lp-card)] shadow-xs">
-            <table className="w-full text-left text-sm">
+          <div className="overflow-x-auto rounded-[24px] border border-[var(--lp-line)] bg-[var(--lp-card)] shadow-xs">
+            <table className="w-full min-w-[640px] text-left text-sm">
               <thead className="bg-[var(--lp-tile)] text-xs uppercase text-[var(--lp-muted)] border-b border-[var(--lp-line)]">
                 <tr>
                   <th className="px-6 py-4 font-semibold text-[var(--lp-ink)]">Capability</th>

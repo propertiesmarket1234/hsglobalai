@@ -373,7 +373,7 @@ export default function DihuavaPlatform() {
         </div>
 
         {/* INTERACTIVE CAPABILITIES SHOWCASE */}
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
           {/* TABS SELECTOR (Left 5 Cols) */}
           <div className="flex flex-col gap-3 lg:col-span-5">
             {capabilitiesList.map((cap) => {
@@ -425,7 +425,7 @@ export default function DihuavaPlatform() {
               className="relative overflow-hidden rounded-[28px] border border-[var(--lp-line)] bg-[var(--lp-card)] p-8 sm:p-10 shadow-[var(--lp-shadow-card)]"
             >
               {/* Top Stat Badge */}
-              <div className="flex items-center justify-between border-b border-[var(--lp-line)] pb-6">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--lp-line)] pb-6">
                 <div className="flex items-center gap-3">
                   <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--lp-line)] bg-[var(--lp-tile)] text-[var(--lp-accent)] shadow-xs">
                     <ActiveIcon className="w-6 h-6" strokeWidth={1.75} />
