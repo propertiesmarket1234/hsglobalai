@@ -42,6 +42,8 @@ const dataSheetsAndPriceList: SheetItem[] = [
   { title: "Hologram Box Product Comparison Sheet", filename: "Hologram_Box_Product_Comparison_Sheet.pdf" },
   { title: "OEM License Specification Sheet", filename: "OEM_License_Data_Sheet_ZH.pdf", lang: "Chinese" },
   { title: "86 Inch SPATIAL DISPLAY Data Sheet", filename: "86_Inch_Spatial_Display_Data_Sheet.pdf" },
+  { title: "32 Inch SPATIAL DISPLAY Data Sheet", filename: "32_Inch_Spatial_Display_Data_Sheet.pdf" },
+  { title: "43 Inch LED Display Data Sheet", filename: "43_Inch_LED_Display_Data_Sheet.pdf" },
   { title: "DIHUAVA Product Brochure 2026 JUN", filename: "Dihuava_Product_Brochure_2026_JUN.pdf" },
   { title: "AI Digital Human Software Guide", filename: "AI_Digital_Human_Software_Intro_2026_JUN_Bilingual.pdf", lang: "Bilingual" },
   { title: "Spatial Display Engineering Sheet", filename: "Spatial_Display_Data_Sheet_ZH.pdf", lang: "Chinese" },
@@ -51,6 +53,7 @@ const dataSheetsAndPriceList: SheetItem[] = [
 const dihuavaBrochures: SheetItem[] = [
   { title: "DIHUAVA Platform Brochure", filename: "Dihuava_Brochure_Overview.pdf" },
   { title: "DIHUAVA Digital Human Avatar Brochure", filename: "Dihuava_Digital_Human_Avatar_Product_Brochure.pdf" },
+  { title: "HS Global AI Education Brochure", filename: "HS_Global_AI_Education_Brochure.pdf" },
 ];
 
 const dihuavaTemplates: SheetItem[] = [

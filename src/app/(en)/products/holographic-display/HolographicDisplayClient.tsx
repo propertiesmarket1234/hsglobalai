@@ -13,6 +13,7 @@ import {
   Eye,
   Volume2,
   ArrowRight,
+  Download,
   Plus,
   CheckCircle2,
   ShoppingBag,
@@ -319,12 +320,14 @@ export default function HolographicDisplayClient() {
                   <span>{hPage.ctaPrimaryBtn || hPage.ctaPrimary || "Request Hologram Box Quote"}</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
-                <Link
-                  href={lPath("/contact/download-center")}
+                <a
+                  href="/downloads/86_Inch_Hologram_Box_Data_Sheet.pdf"
+                  download="86_Inch_Hologram_Box_Data_Sheet.pdf"
                   className="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[var(--lp-line)] bg-white px-6 text-sm sm:text-[15px] font-semibold text-[var(--lp-ink)] shadow-xs transition-all hover:bg-[var(--lp-tile)] active:scale-[0.98] cursor-pointer"
                 >
+                  <Download className="h-4 w-4 text-[var(--lp-accent)]" />
                   <span>{hPage.ctaSecondaryBtn || hPage.ctaSecondary || "Download Spec Sheet (PDF)"}</span>
-                </Link>
+                </a>
               </div>
             </div>
 

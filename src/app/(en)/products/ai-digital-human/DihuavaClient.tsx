@@ -27,6 +27,7 @@ import {
   Building2,
   Plus,
   ArrowRight,
+  Download,
   CheckCircle2,
   Landmark,
   Plane,
@@ -565,12 +566,14 @@ export default function DihuavaClient() {
                   <span>{dPage.heroCtaPrimary || "Request DIHUAVA Demo"}</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
-                <Link
-                  href={lPath("/contact/download-center")}
+                <a
+                  href="/downloads/Dihuava_Brochure_Overview.pdf"
+                  download="Dihuava_Brochure_Overview.pdf"
                   className="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[var(--lp-line)] bg-white px-6 text-sm sm:text-[15px] font-semibold text-[var(--lp-ink)] shadow-xs transition-all hover:bg-[var(--lp-tile)] active:scale-[0.98] cursor-pointer"
                 >
+                  <Download className="h-4 w-4 text-[var(--lp-accent)]" />
                   <span>{dPage.heroCtaSecondary || "Download Architecture PDF"}</span>
-                </Link>
+                </a>
               </div>
 
               {/* QUICK FEATURE BADGES (ZERO EMOJIS, CLEAN ICONS) */}
