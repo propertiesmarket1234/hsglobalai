@@ -42,7 +42,7 @@ const downloadItems: DownloadItem[] = [
   { title: "32 Inch SPATIAL DISPLAY Data Sheet", filename: "32_Inch_Spatial_Display_Data_Sheet.pdf" },
   { title: "43 Inch LED Display Data Sheet", filename: "43_Inch_LED_Display_Data_Sheet.pdf" },
   { title: "DIHUAVA Platform Brochure", filename: "Dihuava_Brochure_Overview.pdf" },
-  { title: "HS Global AI Education Brochure", filename: "HS_Global_AI_Education_Brochure.pdf" },
+  { title: "Dihuava AI Education Brochure", filename: "HS_Global_AI_Education_Brochure.pdf" },
 ];
 
 export interface CountryCodeItem {
