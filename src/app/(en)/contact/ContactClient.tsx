@@ -975,7 +975,7 @@ export default function ContactClient({
         <>
           <section className="relative px-4 py-20 sm:px-6 md:py-28 bg-[var(--lp-bg)]">
             <div className="mx-auto max-w-[1200px]">
-              <div className="grid gap-12 lg:grid-cols-12">
+              <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
                 {/* LEFT COLUMN: GLOBAL HEADQUARTERS & REGIONAL OFFICES */}
                 <div className="lg:col-span-5 space-y-6">
                   <div>
@@ -1431,7 +1431,7 @@ export default function ContactClient({
                               value={formData.phone}
                               onChange={(e) => updateField("phone", e.target.value)}
                               placeholder="84649 77333"
-                              className={`flex-1 rounded-xl border bg-[var(--lp-tile)] px-4 py-3 text-sm text-[var(--lp-ink)] placeholder-[var(--lp-muted)] focus:outline-none ${
+                              className={`min-w-0 flex-1 rounded-xl border bg-[var(--lp-tile)] px-4 py-3 text-sm text-[var(--lp-ink)] placeholder-[var(--lp-muted)] focus:outline-none ${
                                 fieldErrors.phone
                                   ? "border-red-400 focus:border-red-500"
                                   : "border-[var(--lp-line)] focus:border-[var(--lp-accent)]"

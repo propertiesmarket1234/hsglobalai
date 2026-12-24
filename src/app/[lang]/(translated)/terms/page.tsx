@@ -22,7 +22,8 @@ export async function generateMetadata({
 
   return {
     ...baseMetadata,
-    title,
+    // The dictionary title already ends with the brand, so skip the "| HS Global AI" template.
+    title: { absolute: title },
     description,
     alternates: getLocalizedAlternates("/terms", lang),
     openGraph: {

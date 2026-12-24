@@ -1,5 +1,5 @@
 import BlogPage, { metadata as baseMetadata } from "@/app/(en)/blog/page";
-import { getLocalizedAlternates, getOpenGraphLocale } from "@/i18n/config";
+import { localizePageMetadata } from "@/i18n/pageMetadata";
 import type { Metadata } from "next";
 
 export async function generateStaticParams() {
@@ -12,15 +12,7 @@ export async function generateMetadata({
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
   const { lang } = await params;
-  return {
-    ...baseMetadata,
-    alternates: getLocalizedAlternates("/blog", lang),
-    openGraph: {
-      ...baseMetadata.openGraph,
-      url: `https://www.hsglobalai.com/${lang}/blog`,
-      locale: getOpenGraphLocale(lang),
-    },
-  };
+  return localizePageMetadata(baseMetadata, "blog", lang);
 }
 
 export default BlogPage;
