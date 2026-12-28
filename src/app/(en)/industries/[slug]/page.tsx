@@ -587,7 +587,7 @@ export default async function IndustrySubPage({ params }: IndustryPageProps) {
                 Powered by DIHUAVA Offline AI Digital Human Software
               </h3>
               <p className="mt-1.5 text-sm text-[var(--lp-ink-2)] leading-relaxed">
-                Every {industry.title.toLowerCase()} deployment runs on the DIHUAVA platform—providing autonomous on-device natural language dialogue, local document intelligence (RAG), and 29+ global languages without recurring cloud API fees.
+                Every {industry.title.toLowerCase()} deployment runs on the DIHUAVA platform—providing autonomous on-device natural language dialogue, local document intelligence (RAG), and 180+ global languages without recurring cloud API fees.
               </p>
             </div>
             <Link

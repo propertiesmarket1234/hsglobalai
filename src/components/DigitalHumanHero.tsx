@@ -83,7 +83,7 @@ const LOCALIZED_HERO: Record<Locale, LocalizedHeroCopy> = {
     dihuavaBold: "DIHUAVA",
     primaryCta: "Deploy Digital Workforce",
     secondaryCta: "Explore Hardware",
-    metric1Val: "29+ Langs",
+    metric1Val: "180+ Langs",
     metric1Sub: "+ 7 Indian regional",
     metric2Val: "Air-Gapped",
     metric2Sub: "On-device by default",
@@ -133,7 +133,7 @@ const LOCALIZED_HERO: Record<Locale, LocalizedHeroCopy> = {
         personaName: "Sophia",
         personaRole: "Patient Guidance",
         capabilityBadge: "Local Data Residency",
-        modeBadge: "29+ Spoken Languages",
+        modeBadge: "180+ Spoken Languages",
         initialMessage:
           "Hello, I am Sophia. I help patients navigate hospital wings, review pre-appointment instructions, and locate clinic reception desks in their preferred language.",
         promptOptions: [
@@ -150,7 +150,7 @@ const LOCALIZED_HERO: Record<Locale, LocalizedHeroCopy> = {
           {
             question: "Speak with reception in Hindi or Tamil",
             answer:
-              "I understand and speak 29+ global languages including 7 Indian regional languages on-device, helping every patient feel understood immediately.",
+              "I understand and speak 180+ global languages including 7 Indian regional languages on-device, helping every patient feel understood immediately.",
           },
         ],
       },
@@ -218,7 +218,7 @@ const LOCALIZED_HERO: Record<Locale, LocalizedHeroCopy> = {
     dihuavaBold: "DIHUAVA",
     primaryCta: "部署数字化员工",
     secondaryCta: "了解硬件产品",
-    metric1Val: "29+ 种全球语言",
+    metric1Val: "180+ 种全球语言",
     metric1Sub: "+ 7 种印度区域语言",
     metric2Val: "物理隔离安全",
     metric2Sub: "默认端侧本地闭环",
@@ -268,7 +268,7 @@ const LOCALIZED_HERO: Record<Locale, LocalizedHeroCopy> = {
         personaName: "Sophia",
         personaRole: "就医导诊向导",
         capabilityBadge: "医疗数据本地驻留",
-        modeBadge: "29+ 种语言即时应答",
+        modeBadge: "180+ 种语言即时应答",
         initialMessage:
           "您好，我是 Sophia。我可以协助您查询各科室就医路线、术前检查须知，并使用您的母语指引挂号与就医前台。",
         promptOptions: [
@@ -285,7 +285,7 @@ const LOCALIZED_HERO: Record<Locale, LocalizedHeroCopy> = {
           {
             question: "使用印地语或泰米尔语导医",
             answer:
-              "我支持在端侧本地识别与流利表达29+种全球语言及7种印度方言，帮助每位患者获得无障碍贴心指引。",
+              "我支持在端侧本地识别与流利表达180+种全球语言及7种印度方言，帮助每位患者获得无障碍贴心指引。",
           },
         ],
       },
@@ -353,7 +353,7 @@ const LOCALIZED_HERO: Record<Locale, LocalizedHeroCopy> = {
     dihuavaBold: "DIHUAVA",
     primaryCta: "Внедрить цифровых сотрудников",
     secondaryCta: "Изучить оборудование",
-    metric1Val: "29+ языков",
+    metric1Val: "180+ языков",
     metric1Sub: "+ 7 региональных языков",
     metric2Val: "Изолированный",
     metric2Sub: "Локально по умолчанию",
@@ -403,7 +403,7 @@ const LOCALIZED_HERO: Record<Locale, LocalizedHeroCopy> = {
         personaName: "Sophia",
         personaRole: "Маршрутизация пациентов",
         capabilityBadge: "Локальные данные",
-        modeBadge: "29+ языков общения",
+        modeBadge: "180+ языков общения",
         initialMessage:
           "Здравствуйте, я Sophia. Помогаю сориентироваться в отделениях больницы, ознакомиться с подготовкой к процедурам и найти нужный кабинет на вашем языке.",
         promptOptions: [
@@ -420,7 +420,7 @@ const LOCALIZED_HERO: Record<Locale, LocalizedHeroCopy> = {
           {
             question: "Разговор с регистратурой на хинди или тамильском",
             answer:
-              "Я понимаю и свободно говорю на 29+ языках мира, включая 7 индийских региональных языков прямо на устройстве.",
+              "Я понимаю и свободно говорю на 180+ языках мира, включая 7 индийских региональных языков прямо на устройстве.",
           },
         ],
       },
@@ -488,7 +488,7 @@ const LOCALIZED_HERO: Record<Locale, LocalizedHeroCopy> = {
     dihuavaBold: "DIHUAVA",
     primaryCta: "Desplegar fuerza laboral digital",
     secondaryCta: "Explorar hardware",
-    metric1Val: "29+ idiomas",
+    metric1Val: "180+ idiomas",
     metric1Sub: "+ 7 idiomas regionales",
     metric2Val: "Aislado",
     metric2Sub: "En dispositivo por defecto",
@@ -538,7 +538,7 @@ const LOCALIZED_HERO: Record<Locale, LocalizedHeroCopy> = {
         personaName: "Sophia",
         personaRole: "Guía de pacientes",
         capabilityBadge: "Residencia local de datos",
-        modeBadge: "29+ idiomas hablados",
+        modeBadge: "180+ idiomas hablados",
         initialMessage:
           "Hola, soy Sophia. Ayudo a los pacientes a orientarse en el hospital, revisar instrucciones previas a citas y localizar recepciones en su idioma.",
         promptOptions: [
@@ -555,7 +555,7 @@ const LOCALIZED_HERO: Record<Locale, LocalizedHeroCopy> = {
           {
             question: "Hablar con recepción en hindi o tamil",
             answer:
-              "Comprendo y hablo más de 29 idiomas globales, incluyendo 7 regionales de la India, directamente en el dispositivo.",
+              "Comprendo y hablo más de 180 idiomas globales, incluyendo 7 regionales de la India, directamente en el dispositivo.",
           },
         ],
       },
@@ -623,7 +623,7 @@ const LOCALIZED_HERO: Record<Locale, LocalizedHeroCopy> = {
     dihuavaBold: "DIHUAVA",
     primaryCta: "Déployer des employés digitaux",
     secondaryCta: "Découvrir le matériel",
-    metric1Val: "29+ langues",
+    metric1Val: "180+ langues",
     metric1Sub: "+ 7 langues régionales",
     metric2Val: "Réseau isolé",
     metric2Sub: "Sur appareil par défaut",
@@ -673,7 +673,7 @@ const LOCALIZED_HERO: Record<Locale, LocalizedHeroCopy> = {
         personaName: "Sophia",
         personaRole: "Guide des patients",
         capabilityBadge: "Résidence locale des données",
-        modeBadge: "29+ langues parlées",
+        modeBadge: "180+ langues parlées",
         initialMessage:
           "Bonjour, je suis Sophia. J'aide les patients à s'orienter dans les services hospitaliers, à consulter les consignes et à trouver l'accueil dans leur langue.",
         promptOptions: [
@@ -690,7 +690,7 @@ const LOCALIZED_HERO: Record<Locale, LocalizedHeroCopy> = {
           {
             question: "Échanger avec l'accueil en hindi ou en tamoul",
             answer:
-              "Je comprends et parle plus de 29 langues internationales et 7 dialectes indiens directement sur l'appareil pour un accueil fluide.",
+              "Je comprends et parle plus de 180 langues internationales et 7 dialectes indiens directement sur l'appareil pour un accueil fluide.",
           },
         ],
       },

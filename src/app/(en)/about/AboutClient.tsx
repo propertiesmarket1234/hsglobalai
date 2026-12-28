@@ -93,8 +93,8 @@ const LOCALIZED_ABOUT: Record<Locale, AboutLocaleData> = {
         description: "Deploy photorealistic avatars that engage visitors naturally with lip synchronization, eye-contact sensing, and compassionate dialogue.",
       },
       {
-        title: "29+ Global Languages",
-        description: "Communicate fluently across 29+ international languages and regional dialects with instant auto-switching and natural accents.",
+        title: "180+ Global Languages",
+        description: "Communicate fluently across 180+ international languages and regional dialects with instant auto-switching and natural accents.",
       },
       {
         title: "3D Volumetric Hardware",
@@ -199,8 +199,8 @@ const LOCALIZED_ABOUT: Record<Locale, AboutLocaleData> = {
         description: "部署逼真超写实阿凡达，具备自然唇形同步、视线对齐感知与生动共情对话能力。",
       },
       {
-        title: "29+ 全球语言交流",
-        description: "流利支持 29+ 种全球语言与区域方言，具备毫秒级首句自动语种识别与母语发音切换。",
+        title: "180+ 全球语言交流",
+        description: "流利支持 180+ 种全球语言与区域方言，具备毫秒级首句自动语种识别与母语发音切换。",
       },
       {
         title: "3D 立体全息硬件",
@@ -305,7 +305,7 @@ const LOCALIZED_ABOUT: Record<Locale, AboutLocaleData> = {
         description: "Фотореалистичные аватары с естественной синхронизацией губ и живой мимикой.",
       },
       {
-        title: "29+ языков мира",
+        title: "180+ языков мира",
         description: "Свободное общение на международных и региональных языках с мгновенным автоопределением речи.",
       },
       {
@@ -411,8 +411,8 @@ const LOCALIZED_ABOUT: Record<Locale, AboutLocaleData> = {
         description: "Avatares fotorrealistas con sincronización labial y conversación empática natural.",
       },
       {
-        title: "Más de 29 Idiomas Globales",
-        description: "Comunicación fluida en 29+ idiomas con detección y cambio automático al instante.",
+        title: "Más de 180 Idiomas Globales",
+        description: "Comunicación fluida en 180+ idiomas con detección y cambio automático al instante.",
       },
       {
         title: "Hardware Volumétrico 3D",
@@ -517,8 +517,8 @@ const LOCALIZED_ABOUT: Record<Locale, AboutLocaleData> = {
         description: "Avatars photoréalistes avec synchronisation labiale et dialogue empathique naturel.",
       },
       {
-        title: "Plus de 29 Langues Mondiales",
-        description: "Communication fluide dans 29+ langues avec détection et bascule instantanées.",
+        title: "Plus de 180 Langues Mondiales",
+        description: "Communication fluide dans 180+ langues avec détection et bascule instantanées.",
       },
       {
         title: "Équipements Volumétriques 3D",

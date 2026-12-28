@@ -115,7 +115,7 @@ export const en = {
       metrics: {
         offlineTitle: "100%",
         offlineDesc: "Offline / On-Device AI",
-        languagesTitle: "29+",
+        languagesTitle: "180+",
         languagesDesc: "Global Languages",
         latencyTitle: "Low Latency",
         latencyDesc: "On-Device Processing",
@@ -160,14 +160,14 @@ export const en = {
           ]
         },
         language: {
-          title: "Multilingual Support (29+ Languages)",
-          subtitle: "29+ Global Languages & 7 Indian Languages",
-          description: "Full offline ASR, translation, and neural speech synthesis across 29+ global languages including 7 specialized Indian languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, Gujarati) running 100% on-device.",
-          stat: "29+ Languages Offline",
+          title: "Multilingual Support (180+ Languages)",
+          subtitle: "180+ Global Languages & 7 Indian Languages",
+          description: "Full offline ASR, translation, and neural speech synthesis across 180+ global languages including 7 specialized Indian languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, Gujarati) running 100% on-device.",
+          stat: "180+ Languages Offline",
           linkText: "Learn More About Multilingual Capabilities →",
-          tags: ["29+ Global Languages", "7 Indian Languages", "Auto Language Switch", "100% Offline STT/TTS"],
+          tags: ["180+ Global Languages", "7 Indian Languages", "Auto Language Switch", "100% Offline STT/TTS"],
           highlights: [
-            { label: "29+ Global Languages", detail: "Native offline speech processing across English, Spanish, Mandarin, Russian, Arabic, and 24+ more." },
+            { label: "180+ Global Languages", detail: "Native offline speech processing across English, Spanish, Mandarin, Russian, Arabic, and 24+ more." },
             { label: "7 Specialized Indian Languages", detail: "Purpose-built edge models for Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati." },
             { label: "Instant Auto Language Switch", detail: "Instantly detects incoming visitor language and adapts speech synthesis dynamically." },
           ]
@@ -222,18 +222,18 @@ export const en = {
         badge: "MUSEUMS & EXHIBITIONS USE CASE",
         titlePrefix: "Portraits & Holograms That ",
         titleHighlight: "Speak.",
-        description: "Imagine a portrait framed on a gallery wall or inside a 3D Hologram Box. When a visitor steps close, the historical figure begins to speak. Not a pre-recorded video loop—a real conversation. A full-presence conversational avatar with custom voice cloning that looks, sounds, and reacts in real-time, available every hour the museum is open, in 29+ global languages, without staff or volunteers.",
+        description: "Imagine a portrait framed on a gallery wall or inside a 3D Hologram Box. When a visitor steps close, the historical figure begins to speak. Not a pre-recorded video loop—a real conversation. A full-presence conversational avatar with custom voice cloning that looks, sounds, and reacts in real-time, available every hour the museum is open, in 180+ global languages, without staff or volunteers.",
         ctaPrimaryText: "Build Your Exhibition Character",
         ctaSecondaryText: "Explore Museum Solutions",
         capabilities: [
           "Low Latency Voice Response",
           "Historical Document RAG",
-          "29+ Spoken Languages",
+          "180+ Spoken Languages",
           "Avatar & Voice Cloning AI",
         ],
         metrics: [
           { label: "More Time Spent Engaging", value: "+65%" },
-          { label: "Languages Supported", value: "29+" },
+          { label: "Languages Supported", value: "180+" },
           { label: "Operating Uptime", value: "24/7" },
         ],
       },
@@ -286,7 +286,7 @@ export const en = {
       avatarPresenter: "Avatar Presenter:",
       liveStreamBadge: "LIVE AI DIGITAL HUMAN STREAM",
       autonomousStream: "AUTONOMOUS NEURAL VIDEO STREAM",
-      languagesEnabled: "29+ Languages Enabled",
+      languagesEnabled: "180+ Languages Enabled",
       avatarCapability: "AVATAR CAPABILITY:",
       chatInterface: "CHAT INTERFACE",
       online: "ONLINE",
@@ -317,7 +317,7 @@ export const en = {
         capabilityTitle: "Multilingual Low Latency Voice",
         voiceProfileDesc: "Australian Wealth Advisor Lady Voice (Refined & Crisp)",
         userPrompt: "What is the voice latency and language coverage?",
-        botReply: "Low Latency voice synthesis supporting 29+ spoken languages and custom per-persona voice cloning.",
+        botReply: "Low Latency voice synthesis supporting 180+ spoken languages and custom per-persona voice cloning.",
       },
     },
     featuredProducts: {
@@ -442,7 +442,7 @@ export const en = {
         },
         {
           capability: "Global Spoken Languages",
-          dihuava: "29+ Global Languages (100% On-Device)",
+          dihuava: "180+ Global Languages (100% On-Device)",
           cloudApis: "Varies, cloud-dependent",
           enterprisePlatforms: "Varies (Cloud subscription)",
           gpuBlueprints: "Depends on configured NIMs",
@@ -598,7 +598,7 @@ export const en = {
         {
           category: "Capabilities & Features",
           question: "How many languages and dialects are supported?",
-          answer: "HS Global AI supports 29+ global languages, including 7 specialized Indian languages: Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati, custom voice cloning, and regional dialect adaptation where supported with automatic language detection.",
+          answer: "HS Global AI supports 180+ global languages, including 7 specialized Indian languages: Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati, custom voice cloning, and regional dialect adaptation where supported with automatic language detection.",
         },
         {
           category: "Capabilities & Features",
@@ -645,7 +645,7 @@ export const en = {
     heroDescription: "Explore HS Global AI products: DIHUAVA AI Digital Human platform, 3D Hologram Box displays, and naked-eye spatial AI displays for 100% offline enterprise deployment.",
     heroSubDescription: "DIHUAVA provides the AI Digital Human software layer that can power HS Global AI's holographic and spatial display experiences.",
     pills: {
-      languages: "29+ Global Languages",
+      languages: "180+ Global Languages",
       avatars: "Avatar Customization & Voice Cloning",
       offline: "100% Offline AI Engine",
       holographics: "3D Holographics",
@@ -679,7 +679,7 @@ export const en = {
     heroTitle: "Offline AI Digital Human Software ",
     heroTitleHighlight: "& On-Device Platform",
     heroDescription: "DIHUAVA is our proprietary AI Digital Human software platform. It powers real-time avatars across kiosks, hologram boxes, and spatial displays with 100% offline edge execution.",
-    heroSubDescription: "Air-gapped by default with 29+ global language support, document RAG, and custom zero-shot voice cloning.",
+    heroSubDescription: "Air-gapped by default with 180+ global language support, document RAG, and custom zero-shot voice cloning.",
     heroCtaPrimary: "Book a Live Demo",
     heroCtaSecondary: "Download Platform Specs (PDF)",
     metadata: {
@@ -693,7 +693,7 @@ export const en = {
     howItWorksTitle: "How DIHUAVA Works: From Local Speech Recognition to 3D Rendering",
     howItWorksSubtitle: "From local data input to interactive hardware execution in 4 seamless steps.",
     voiceTitle: "Neural Voice Synthesis Engine",
-    voiceSubtitle: "29+ Global Languages, regional accents, and zero-shot brand voice cloning.",
+    voiceSubtitle: "180+ Global Languages, regional accents, and zero-shot brand voice cloning.",
     personaTitle: "Pre-Built Enterprise AI Personas & Kiosk Packaging",
     personaSubtitle: "Zero-code vertical drop-in packages for retail, healthcare, banking, and corporate environments.",
     customPersonaTitle: "Custom AI Persona Blueprint",
@@ -762,13 +762,13 @@ export const en = {
       {
         id: "multilingual-voice",
         title: "Multilingual Engine & Voice Cloning",
-        subtitle: "29+ Global Languages & Brand Voice Matching",
-        description: "Full on-device speech recognition, voice synthesis, and translation across 29+ global languages, including regional accents and automatic per-persona voice cloning.",
-        badge: "29+ Global Languages",
+        subtitle: "180+ Global Languages & Brand Voice Matching",
+        description: "Full on-device speech recognition, voice synthesis, and translation across 180+ global languages, including regional accents and automatic per-persona voice cloning.",
+        badge: "180+ Global Languages",
         featureUrl: "/products/ai-digital-human/multilingual-support",
         highlights: [
           "100% local speech recognition & TTS",
-          "Real-time 29+ global languages engine",
+          "Real-time 180+ global languages engine",
           "Automatic per-persona voice cloning",
           "Localized currency & number speech",
         ],
@@ -812,8 +812,8 @@ export const en = {
         desc: "3D facial mesh rendering, real-time lip synchronization, micro-expressions, posture control, and persona identity management.",
       },
       {
-        title: "29+ Multilingual Speech Engine",
-        desc: "Real-time speech recognition & synthesis across 29+ global languages and 7+ Indian languages with instant auto-switch.",
+        title: "180+ Multilingual Speech Engine",
+        desc: "Real-time speech recognition & synthesis across 180+ global languages and 7+ Indian languages with instant auto-switch.",
       },
       {
         title: "Knowledge & Catalog RAG Engine",
@@ -874,8 +874,8 @@ export const en = {
         desc: "Specialized neural models for global and regional accents with localized currency, numbering, and regional speech rhythm.",
       },
       {
-        name: "29+ Global Languages Engine",
-        speed: "29+ Global Languages",
+        name: "180+ Global Languages Engine",
+        speed: "180+ Global Languages",
         desc: "Covers English, Mandarin, Hindi, Spanish, Arabic, French, German, Japanese, Korean, Tamil, Telugu, Kannada, Bengali, Marathi, Gujarati, Russian, and major international languages.",
       },
     ],
@@ -959,7 +959,7 @@ export const en = {
       { label: "Network Connectivity Role", value: "Optional for daily interaction; utilized for initial setup, software updates, remote management, and optional mobile QR photo sharing" },
       { label: "Physical Display Outputs", value: "Interactive Touch Kiosks, 3D Hologram Boxes (55″–86″), Spatial Displays (32″–86″) via HDMI / DisplayPort" },
       { label: "Audio & Vision Peripherals", value: "Standard directional USB microphone arrays and HD / 4K optical webcams for face tracking" },
-      { label: "Multilingual Language Coverage", value: "29+ Global Languages plus 7 Indian Regional Languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, Gujarati) with on-device language detection" },
+      { label: "Multilingual Language Coverage", value: "180+ Global Languages plus 7 Indian Regional Languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, Gujarati) with on-device language detection" },
       { label: "Enterprise Knowledge Formats", value: "PDF, DOCX, CSV Product Catalogs, TXT, and Markdown ingested into local on-device RAG" },
     ],
     faqs: [
@@ -977,7 +977,7 @@ export const en = {
       },
       {
         q: "Which languages does DIHUAVA support for offline conversational interaction?",
-        a: "DIHUAVA supports real-time conversational interaction across 29+ global languages—including English, Mandarin, Spanish, French, German, Japanese, and Korean—as well as 7 Indian regional languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati). Spoken language detection executes on-device without external cloud translation APIs.",
+        a: "DIHUAVA supports real-time conversational interaction across 180+ global languages—including English, Mandarin, Spanish, French, German, Japanese, and Korean—as well as 7 Indian regional languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati). Spoken language detection executes on-device without external cloud translation APIs.",
       },
       {
         q: "How does DIHUAVA compare with cloud-based digital human platforms?",
@@ -1044,9 +1044,9 @@ export const en = {
     "multilingual-support": {
       badge: "FEATURE DEEP DIVE",
       title: "Multilingual AI Avatar Software & Speech Synthesis",
-      subtitle: "29+ Global Languages Supported Natively On-Device with Automatic Language Switching",
-      description: "Enterprise multilingual AI avatar software delivering on-device speech recognition, neural voice synthesis, and real-time translation across 29+ global languages and 7 Indian regional languages without recurring cloud API fees.",
-      overviewHeading: "29+ Global & 7 Indian Regional Languages Running 100% On-Device",
+      subtitle: "180+ Global Languages Supported Natively On-Device with Automatic Language Switching",
+      description: "Enterprise multilingual AI avatar software delivering on-device speech recognition, neural voice synthesis, and real-time translation across 180+ global languages and 7 Indian regional languages without recurring cloud API fees.",
+      overviewHeading: "180+ Global & 7 Indian Regional Languages Running 100% On-Device",
       nextFeatureName: "Persona Management & Brand Safety",
     },
     "persona-management": {
@@ -1186,7 +1186,7 @@ export const en = {
     heroTitle: "AI Hologram Box — ",
     heroTitleHighlight: "Life-Size 3D Holographic Display",
     heroSubtitle: "Interactive 3D AI Digital Humans in Glass Showcase",
-    heroDescription: "Bring intelligent AI Digital Humans into physical environments through 3D holographic experiences supporting 29+ global languages, interactive speech recognition, and custom voice cloning.",
+    heroDescription: "Bring intelligent AI Digital Humans into physical environments through 3D holographic experiences supporting 180+ global languages, interactive speech recognition, and custom voice cloning.",
     ctaPrimary: "Book a Demo",
     ctaSecondary: "Download Datasheet (PDF)",
     featuresTitle: "Optical Glass & AI Capabilities",
@@ -1343,7 +1343,7 @@ export const en = {
     intelBullets: [
       "• AI Digital Human Avatars",
       "• On-Device Speech & Local RAG",
-      "• 29+ Global Languages",
+      "• 180+ Global Languages",
       "• 100% Offline GPU Processing",
     ],
     techOverviewBadge: "Technology Overview",
@@ -1557,7 +1557,7 @@ export const en = {
         },
         {
                 "title": "Multilingual Voice AI & Voice Cloning",
-                "description": "Communicate with global customers across 29+ languages with real-time neural speech synthesis & voice cloning."
+                "description": "Communicate with global customers across 180+ languages with real-time neural speech synthesis & voice cloning."
         },
         {
                 "title": "Interactive Experience Solutions",
@@ -1598,7 +1598,7 @@ export const en = {
         {
                 "number": "03",
                 "title": "Multilingual Intelligence & Voice Cloning",
-                "description": "Natural AI interactions designed to support global customers across 29+ languages, voice cloning, and regional dialects."
+                "description": "Natural AI interactions designed to support global customers across 180+ languages, voice cloning, and regional dialects."
         },
         {
                 "number": "04",
@@ -1727,20 +1727,20 @@ export const en = {
       "subtitle": "Discover why leading organizations trust HS Global AI for air-gapped 3D avatar deployments.",
       "secureOnDeviceTitle": "Secure On-Device AI",
       "secureOnDeviceDesc": "100% local processing with zero cloud data transmission.",
-      "multilingualTitle": "29+ Global Languages",
-      "multilingualDesc": "Real-time speech recognition and synthesis across 29+ languages."
+      "multilingualTitle": "180+ Global Languages",
+      "multilingualDesc": "Real-time speech recognition and synthesis across 180+ languages."
   },
   globalLanguagesSection: {
-    "badge": "29+ Global Languages & Neural Speech Engine",
+    "badge": "180+ Global Languages & Neural Speech Engine",
     "titlePrefix": "Communicate naturally in ",
-    "titleHighlight": "29+ Global Languages",
+    "titleHighlight": "180+ Global Languages",
     "description": "Every HS Global AI product—from Digital Humans and Hologram Boxes to Spatial Displays—is equipped with real-time multilingual speech recognition, voice cloning, and instant language switching.",
     "metricGlobalLanguages": "Global Languages",
     "metricIndianLanguages": "Indian Languages",
     "metricRegionalAccents": "Regional Accents",
     "metricOnDeviceOffline": "On-Device & Offline",
     "supportedLanguagesHeading": "Supported Languages & Regional Dialects",
-    "supportedLanguagesBadge": "29+ Languages Pre-Built",
+    "supportedLanguagesBadge": "180+ Languages Pre-Built",
     "features": [
         {
             "title": "Instant Auto Language Detection",
@@ -1748,7 +1748,7 @@ export const en = {
         },
         {
             "title": "100% On-Device & Offline STT / TTS",
-            "description": "All 29+ global speech recognition and synthesis models run locally on edge hardware with zero internet dependency."
+            "description": "All 180+ global speech recognition and synthesis models run locally on edge hardware with zero internet dependency."
         },
         {
             "title": "Per-Persona Voice Cloning",
@@ -1788,8 +1788,8 @@ export const en = {
         },
         {
             "title": "Multilingual Communication",
-            "description": "Engage visitors in 29+ global languages with automatic language detection & voice cloning.",
-            "stat": "29+ Global Languages"
+            "description": "Engage visitors in 180+ global languages with automatic language detection & voice cloning.",
+            "stat": "180+ Global Languages"
         },
         {
             "title": "Improved Brand Perception",

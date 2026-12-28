@@ -182,7 +182,7 @@ const LOCALIZED_SHOWCASE: Record<Locale, {
       tourism: {
         title: "Tourism & Exhibitions",
         subtitle: "Interactive Holographic Docents & Guides",
-        description: "Preserve cultural narratives and captivate visitors with life-sized historical avatars, interactive artifact exhibits, and multilingual museum tours in 29+ global languages.",
+        description: "Preserve cultural narratives and captivate visitors with life-sized historical avatars, interactive artifact exhibits, and multilingual museum tours in 180+ global languages.",
         useCase: "Holographic Museum Docent & Tour Guide",
         features: ["Historical Persona Avatars", "Multilingual Cultural Narration", "Interactive Artifact Q&A", "86'' Life-Sized Enclosure"],
       },
@@ -212,7 +212,7 @@ const LOCALIZED_SHOWCASE: Record<Locale, {
         subtitle: "全息品牌大使与智能显示",
         description: "借助逼真 AI 数字人品牌大使、实时交互式产品图录、智能搭配建议及多语言导购服务，在奢侈品精品店与零售展厅中全面激活进店顾客购买欲。",
         useCase: "3D 门店数字导购与智能商品图录",
-        features: ["虚拟品牌专属大使", "交互式数字商品图录", "29+ 语言进店多语种导购", "智能互动促销显示终端"],
+        features: ["虚拟品牌专属大使", "交互式数字商品图录", "180+ 语言进店多语种导购", "智能互动促销显示终端"],
       },
       corporate: {
         title: "企业服务与人力资源",
@@ -231,9 +231,9 @@ const LOCALIZED_SHOWCASE: Record<Locale, {
       tourism: {
         title: "文旅博览与展览展示",
         subtitle: "全息历史讲解员与互动展柜",
-        description: "通过 1:1 等身比例全息历史名人与导览员，打造引人入胜的文化叙事，支持 29+ 种全球语言实时语音问答，让文物与历史故事在展柜中生动重现。",
+        description: "通过 1:1 等身比例全息历史名人与导览员，打造引人入胜的文化叙事，支持 180+ 种全球语言实时语音问答，让文物与历史故事在展柜中生动重现。",
         useCase: "互动式博物馆全息数字讲解员",
-        features: ["多语言文博历史故事讲解", "文物与艺术品互动式语音问答", "29+ 种全球语言即时识别交流", "86 英寸 1:1 等身全息沉浸展柜"],
+        features: ["多语言文博历史故事讲解", "文物与艺术品互动式语音问答", "180+ 种全球语言即时识别交流", "86 英寸 1:1 等身全息沉浸展柜"],
       },
       education: {
         title: "教育科研与技能培训",
@@ -280,7 +280,7 @@ const LOCALIZED_SHOWCASE: Record<Locale, {
       tourism: {
         title: "Туризм, Культура и Музеи",
         subtitle: "Интерактивные Голографические Экскурсоводы",
-        description: "Сохраняйте культурное наследие и впечатляйте посетителей историческими аватарами в натуральную величину, интерактивными экспонатами и турами на 29+ языках.",
+        description: "Сохраняйте культурное наследие и впечатляйте посетителей историческими аватарами в натуральную величину, интерактивными экспонатами и турами на 180+ языках.",
         useCase: "Голографический экскурсовод музея",
         features: ["Исторические персонажи-аватары", "Многоязычные экскурсии по культуре", "Интерактивные ответы на вопросы", "Полноростовые 86'' голографические витрины"],
       },
@@ -329,7 +329,7 @@ const LOCALIZED_SHOWCASE: Record<Locale, {
       tourism: {
         title: "Turismo, Cultura y Exposiciones",
         subtitle: "Docentes y Guías Holográficos Interactivos",
-        description: "Reviva la historia con avatares de tamaño real, exhibiciones interactivas y recorridos guiados en más de 29 idiomas para museos y centros culturales.",
+        description: "Reviva la historia con avatares de tamaño real, exhibiciones interactivas y recorridos guiados en más de 180 idiomas para museos y centros culturales.",
         useCase: "Docente y guía holográfico de museo",
         features: ["Avatares de personajes históricos", "Narración cultural multilingüe", "Preguntas y respuestas sobre piezas", "Cabina holográfica de 86'' a escala 1:1"],
       },
@@ -378,7 +378,7 @@ const LOCALIZED_SHOWCASE: Record<Locale, {
       tourism: {
         title: "Tourisme, Culture et Expositions",
         subtitle: "Guides et Médiateurs Holographiques",
-        description: "Valorisez le patrimoine culturel avec des personnages historiques grandeur nature, des vitrines interactives et des visites immersives en plus de 29 langues pour musées et galeries.",
+        description: "Valorisez le patrimoine culturel avec des personnages historiques grandeur nature, des vitrines interactives et des visites immersives en plus de 180 langues pour musées et galeries.",
         useCase: "Médiateur et guide holographique de musée",
         features: ["Avatars de personnalités historiques", "Médiation culturelle multilingue", "Questions-réponses sur les œuvres", "Vitrine holographique 86'' à échelle 1:1"],
       },

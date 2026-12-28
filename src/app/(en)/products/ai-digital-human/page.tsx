@@ -7,12 +7,12 @@ export const metadata: Metadata = {
     absolute: "Offline AI Digital Human Software & Platform | DIHUAVA",
   },
   description:
-    "DIHUAVA is an on-device, offline AI digital human software platform by HS Global AI. Runs locally on dedicated hardware with local RAG and 29+ languages.",
+    "DIHUAVA is an on-device, offline AI digital human software platform by HS Global AI. Runs locally on dedicated hardware with local RAG and 180+ languages.",
   alternates: getLocalizedAlternates("/products/ai-digital-human"),
   openGraph: {
     title: "Offline AI Digital Human Software & Platform | DIHUAVA",
     description:
-      "DIHUAVA is an on-device, offline AI digital human software platform by HS Global AI. Runs locally on dedicated hardware with local RAG and 29+ languages.",
+      "DIHUAVA is an on-device, offline AI digital human software platform by HS Global AI. Runs locally on dedicated hardware with local RAG and 180+ languages.",
     url: "https://www.hsglobalai.com/products/ai-digital-human",
     siteName: "HS Global AI",
     locale: "en_US",
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Offline AI Digital Human Software & Platform | DIHUAVA",
     description:
-      "DIHUAVA is an on-device, offline AI digital human software platform by HS Global AI. Runs locally on dedicated hardware with local RAG and 29+ languages.",
+      "DIHUAVA is an on-device, offline AI digital human software platform by HS Global AI. Runs locally on dedicated hardware with local RAG and 180+ languages.",
     images: ["https://www.hsglobalai.com/images/og/og-dihuava.jpg"],
   },
 };
@@ -42,7 +42,7 @@ const webPageJsonLd = {
   "url": "https://www.hsglobalai.com/products/ai-digital-human",
   "name": "Offline AI Digital Human Software & Platform | DIHUAVA",
   "description":
-    "DIHUAVA is an on-device, offline AI digital human software platform by HS Global AI. Runs locally on dedicated hardware with local RAG and 29+ languages.",
+    "DIHUAVA is an on-device, offline AI digital human software platform by HS Global AI. Runs locally on dedicated hardware with local RAG and 180+ languages.",
   "isPartOf": {
     "@type": "WebSite",
     "@id": "https://www.hsglobalai.com/#website",
@@ -105,7 +105,7 @@ const jsonLd = {
     "Dedicated NVIDIA RTX GPU (8GB VRAM baseline recommendation; actual requirements depend on model selection, avatar resolution, and concurrent workloads)",
   "url": "https://www.hsglobalai.com/products/ai-digital-human",
   "description":
-    "DIHUAVA is an on-device, offline AI digital human software platform developed by HS Global AI for enterprise kiosks, holographic displays, and customer engagement, featuring local document RAG and 29+ languages.",
+    "DIHUAVA is an on-device, offline AI digital human software platform developed by HS Global AI for enterprise kiosks, holographic displays, and customer engagement, featuring local document RAG and 180+ languages.",
   "publisher": {
     "@type": "Organization",
     "@id": "https://www.hsglobalai.com/#organization",
@@ -117,7 +117,7 @@ const jsonLd = {
   "featureList": [
     "Offline On-Device Speech Recognition & Natural Neural TTS Synthesis",
     "On-Device Document Intelligence RAG Engine for Air-Gapped Knowledge Retrieval",
-    "Multilingual Conversational AI across 29+ Global Languages and 7 Indian Regional Languages",
+    "Multilingual Conversational AI across 180+ Global Languages and 7 Indian Regional Languages",
     "Deterministic Lip-Sync and 3D Avatar Rendering on Local NVIDIA RTX GPUs",
     "Hardware Output Drivers for Interactive Touch Kiosks, 3D Hologram Boxes, and Spatial Displays",
     "Interactive CSV-Driven Product Catalogs with Dynamic Information Cards",
@@ -189,7 +189,7 @@ const faqJsonLd = {
       "acceptedAnswer": {
         "@type": "Answer",
         "text":
-          "DIHUAVA supports real-time conversational interaction across 29+ global languages—including English, Mandarin, Spanish, French, German, Japanese, and Korean—as well as 7 Indian regional languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati). Spoken language detection executes on-device without external cloud translation APIs.",
+          "DIHUAVA supports real-time conversational interaction across 180+ global languages—including English, Mandarin, Spanish, French, German, Japanese, and Korean—as well as 7 Indian regional languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati). Spoken language detection executes on-device without external cloud translation APIs.",
       },
     },
     {

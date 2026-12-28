@@ -10,7 +10,7 @@
 - **Sales Contact:** sales@hsglobalai.com
 
 ## Core Products & Verified Specifications
-- [DIHUAVA AI Digital Human Software](https://www.hsglobalai.com/products/ai-digital-human): Proprietary on-device AI digital human platform running 100% offline by default (optional cloud-management configurations available). Runs on 64-bit Windows 11 or Ubuntu 22.04 LTS with an NVIDIA RTX GPU (8GB VRAM baseline). Supports 29+ global languages including 7 Indian regional languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, Gujarati), local document intelligence (RAG) with two-stage cross-encoder reranking, 9-column CSV AI Product Catalog, and zero-shot voice cloning from a 5–30 second reference clip.
+- [DIHUAVA AI Digital Human Software](https://www.hsglobalai.com/products/ai-digital-human): Proprietary on-device AI digital human platform running 100% offline by default (optional cloud-management configurations available). Runs on 64-bit Windows 11 or Ubuntu 22.04 LTS with an NVIDIA RTX GPU (8GB VRAM baseline). Supports 180+ global languages including 7 Indian regional languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, Gujarati), local document intelligence (RAG) with two-stage cross-encoder reranking, 9-column CSV AI Product Catalog, and zero-shot voice cloning from a 5–30 second reference clip.
 - [AI Hologram Box (3D Holographic Display)](https://www.hsglobalai.com/products/holographic-display): Commercial 3D optical glass display enclosures in 55", 65", 75", and 86" Ultra-HD 4K formats with built-in offline DIHUAVA edge AI computing, camera tracking, and directional acoustic soundbar.
 - [Glasses-Free 3D Spatial Display](https://www.hsglobalai.com/products/spatial-display): Ultra-slim 6 cm naked-eye 3D light-field 4K touch panels in 32", 43", 55", 65", 75", and 86" sizes with optical eye tracking and DIHUAVA integration.
 - [Products Overview](https://www.hsglobalai.com/products): Full portfolio of software and commercial 3D display hardware.
@@ -18,7 +18,7 @@
 ## DIHUAVA Platform Capabilities
 - [Avatar Customization & Voice Cloning](https://www.hsglobalai.com/products/ai-digital-human/avatar-customization): Branded 3D avatars and zero-shot neural voice cloning from 5–30s audio samples.
 - [On-Device Document Intelligence (RAG)](https://www.hsglobalai.com/products/ai-digital-human/document-intelligence): Air-gapped local PDF, DOCX, CSV, TXT, and Markdown retrieval with cross-encoder reranking and grounding guardrails.
-- [Multilingual Voice Support](https://www.hsglobalai.com/products/ai-digital-human/multilingual-support): Automatic language detection across 29+ global languages and 7 Indian regional languages offline.
+- [Multilingual Voice Support](https://www.hsglobalai.com/products/ai-digital-human/multilingual-support): Automatic language detection across 180+ global languages and 7 Indian regional languages offline.
 - [AI Product Catalog](https://www.hsglobalai.com/products/ai-digital-human/ai-product-catalog): 9-column CSV product catalog engine with synchronized product cards, MP4 demo playback, and price grounding.
 - [Enterprise Persona Management](https://www.hsglobalai.com/products/ai-digital-human/persona-management): Zero-code role, tone, and brand guardrail management across single or multi-location deployments.
 

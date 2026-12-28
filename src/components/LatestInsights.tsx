@@ -51,7 +51,7 @@ export const LOCALIZED_ARTICLES: Record<Locale, Record<string, LocalizedArticle>
       title: "Multilingual AI: Breaking Language Barriers in Global Business",
       category: "Voice AI",
       readTime: "7 min read",
-      snippet: "Serving international customers with 29+ global languages, voice cloning, and automatic accent recognition using neural speech synthesis on edge hardware.",
+      snippet: "Serving international customers with 180+ global languages, voice cloning, and automatic accent recognition using neural speech synthesis on edge hardware.",
       tag: "Multilingual",
     },
     "6": {
@@ -130,7 +130,7 @@ export const LOCALIZED_ARTICLES: Record<Locale, Record<string, LocalizedArticle>
       title: "多语言 AI：打破全球商业跨国沟通与语言隔阂",
       category: "语音 AI",
       readTime: "阅读时长 7 分钟",
-      snippet: "借助端侧神经网络语音合成，以 29+ 种全球语言、原生口音自适应与声音克隆能力服务国际旅客与多元客群。",
+      snippet: "借助端侧神经网络语音合成，以 180+ 种全球语言、原生口音自适应与声音克隆能力服务国际旅客与多元客群。",
       tag: "多语言交互",
     },
     "6": {
@@ -209,7 +209,7 @@ export const LOCALIZED_ARTICLES: Record<Locale, Record<string, LocalizedArticle>
       title: "Мультиязычный ИИ: преодоление языковых барьеров в международном бизнесе",
       category: "Голосовой ИИ",
       readTime: "7 мин чтения",
-      snippet: "Обслуживание иностранных гостей на 29+ языках с клонированием голоса и распознаванием акцентов на локальном оборудовании.",
+      snippet: "Обслуживание иностранных гостей на 180+ языках с клонированием голоса и распознаванием акцентов на локальном оборудовании.",
       tag: "Мультиязычность",
     },
     "6": {
@@ -288,7 +288,7 @@ export const LOCALIZED_ARTICLES: Record<Locale, Record<string, LocalizedArticle>
       title: "IA multilingüe: rompiendo las barreras del idioma en los negocios globales",
       category: "IA de voz",
       readTime: "7 min de lectura",
-      snippet: "Atienda a clientes internacionales en más de 29 idiomas con clonación de voz y reconocimiento de acento en hardware local.",
+      snippet: "Atienda a clientes internacionales en más de 180 idiomas con clonación de voz y reconocimiento de acento en hardware local.",
       tag: "Multilingüe",
     },
     "6": {
@@ -367,7 +367,7 @@ export const LOCALIZED_ARTICLES: Record<Locale, Record<string, LocalizedArticle>
       title: "IA Multilingue : briser les barrières linguistiques dans le commerce international",
       category: "IA vocale",
       readTime: "7 min de lecture",
-      snippet: "Accueillez vos clients internationaux dans plus de 29 langues avec clonage vocal et synthèse neuronale sur matériel dédié.",
+      snippet: "Accueillez vos clients internationaux dans plus de 180 langues avec clonage vocal et synthèse neuronale sur matériel dédié.",
       tag: "Multilingue",
     },
     "6": {

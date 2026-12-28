@@ -38,7 +38,7 @@ const LOCALIZED_COMPARISON: Record<
     title: "Embodied Digital Humans vs. legacy alternatives.",
     pills: [
       { label: "Lifelike Physical Presence" },
-      { label: "29+ Spoken Languages" },
+      { label: "180+ Spoken Languages" },
       { label: "On-Device Privacy" },
     ],
     mobileBreakdown: "Architectural breakdown",
@@ -110,7 +110,7 @@ const LOCALIZED_COMPARISON: Record<
           desc: "Limited to individual employee languages (usually 1–2)",
         },
         digitalHuman: {
-          tag: "29+ Global & 7 Indian Regional",
+          tag: "180+ Global & 7 Indian Regional",
           desc: "Native lip-sync and empathetic speech synthesis on the very first phrase",
         },
       },
@@ -153,7 +153,7 @@ const LOCALIZED_COMPARISON: Record<
     title: "具身实体数字人 与 传统替代方案对比。",
     pills: [
       { label: "超逼真实体物理呈现" },
-      { label: "29+种语言自然对答" },
+      { label: "180+种语言自然对答" },
       { label: "端侧本地隐私驻留" },
     ],
     mobileBreakdown: "架构与能力对比",
@@ -225,7 +225,7 @@ const LOCALIZED_COMPARISON: Record<
           desc: "通常仅掌握1至2种常用语言，遇小语种难以沟通",
         },
         digitalHuman: {
-          tag: "29+ 全球语言及7种印度方言",
+          tag: "180+ 全球语言及7种印度方言",
           desc: "首句即刻自适应识别，端侧实时驱动自然唇形同步与生动发音",
         },
       },
@@ -268,7 +268,7 @@ const LOCALIZED_COMPARISON: Record<
     title: "Цифровые аватары против традиционных решений.",
     pills: [
       { label: "Физическое присутствие в пространстве" },
-      { label: "29+ языков общения" },
+      { label: "180+ языков общения" },
       { label: "Локальная приватность данных" },
     ],
     mobileBreakdown: "Архитектурный анализ",
@@ -340,7 +340,7 @@ const LOCALIZED_COMPARISON: Record<
           desc: "Ограничено языковыми навыками конкретного сотрудника (обычно 1–2)",
         },
         digitalHuman: {
-          tag: "29+ мировых и 7 региональных языков",
+          tag: "180+ мировых и 7 региональных языков",
           desc: "Синхронизация губ в реальном времени и живая речь с первой фразы",
         },
       },
@@ -383,7 +383,7 @@ const LOCALIZED_COMPARISON: Record<
     title: "Humanos digitales integrados frente a alternativas tradicionales.",
     pills: [
       { label: "Presencia física realista" },
-      { label: "29+ idiomas hablados" },
+      { label: "180+ idiomas hablados" },
       { label: "Privacidad en el dispositivo" },
     ],
     mobileBreakdown: "Desglose arquitectónico",
@@ -455,7 +455,7 @@ const LOCALIZED_COMPARISON: Record<
           desc: "Limitado a los idiomas del personal de turno (generalmente 1 o 2)",
         },
         digitalHuman: {
-          tag: "29+ globales y 7 regionales",
+          tag: "180+ globales y 7 regionales",
           desc: "Sincronización labial nativa y síntesis de voz empática desde la primera frase",
         },
       },
@@ -498,7 +498,7 @@ const LOCALIZED_COMPARISON: Record<
     title: "Humains digitaux incarnés face aux alternatives classiques.",
     pills: [
       { label: "Présence physique réaliste" },
-      { label: "Plus de 29 langues parlées" },
+      { label: "Plus de 180 langues parlées" },
       { label: "Confidentialité sur appareil" },
     ],
     mobileBreakdown: "Analyse architecturale",
@@ -570,7 +570,7 @@ const LOCALIZED_COMPARISON: Record<
           desc: "Limité aux langues maîtrisées par le personnel présent (généralement 1 à 2)",
         },
         digitalHuman: {
-          tag: "29+ langues et 7 dialectes indiens",
+          tag: "180+ langues et 7 dialectes indiens",
           desc: "Synchronisation labiale précise et synthèse vocale naturelle dès la première phrase",
         },
       },

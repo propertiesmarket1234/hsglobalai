@@ -72,7 +72,7 @@ const LOCALIZED_SECURITY: Record<
     boundarySub: "Audio & Documents Stay On-Device",
     pipelineSteps: [
       { label: "1. Mic & Optics", sub: "Local Hardware" },
-      { label: "2. Offline ASR", sub: "29+ Langs Local" },
+      { label: "2. Offline ASR", sub: "180+ Langs Local" },
       { label: "3. Local Vector RAG", sub: "Cross-Encoder" },
       { label: "4. Factual Guard", sub: "Source Verified" },
       { label: "5. 3D Avatar + Display", sub: "Hologram / Spatial" },
@@ -156,7 +156,7 @@ const LOCALIZED_SECURITY: Record<
     boundarySub: "语音数据与知识文档永驻端侧",
     pipelineSteps: [
       { label: "1. 麦克风与光学", sub: "本地硬件传感器" },
-      { label: "2. 离线语音识别", sub: "29+全球语种端侧识别" },
+      { label: "2. 离线语音识别", sub: "180+全球语种端侧识别" },
       { label: "3. 本地向量 RAG", sub: "Cross-Encoder 重排" },
       { label: "4. 真实性校验防护", sub: "源文档严格对齐" },
       { label: "5. 3D数字人呈现", sub: "全息 / 裸眼3D空间屏" },
@@ -240,7 +240,7 @@ const LOCALIZED_SECURITY: Record<
     boundarySub: "Аудио и документы остаются на устройстве",
     pipelineSteps: [
       { label: "1. Микрофон и оптика", sub: "Локальные датчики" },
-      { label: "2. Оффлайн ASR", sub: "29+ языков локально" },
+      { label: "2. Оффлайн ASR", sub: "180+ языков локально" },
       { label: "3. Локальный RAG", sub: "Cross-Encoder поиск" },
       { label: "4. Защита фактов", sub: "Проверка по источникам" },
       { label: "5. 3D-аватар и дисплей", sub: "Голограмма / 3D-экран" },
@@ -324,7 +324,7 @@ const LOCALIZED_SECURITY: Record<
     boundarySub: "El audio y los documentos permanecen en el dispositivo",
     pipelineSteps: [
       { label: "1. Micrófono y óptica", sub: "Hardware local" },
-      { label: "2. ASR offline", sub: "29+ idiomas locales" },
+      { label: "2. ASR offline", sub: "180+ idiomas locales" },
       { label: "3. RAG vectorial local", sub: "Cross-Encoder" },
       { label: "4. Filtro de veracidad", sub: "Fuente verificada" },
       { label: "5. Avatar 3D y pantalla", sub: "Holograma / Espacial" },
@@ -408,7 +408,7 @@ const LOCALIZED_SECURITY: Record<
     boundarySub: "L'audio et les documents restent sur l'appareil",
     pipelineSteps: [
       { label: "1. Micro & optique", sub: "Matériel local" },
-      { label: "2. ASR hors ligne", sub: "29+ langues en local" },
+      { label: "2. ASR hors ligne", sub: "180+ langues en local" },
       { label: "3. RAG vectoriel local", sub: "Cross-Encoder" },
       { label: "4. Garde-fou factuel", sub: "Source vérifiée" },
       { label: "5. Avatar 3D & affichage", sub: "Hologramme / Spatial" },

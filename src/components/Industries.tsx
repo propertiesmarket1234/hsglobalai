@@ -58,8 +58,8 @@ const LOCALIZED_INDUSTRIES: Record<
         label: "Healthcare & Hospital Navigation",
         title: "Compassionate reception & wayfinding",
         description:
-          "Direct patients across clinics, answer department questions locally, and bridge 29+ spoken languages.",
-        specPill: "Local Privacy · 29+ Langs",
+          "Direct patients across clinics, answer department questions locally, and bridge 180+ spoken languages.",
+        specPill: "Local Privacy · 180+ Langs",
         imageAlt: "Healthcare & Hospital Navigation AI Digital Human Assistant",
       },
       banking: {
@@ -114,8 +114,8 @@ const LOCALIZED_INDUSTRIES: Record<
         label: "医疗服务与就医导诊",
         title: "温情导医问诊与就医导航指引",
         description:
-          "在院区内指引科室路线，在本地端侧解答就医疑问，无障碍沟通29+种全球语言。",
-        specPill: "本地隐私驻留 · 29+种语言",
+          "在院区内指引科室路线，在本地端侧解答就医疑问，无障碍沟通180+种全球语言。",
+        specPill: "本地隐私驻留 · 180+种语言",
         imageAlt: "医疗健康与医院智能导诊数字人助手",
       },
       banking: {
@@ -170,8 +170,8 @@ const LOCALIZED_INDUSTRIES: Record<
         label: "Здравоохранение и навигация",
         title: "Заботливая регистрация и маршрутизация пациентов",
         description:
-          "Маршрутизация пациентов по отделениям, локальные ответы на вопросы и поддержка 29+ языков общения.",
-        specPill: "Локальная конфиденциальность · 29+ языков",
+          "Маршрутизация пациентов по отделениям, локальные ответы на вопросы и поддержка 180+ языков общения.",
+        specPill: "Локальная конфиденциальность · 180+ языков",
         imageAlt: "ИИ цифровой человек для навигации в больницах и клиниках",
       },
       banking: {
@@ -226,8 +226,8 @@ const LOCALIZED_INDUSTRIES: Record<
         label: "Salud y navegación hospitalaria",
         title: "Recepción empática y orientación de rutas",
         description:
-          "Guíe a los pacientes por las clínicas, responda preguntas de departamentos localmente y supere barreras en más de 29 idiomas.",
-        specPill: "Privacidad local · 29+ idiomas",
+          "Guíe a los pacientes por las clínicas, responda preguntas de departamentos localmente y supere barreras en más de 180 idiomas.",
+        specPill: "Privacidad local · 180+ idiomas",
         imageAlt: "Asistente humano digital de IA para salud y navegación hospitalaria",
       },
       banking: {
@@ -282,8 +282,8 @@ const LOCALIZED_INDUSTRIES: Record<
         label: "Santé et orientation hospitalière",
         title: "Accueil bienveillant et orientation des patients",
         description:
-          "Orientez les patients dans les services, répondez aux questions localement et levez la barrière de plus de 29 langues.",
-        specPill: "Confidentialité locale · 29+ langues",
+          "Orientez les patients dans les services, répondez aux questions localement et levez la barrière de plus de 180 langues.",
+        specPill: "Confidentialité locale · 180+ langues",
         imageAlt: "Humain digital IA pour l'orientation et l'accueil hospitalier",
       },
       banking: {

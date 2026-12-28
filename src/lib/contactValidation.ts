@@ -293,7 +293,11 @@ export function validateContactPayload(
     };
   }
   const phone = phoneRaw.length > 0 ? phoneRaw : null;
-  const fullPhone = phone ? `${countryCode} ${phone}` : null;
+  const fullPhone = phone
+    ? phone.startsWith("+")
+      ? phone
+      : `${countryCode} ${phone}`
+    : null;
 
   const rawIndustry = stripControlChars(asTrimmedString(body.industry, 100));
   const industry = ALLOWED_INDUSTRIES.includes(rawIndustry)

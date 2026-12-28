@@ -60,10 +60,10 @@ const LOCALIZED_LANG_CONTENT: Record<Locale, {
   en: {
     badge: "Global Linguistic Intelligence",
     heading: "Speak naturally to every customer on Earth.",
-    subheading: "Deploy digital human ambassadors that instantly recognize and speak 29+ global languages, including 7 specialized Indian languages, with responsive low latency and authentic vocal inflections.",
+    subheading: "Deploy digital human ambassadors that instantly recognize and speak 180+ global languages, including 7 specialized Indian languages, with responsive low latency and authentic vocal inflections.",
     gridTitle: "Supported Language Tiers & Dialects",
     gridSubtitle: "On-device speech recognition (STT) and expressive lip-synced synthesis (TTS)",
-    badgeRealtime: "29+ Languages Real-Time",
+    badgeRealtime: "180+ Languages Real-Time",
     features: [
       {
         title: "Instant Auto Language Detection",
@@ -84,12 +84,12 @@ const LOCALIZED_LANG_CONTENT: Record<Locale, {
     ],
   },
   zh: {
-    badge: "29+ 种全球语言与神经语音引擎",
+    badge: "180+ 种全球语言与神经语音引擎",
     heading: "用每位顾客熟悉的母语自然对话交流。",
-    subheading: "部署即时识别并流畅口播 29+ 种全球语言的数字人形象，涵盖 7 种专业印度本土语言，具备极低响应延迟与逼真情感语调。",
+    subheading: "部署即时识别并流畅口播 180+ 种全球语言的数字人形象，涵盖 7 种专业印度本土语言，具备极低响应延迟与逼真情感语调。",
     gridTitle: "支持的多语言等级与地方方言",
     gridSubtitle: "端侧本地语音识别（STT）与超逼真唇形对齐语音合成（TTS）",
-    badgeRealtime: "29+ 种语言实时交互",
+    badgeRealtime: "180+ 种语言实时交互",
     features: [
       {
         title: "智能语言自动识别切换",
@@ -112,10 +112,10 @@ const LOCALIZED_LANG_CONTENT: Record<Locale, {
   ru: {
     badge: "Глобальный лингвистический интеллект",
     heading: "Общайтесь естественно с клиентами по всему миру.",
-    subheading: "Развертывайте цифровых людей, которые мгновенно распознают и говорят на 29+ языках мира, включая диалекты, с минимальной задержкой и живыми интонациями.",
+    subheading: "Развертывайте цифровых людей, которые мгновенно распознают и говорят на 180+ языках мира, включая диалекты, с минимальной задержкой и живыми интонациями.",
     gridTitle: "Поддерживаемые языковые уровни и диалекты",
     gridSubtitle: "Локальное распознавание речи (STT) и синхронный синтез губ (TTS)",
-    badgeRealtime: "29+ языков в реальном времени",
+    badgeRealtime: "180+ языков в реальном времени",
     features: [
       {
         title: "Мгновенное автоопределение языка",
@@ -138,10 +138,10 @@ const LOCALIZED_LANG_CONTENT: Record<Locale, {
   es: {
     badge: "Inteligencia lingüística global",
     heading: "Hable con naturalidad a cada cliente en el mundo.",
-    subheading: "Despliegue embajadores humanos digitales que reconocen y hablan al instante más de 29 idiomas globales con baja latencia e inflexiones vocales auténticas.",
+    subheading: "Despliegue embajadores humanos digitales que reconocen y hablan al instante más de 180 idiomas globales con baja latencia e inflexiones vocales auténticas.",
     gridTitle: "Niveles de idiomas y dialectos compatibles",
     gridSubtitle: "Reconocimiento de voz local (STT) y síntesis sincronizada con labios (TTS)",
-    badgeRealtime: "Más de 29 idiomas en tiempo real",
+    badgeRealtime: "Más de 180 idiomas en tiempo real",
     features: [
       {
         title: "Detección automática de idioma",
@@ -164,10 +164,10 @@ const LOCALIZED_LANG_CONTENT: Record<Locale, {
   fr: {
     badge: "Intelligence linguistique mondiale",
     heading: "Parlez naturellement à chaque client sur Terre.",
-    subheading: "Déployez des ambassadeurs virtuels capables d'identifier et de parler plus de 29 langues instantanément, avec une latence ultra-faible et des intonations naturelles.",
+    subheading: "Déployez des ambassadeurs virtuels capables d'identifier et de parler plus de 180 langues instantanément, avec une latence ultra-faible et des intonations naturelles.",
     gridTitle: "Langues et dialectes pris en charge",
     gridSubtitle: "Reconnaissance vocale sur l'appareil (STT) et synthèse labiale expressive (TTS)",
-    badgeRealtime: "29+ langues en temps réel",
+    badgeRealtime: "180+ langues en temps réel",
     features: [
       {
         title: "Détection automatique de la langue",

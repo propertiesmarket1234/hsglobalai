@@ -164,7 +164,7 @@ export default function BuildAvatarPipeline() {
                 <span className="text-cyan-400">Voice</span> & Personality
               </h3>
               <p className="mt-2 text-xs sm:text-sm leading-6 text-gray-400">
-                Voice cloning across 29+ languages with natural lip-sync synthesis.
+                Voice cloning across 180+ languages with natural lip-sync synthesis.
               </p>
             </div>
 

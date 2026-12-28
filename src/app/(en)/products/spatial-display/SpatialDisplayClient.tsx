@@ -715,7 +715,7 @@ export default function SpatialDisplayClient() {
                     </span>
                     <h4 className="text-lg font-bold text-[var(--lp-ink)] mt-1">{sPage.intelLayerName || "DIHUAVA Platform"}</h4>
                     <ul className="mt-2 text-xs text-[var(--lp-ink-2)] space-y-1.5">
-                      {(sPage.intelBullets || ["• AI Digital Human Avatars", "• On-Device Speech & Local RAG", "• 29+ Global Languages", "• 100% Offline GPU Processing"]).map((b: string, i: number) => (
+                      {(sPage.intelBullets || ["• AI Digital Human Avatars", "• On-Device Speech & Local RAG", "• 180+ Global Languages", "• 100% Offline GPU Processing"]).map((b: string, i: number) => (
                         <li key={i}>{b}</li>
                       ))}
                     </ul>
@@ -1048,7 +1048,7 @@ export default function SpatialDisplayClient() {
                 </span>
                 <h3 className="mt-6 text-2xl font-bold text-[var(--lp-ink)]">DIHUAVA Platform</h3>
                 <p className="mt-3 text-sm text-[var(--lp-ink-2)] leading-relaxed">
-                  Enterprise AI Digital Human software platform serving as the intelligence layer powering interactive avatars, local speech recognition, 29+ global languages, and document RAG across hardware.
+                  Enterprise AI Digital Human software platform serving as the intelligence layer powering interactive avatars, local speech recognition, 180+ global languages, and document RAG across hardware.
                 </p>
                 <ul className="mt-6 space-y-2.5 text-xs text-[var(--lp-ink-2)]">
                   <li className="flex items-center gap-2 text-[var(--lp-ink)]">
