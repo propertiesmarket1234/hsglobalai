@@ -117,7 +117,7 @@ export const es: Dictionary = {
     "metrics": {
       "offlineTitle": "100%",
       "offlineDesc": "IA local en el dispositivo",
-      "languagesTitle": "29+",
+      "languagesTitle": "180+",
       "languagesDesc": "Idiomas globales",
       "latencyTitle": "Baja latencia",
       "latencyDesc": "Procesamiento local",
@@ -190,20 +190,20 @@ export const es: Dictionary = {
         ]
       },
       "language": {
-        "title": "Soporte multilingüe (29+ idiomas)",
-        "subtitle": "29+ idiomas globales y 7 idiomas de la India",
-        "description": "Reconocimiento de voz, traducción y síntesis neural offline en 29+ idiomas globales, incluidos 7 idiomas de la India, 100% local.",
-        "stat": "29+ Idiomas offline",
+        "title": "Soporte multilingüe (180+ idiomas)",
+        "subtitle": "180+ idiomas globales y 7 idiomas de la India",
+        "description": "Reconocimiento de voz, traducción y síntesis neural offline en 180+ idiomas globales, incluidos 7 idiomas de la India, 100% local.",
+        "stat": "180+ Idiomas offline",
         "linkText": "Más información sobre funciones multilingües →",
         "tags": [
-          "29+ Idiomas globales",
+          "180+ Idiomas globales",
           "7 Idiomas de la India",
           "Cambio automático de idioma",
           "STT/TTS 100% offline"
         ],
         "highlights": [
           {
-            "label": "29+ Idiomas globales",
+            "label": "180+ Idiomas globales",
             "detail": "Procesamiento de voz offline en inglés, español, chino, ruso, árabe y más de 24 idiomas."
           },
           {
@@ -311,13 +311,13 @@ export const es: Dictionary = {
       "badge": "CASO DE USO: MUSEOS Y EXPOSICIONES",
       "titlePrefix": "Retratos y hologramas que ",
       "titleHighlight": "hablan.",
-      "description": "Imagine un retrato en la pared o dentro de una caja holográfica 3D. Cuando un visitante se acerca, el personaje histórico comienza a hablar en una conversación real con clonación de voz personalizada en 29+ idiomas las 24 horas.",
+      "description": "Imagine un retrato en la pared o dentro de una caja holográfica 3D. Cuando un visitante se acerca, el personaje histórico comienza a hablar en una conversación real con clonación de voz personalizada en 180+ idiomas las 24 horas.",
       "ctaPrimaryText": "Crear personaje para exposición",
       "ctaSecondaryText": "Explorar soluciones para museos",
       "capabilities": [
         "Respuesta de voz de baja latencia",
         "RAG sobre documentos históricos",
-        "29+ Idiomas hablados",
+        "180+ Idiomas hablados",
         "IA de avatar y clonación de voz"
       ],
       "metrics": [
@@ -327,7 +327,7 @@ export const es: Dictionary = {
         },
         {
           "label": "Idiomas soportados",
-          "value": "29+"
+          "value": "180+"
         },
         {
           "label": "Disponibilidad",
@@ -402,7 +402,7 @@ export const es: Dictionary = {
     "avatarPresenter": "Presentador:",
     "liveStreamBadge": "TRANSMISIÓN EN VIVO DE HUMANO DIGITAL",
     "autonomousStream": "FLUJO DE VÍDEO NEURAL AUTÓNOMO",
-    "languagesEnabled": "29+ Idiomas habilitados",
+    "languagesEnabled": "180+ Idiomas habilitados",
     "avatarCapability": "FUNCIÓN DEL AVATAR:",
     "chatInterface": "INTERFAZ DE CHAT",
     "online": "EN LÍNEA",
@@ -433,7 +433,7 @@ export const es: Dictionary = {
       "capabilityTitle": "Voz multilingüe de baja latencia",
       "voiceProfileDesc": "Voz de asesora australiana (Refinada y clara)",
       "userPrompt": "¿Cuál es la latencia de voz y la cobertura de idiomas?",
-      "botReply": "Síntesis de voz de baja latencia compatible con 29+ idiomas y clonación de voz personalizada."
+      "botReply": "Síntesis de voz de baja latencia compatible con 180+ idiomas y clonación de voz personalizada."
     }
   },
   "featuredProducts": {
@@ -574,7 +574,7 @@ export const es: Dictionary = {
       },
       {
         "capability": "Idiomas hablados soportados",
-        "dihuava": "29+ Idiomas globales (100% En el dispositivo)",
+        "dihuava": "180+ Idiomas globales (100% En el dispositivo)",
         "cloudApis": "Variable según la nube",
         "enterprisePlatforms": "Variable según suscripción",
         "gpuBlueprints": "Depende de módulos NIM"
@@ -730,7 +730,7 @@ export const es: Dictionary = {
       {
         "category": "Capacidades y funciones",
         "question": "¿Cuántos idiomas y dialectos admite?",
-        "answer": "HS Global AI admite 29+ idiomas globales (incluidos español, inglés, chino, ruso, árabe y hindi) y clonación de voz."
+        "answer": "HS Global AI admite 180+ idiomas globales (incluidos español, inglés, chino, ruso, árabe y hindi) y clonación de voz."
       },
       {
         "category": "Capacidades y funciones",
@@ -777,7 +777,7 @@ export const es: Dictionary = {
     heroDescription: "Explore los productos de HS Global AI: plataforma de Humanos Digitales DIHUAVA AI, vitrinas holográficas 3D y pantallas espaciales 3D sin gafas para despliegue 100% sin conexión.",
     heroSubDescription: "DIHUAVA proporciona la capa de software de Humanos Digitales con IA que impulsa las experiencias holográficas y de pantallas espaciales de HS Global AI.",
     pills: {
-      languages: "29+ Idiomas globales",
+      languages: "180+ Idiomas globales",
       avatars: "Personalización de avatares y clonación de voz",
       offline: "Motor de IA 100% sin conexión",
       holographics: "Holografía 3D",
@@ -811,12 +811,12 @@ export const es: Dictionary = {
     heroTitle: "La capa de software de ",
     heroTitleHighlight: "Humanos Digitales con IA.",
     heroDescription: "DIHUAVA es nuestra plataforma de software de Humanos Digitales con IA. Impulsa avatares en tiempo real en quioscos, cajas holográficas y pantallas espaciales con ejecución 100% sin conexión.",
-    heroSubDescription: "Aislado por defecto con soporte para 29+ idiomas globales, RAG documental y clonación de voz de marca.",
+    heroSubDescription: "Aislado por defecto con soporte para 180+ idiomas globales, RAG documental y clonación de voz de marca.",
     heroCtaPrimary: "Reservar demostración",
     heroCtaSecondary: "Descargar especificaciones (PDF)",
     metadata: {
       title: "Plataforma de Software de Humanos Digitales IA | DIHUAVA",
-      description: "DIHUAVA de HS Global AI es una plataforma empresarial de Humanos Digitales con IA con procesamiento 100% sin conexión, 29+ idiomas e inteligencia documental.",
+      description: "DIHUAVA de HS Global AI es una plataforma empresarial de Humanos Digitales con IA con procesamiento 100% sin conexión, 180+ idiomas e inteligencia documental.",
     },
     modulesTitle: "Subsistemas principales de la plataforma",
     modulesSubtitle: "7 módulos integrados que impulsan avatares conversacionales autónomos y quioscos interactivos.",
@@ -825,7 +825,7 @@ export const es: Dictionary = {
     howItWorksTitle: "Cómo funciona DIHUAVA",
     howItWorksSubtitle: "Desde la entrada de datos local hasta la ejecución en hardware en 4 pasos sencillos.",
     voiceTitle: "Motor de síntesis de voz neuronal",
-    voiceSubtitle: "29+ idiomas globales, acentos regionales y clonación de voz de marca.",
+    voiceSubtitle: "180+ idiomas globales, acentos regionales y clonación de voz de marca.",
     personaTitle: "Personas verticales preconfiguradas",
     personaSubtitle: "Paquetes independientes sin código para comercio, salud, banca y entornos corporativos.",
     customPersonaTitle: "Diseño de persona de IA personalizado",
@@ -874,11 +874,11 @@ export const es: Dictionary = {
       {
         id: "multilingual-voice",
         title: "Motor Multilingüe y Clonación de Voz",
-        subtitle: "29+ idiomas globales y clonación de tono de marca",
-        description: "Reconocimiento y síntesis de voz 100% local en 29+ idiomas globales, incluidos acentos regionales y clonación automática de voz por personaje.",
-        badge: "29+ Idiomas globales",
+        subtitle: "180+ idiomas globales y clonación de tono de marca",
+        description: "Reconocimiento y síntesis de voz 100% local en 180+ idiomas globales, incluidos acentos regionales y clonación automática de voz por personaje.",
+        badge: "180+ Idiomas globales",
         featureUrl: "/products/ai-digital-human/multilingual-support",
-        highlights: ["STT y TTS 100% locales", "Motor en tiempo real para 29+ idiomas", "Clonación de voz por personaje", "Monedas y números localizados"],
+        highlights: ["STT y TTS 100% locales", "Motor en tiempo real para 180+ idiomas", "Clonación de voz por personaje", "Monedas y números localizados"],
       },
       {
         id: "brain-clone",
@@ -907,7 +907,7 @@ export const es: Dictionary = {
     archPillars: [
       { title: "Subsistemas de motor de IA", desc: "LLM conversacional local, reconocimiento de voz (ASR), traducción automática y razonamiento semántico 100% en el dispositivo." },
       { title: "Renderizador de Avatar Digital", desc: "Renderizado de malla facial 3D, sincronización labial en tiempo real, microexpresiones, control de postura y gestión de personas." },
-      { title: "Motor de voz multilingüe 29+", desc: "Reconocimiento y síntesis de voz en tiempo real en 29+ idiomas globales con cambio automático instantáneo." },
+      { title: "Motor de voz multilingüe 180+", desc: "Reconocimiento y síntesis de voz en tiempo real en 180+ idiomas globales con cambio automático instantáneo." },
       { title: "Motor RAG de conocimiento y catálogo", desc: "Indexador vectorial local con reordenamiento cross-encoder, importación CSV multicolumna y generación de vocabulario." },
       { title: "Canal de borde de baja latencia", desc: "Arquitectura de transmisión local de alta velocidad que ofrece tiempos de respuesta conversacionales con baja latencia." },
       { title: "Visión por computadora y seguimiento facial", desc: "Seguimiento facial con cámara HD gran angular, detección de mirada, seguimiento de postura y matriz de presencia." },
@@ -923,7 +923,7 @@ export const es: Dictionary = {
     voiceCapabilities: [
       { name: "Motor de voz neuronal expresiva", speed: "Síntesis expresiva", desc: "Optimizado para habla natural con reacciones audibles expresivas como risa, calidez y ritmo conversacional fluido." },
       { name: "Adaptación de acentos regionales", speed: "Habla localizada", desc: "Modelos neuronales especializados para acentos globales y regionales con monedas y números localizados." },
-      { name: "Motor de 29+ idiomas globales", speed: "29+ Idiomas globales", desc: "Cubre inglés, mandarín, hindi, español, árabe, francés, alemán, japonés, coreano, ruso y los principales idiomas internacionales." },
+      { name: "Motor de 180+ idiomas globales", speed: "180+ Idiomas globales", desc: "Cubre inglés, mandarín, hindi, español, árabe, francés, alemán, japonés, coreano, ruso y los principales idiomas internacionales." },
     ],
     personaProfiles: [
       { title: "Embajador de ventas minoristas", desc: "Recomendaciones proactivas de productos, venta cruzada y asistencia interactiva de Virtual Try-On.", icon: "retail" },
@@ -941,14 +941,14 @@ export const es: Dictionary = {
       { feature: "Procesamiento de IA", dihuava: "Local / En el dispositivo", cloud: "Basado en la nube" },
       { feature: "Dependencia de Internet", dihuava: "Diseñado para funcionamiento sin conexión", cloud: "Típicamente requiere conectividad" },
       { feature: "Procesamiento de voz", dihuava: "Procesamiento local", cloud: "Puede usar procesamiento remoto" },
-      { feature: "Idiomas", dihuava: "29+ Idiomas locales", cloud: "Depende del proveedor" },
+      { feature: "Idiomas", dihuava: "180+ Idiomas locales", cloud: "Depende del proveedor" },
       { feature: "Experiencia de Selfie", dihuava: "Composición local", cloud: "Flujos dependientes de la nube" },
       { feature: "Personaje Animado", dihuava: "Seguimiento facial en tiempo real", cloud: "Depende de la implementación" },
       { feature: "Arquitectura de datos", dihuava: "Despliegue local / Air-Gapped", cloud: "Infraestructura en la nube" },
     ],
     productSpecs: [
       { label: "Arquitectura de IA principal", value: "Plataforma de voz y conversación 100% local" },
-      { label: "Idiomas soportados", value: "29+ Idiomas globales" },
+      { label: "Idiomas soportados", value: "180+ Idiomas globales" },
       { label: "Motor de voz", value: "Reconocimiento, síntesis y clonación de voz" },
       { label: "RAG de documentos", value: "PDF, TXT, CSV y Markdown" },
       { label: "Catálogo de productos", value: "Recomendación de productos y sincronización con pantalla" },
@@ -961,7 +961,7 @@ export const es: Dictionary = {
       },
       {
         q: "¿Cuántos idiomas son compatibles en el dispositivo?",
-        a: "29+ idiomas globales totalmente locales, incluidos inglés, mandarín, hindi, español, árabe, francés, alemán, japonés, coreano, ruso y otros idiomas internacionales.",
+        a: "180+ idiomas globales totalmente locales, incluidos inglés, mandarín, hindi, español, árabe, francés, alemán, japonés, coreano, ruso y otros idiomas internacionales.",
       },
       {
         q: "¿Se transmiten los datos de voz del visitante a la nube?",
@@ -1016,9 +1016,9 @@ export const es: Dictionary = {
     "multilingual-support": {
       badge: "ANÁLISIS DETALLADO",
       title: "Motor multilingüe y síntesis de voz",
-      subtitle: "Más de 29 idiomas globales compatibles de forma nativa en el dispositivo",
-      description: "Reconocimiento de voz, síntesis neuronal y traducción local en más de 29 idiomas. Permite interacción multilingüe fluida sin latencia ni costes recurrentes de API en la nube.",
-      overviewHeading: "Canal de más de 29 idiomas globales y traducción local",
+      subtitle: "Más de 180 idiomas globales compatibles de forma nativa en el dispositivo",
+      description: "Reconocimiento de voz, síntesis neuronal y traducción local en más de 180 idiomas. Permite interacción multilingüe fluida sin latencia ni costes recurrentes de API en la nube.",
+      overviewHeading: "Canal de más de 180 idiomas globales y traducción local",
       nextFeatureName: "Gestión de personas y seguridad de marca",
     },
     "persona-management": {
@@ -1158,7 +1158,7 @@ export const es: Dictionary = {
     heroTitle: "Pantalla Holográfica 3D ",
     heroTitleHighlight: "(Caja Holográfica)",
     heroSubtitle: "Humanos Digitales 3D interactivos en vitrina holográfica",
-    heroDescription: "Lleve humanos digitales interactivos con IA a espacios físicos mediante vitrinas holográficas 3D compatibles con 29+ idiomas y clonación de voz.",
+    heroDescription: "Lleve humanos digitales interactivos con IA a espacios físicos mediante vitrinas holográficas 3D compatibles con 180+ idiomas y clonación de voz.",
     ctaPrimary: "Solicitar una demo",
     ctaSecondary: "Descargar ficha técnica (PDF)",
     featuresTitle: "Cristal óptico y capacidades de IA",
@@ -1311,7 +1311,7 @@ export const es: Dictionary = {
     intelBullets: [
       "• Avatares Humanos Digitales con IA",
       "• Reconocimiento de voz local y RAG",
-      "• 29+ idiomas globales",
+      "• 180+ idiomas globales",
       "• Procesamiento 100% sin conexión en GPU",
     ],
     techOverviewBadge: "Visión general de la tecnología",
@@ -1524,7 +1524,7 @@ export const es: Dictionary = {
         },
         {
                 "title": "Voz multilingüe con IA y clonación",
-                "description": "Comuníquese con clientes globales en 29+ idiomas con síntesis de voz neuronal y clonación de voz."
+                "description": "Comuníquese con clientes globales en 180+ idiomas con síntesis de voz neuronal y clonación de voz."
         },
         {
                 "title": "Soluciones de experiencia interactiva",
@@ -1565,7 +1565,7 @@ export const es: Dictionary = {
         {
                 "number": "03",
                 "title": "Inteligencia multilingüe y clonación",
-                "description": "Interacciones naturales diseñadas para dar soporte a clientes en 29+ idiomas y clonación de voz."
+                "description": "Interacciones naturales diseñadas para dar soporte a clientes en 180+ idiomas y clonación de voz."
         },
         {
                 "number": "04",
@@ -1694,20 +1694,20 @@ export const es: Dictionary = {
       "subtitle": "Descubra por qué las principales organizaciones confían en HS Global AI para implementar avatares 3D sin conexión.",
       "secureOnDeviceTitle": "IA segura en el dispositivo",
       "secureOnDeviceDesc": "Procesamiento 100% local con cero transmisión de datos a la nube.",
-      "multilingualTitle": "29+ Idiomas globales",
-      "multilingualDesc": "Reconocimiento y síntesis de voz en tiempo real en más de 29 idiomas."
+      "multilingualTitle": "180+ Idiomas globales",
+      "multilingualDesc": "Reconocimiento y síntesis de voz en tiempo real en más de 180 idiomas."
   },
   globalLanguagesSection: {
-    "badge": "29+ idiomas globales y motor de voz neuronal",
+    "badge": "180+ idiomas globales y motor de voz neuronal",
     "titlePrefix": "Comunícate de forma natural en ",
-    "titleHighlight": "29+ idiomas globales",
+    "titleHighlight": "180+ idiomas globales",
     "description": "Cada producto de HS Global AI está equipado con reconocimiento de voz multilingüe en tiempo real, clonación de voz y cambio instantáneo de idioma.",
     "metricGlobalLanguages": "Idiomas globales",
     "metricIndianLanguages": "Idiomas de la India",
     "metricRegionalAccents": "Acentos regionales",
     "metricOnDeviceOffline": "En el dispositivo y sin conexión",
     "supportedLanguagesHeading": "Idiomas y dialectos regionales compatibles",
-    "supportedLanguagesBadge": "29+ idiomas preinstalados",
+    "supportedLanguagesBadge": "180+ idiomas preinstalados",
     "features": [
         {
             "title": "Detección automática de idioma",
@@ -1755,8 +1755,8 @@ export const es: Dictionary = {
         },
         {
             "title": "Comunicación multilingüe",
-            "description": "Interactúe con los visitantes en 29+ idiomas globales con detección automática de idioma y clonación de voz.",
-            "stat": "29+ idiomas globales"
+            "description": "Interactúe con los visitantes en 180+ idiomas globales con detección automática de idioma y clonación de voz.",
+            "stat": "180+ idiomas globales"
         },
         {
             "title": "Mejor percepción de marca",

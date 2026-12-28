@@ -54,7 +54,7 @@ export const industriesData: Record<string, IndustryDetail> = {
       { label: "On-Device Processing", value: "100%" },
       { label: "Branch Engagement Lift (Target Benchmark)", value: "3.2x" },
       { label: "Queue Wait Time Reduction (Target Benchmark)", value: "40%" },
-      { label: "Supported Languages", value: "29+" },
+      { label: "Supported Languages", value: "180+" },
     ],
     capabilities: [
       {
@@ -72,7 +72,7 @@ export const industriesData: Record<string, IndustryDetail> = {
       {
         title: "Multilingual Financial Advisory",
         description:
-          "Automatic real-time language detection supporting 29+ Global Languages and regional dialects with natural pitch modulation.",
+          "Automatic real-time language detection supporting 180+ Global Languages and regional dialects with natural pitch modulation.",
         icon: "globe",
       },
       {
@@ -122,20 +122,20 @@ export const industriesData: Record<string, IndustryDetail> = {
         title: "Multilingual Banking Assistant",
         category: "Global Services",
         description:
-          "Serve international and expatriate clients across 29+ global languages with real-time on-device speech translation and localized financial terms.",
-        highlight: "29+ Global Languages On-Device",
+          "Serve international and expatriate clients across 180+ global languages with real-time on-device speech translation and localized financial terms.",
+        highlight: "180+ Global Languages On-Device",
       },
     ],
     techSpecs: [
       { label: "System Architecture", value: "DIHUAVA runs 100% offline on-device by default, with optional cloud-management configurations available" },
-      { label: "Multilingual Support", value: "29+ global languages, including 7 specialized Indian languages: Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati" },
+      { label: "Multilingual Support", value: "180+ global languages, including 7 specialized Indian languages: Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati" },
       { label: "Security Architecture", value: "Engineered to align with ISO 27001 and bank-grade cybersecurity standards" },
       { label: "Hardware Support", value: "55\", 65\", 75\", 86\" 3D Hologram Enclosures & Interactive Kiosks" },
       { label: "Document Processing", value: "Real-Time Local PDF / DOCX RAG Neural Vector Engine" },
     ],
     metaTitle: "AI Digital Humans for Banking & Branches | HS Global AI",
     metaDescription:
-      "Air-gapped AI digital humans and 3D hologram concierges for bank branches. Automate queue check-in, loan guidance, and 29+ language support 100% offline.",
+      "Air-gapped AI digital humans and 3D hologram concierges for bank branches. Automate queue check-in, loan guidance, and 180+ language support 100% offline.",
     infoDepth: {
       what: "HS Global AI provides AI Digital Human and 3D holographic display solutions for banking and financial services, supporting customer-facing branch experiences including reception, visitor guidance, multilingual assistance, and interactive financial information.",
       why: "Banks deploy AI Digital Humans to modernize physical branch environments, reduce lobby queue congestion, automate routine front-desk inquiries, and provide 24/7 consistent assistance while allowing human staff to focus on complex advisory relationships.",
@@ -155,7 +155,7 @@ export const industriesData: Record<string, IndustryDetail> = {
       },
       {
         question: "Can DIHUAVA support multilingual banking interactions?",
-        answer: "Yes. DIHUAVA features automatic language detection and natural speech synthesis supporting 29+ Global Languages and regional accents locally, allowing banks to assist expatriates and international clients in their native language.",
+        answer: "Yes. DIHUAVA features automatic language detection and natural speech synthesis supporting 180+ Global Languages and regional accents locally, allowing banks to assist expatriates and international clients in their native language.",
       },
       {
         question: "Can AI Digital Humans provide banking information without replacing staff?",
@@ -261,8 +261,8 @@ export const industriesData: Record<string, IndustryDetail> = {
         title: "Multilingual Mall Concierge",
         category: "Mall Guidance",
         description:
-          "Greet international tourists in 29+ Global Languages, provide store location maps, and assist with mall directory navigation.",
-        highlight: "29+ Global Languages",
+          "Greet international tourists in 180+ Global Languages, provide store location maps, and assist with mall directory navigation.",
+        highlight: "180+ Global Languages",
       },
       {
         title: "Selfie With Brand Avatar Kiosk",
@@ -274,7 +274,7 @@ export const industriesData: Record<string, IndustryDetail> = {
     ],
     techSpecs: [
       { label: "System Architecture", value: "DIHUAVA runs 100% offline on-device by default, with optional cloud-management configurations available" },
-      { label: "Multilingual Support", value: "29+ global languages, including 7 specialized Indian languages: Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati" },
+      { label: "Multilingual Support", value: "180+ global languages, including 7 specialized Indian languages: Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati" },
       { label: "Display Technology", value: "Glasses-Free 3D Spatial Display & 4K Volumetric Holographic Glass" },
       { label: "Sensors & Cameras", value: "4K Depth Camera + Proximity Sensor + Touch Surface" },
       { label: "Try-On Engine (R&D Roadmap)", value: "Real-Time Neural Mesh Fitting & Accessory Overlay AI" },
@@ -302,7 +302,7 @@ export const industriesData: Record<string, IndustryDetail> = {
       },
       {
         question: "Can AI Digital Humans provide multilingual shopping assistance?",
-        answer: "Yes. DIHUAVA features real-time language detection and natural speech synthesis supporting 29+ Global Languages on-device, allowing retail stores to welcome international tourists and diverse shoppers in their native language.",
+        answer: "Yes. DIHUAVA features real-time language detection and natural speech synthesis supporting 180+ Global Languages on-device, allowing retail stores to welcome international tourists and diverse shoppers in their native language.",
       },
       {
         question: "Can DIHUAVA support interactive 3D product catalog displays?",
@@ -371,7 +371,7 @@ export const industriesData: Record<string, IndustryDetail> = {
       {
         title: "Multilingual Corporate Directory",
         description:
-          "Connect global office visitors with regional department heads across 29+ Global Languages.",
+          "Connect global office visitors with regional department heads across 180+ Global Languages.",
         icon: "globe",
       },
     ],
@@ -415,13 +415,13 @@ export const industriesData: Record<string, IndustryDetail> = {
         title: "Multilingual Corporate Directory",
         category: "Global Directory",
         description:
-          "Assist international clients and visiting partners across 29+ Global Languages with real-time employee directory lookups.",
-        highlight: "29+ Global Languages",
+          "Assist international clients and visiting partners across 180+ Global Languages with real-time employee directory lookups.",
+        highlight: "180+ Global Languages",
       },
     ],
     techSpecs: [
       { label: "System Architecture", value: "DIHUAVA runs 100% offline on-device by default, with optional cloud-management configurations available" },
-      { label: "Multilingual Support", value: "29+ global languages, including 7 specialized Indian languages: Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati" },
+      { label: "Multilingual Support", value: "180+ global languages, including 7 specialized Indian languages: Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati" },
       { label: "Workplace Integration", value: "Slack, MS Teams, Outlook Calendar & Badge Printer Sync (Available via optional network configuration)" },
       { label: "Deployment Options", value: "Glasses-Free 3D Spatial Display or Life-Size 3D Hologram Enclosure" },
       { label: "Security Standard", value: "Enterprise Air-Gapped Storage & Local Vector Index" },
@@ -461,7 +461,7 @@ export const industriesData: Record<string, IndustryDetail> = {
       },
       {
         question: "Can the system provide multilingual assistance for global corporate offices?",
-        answer: "Yes. DIHUAVA features real-time speech recognition and voice synthesis supporting 29+ Global Languages on-device, allowing multinational offices to assist international clients and visiting staff in their native language.",
+        answer: "Yes. DIHUAVA features real-time speech recognition and voice synthesis supporting 180+ Global Languages on-device, allowing multinational offices to assist international clients and visiting staff in their native language.",
       },
       {
         question: "Where can corporate AI Digital Humans be deployed?",
@@ -492,7 +492,7 @@ export const industriesData: Record<string, IndustryDetail> = {
     accentGlow: "rgba(6, 182, 212, 0.3)",
     metrics: [
       { label: "Patient Data Privacy", value: "100%" },
-      { label: "Spoken Global Languages", value: "29+" },
+      { label: "Spoken Global Languages", value: "180+" },
       { label: "Specialized Indian Languages", value: "7" },
       { label: "System Availability", value: "24/7" },
     ],
@@ -569,8 +569,8 @@ export const industriesData: Record<string, IndustryDetail> = {
         title: "Multilingual Patient Interaction",
         category: "Global Health",
         description:
-          "Communicate fluently across 29+ Global Languages and 7 Specialized Indian Languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, Gujarati).",
-        highlight: "29+ Global & 7 Indian Languages",
+          "Communicate fluently across 180+ Global Languages and 7 Specialized Indian Languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, Gujarati).",
+        highlight: "180+ Global & 7 Indian Languages",
       },
       {
         title: "Healthcare Staff & Visitor Support",
@@ -583,13 +583,13 @@ export const industriesData: Record<string, IndustryDetail> = {
     techSpecs: [
       { label: "Data Protection & Privacy", value: "100% Local On-Device AI Inference (Supports HIPAA, PDPA & GDPR privacy principles through zero cloud data transmission)" },
       { label: "System Architecture", value: "DIHUAVA runs 100% offline on-device by default, with optional cloud-management configurations available" },
-      { label: "Multilingual Support", value: "29+ Global Languages & 7 Specialized Indian Languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, Gujarati)" },
+      { label: "Multilingual Support", value: "180+ Global Languages & 7 Specialized Indian Languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, Gujarati)" },
       { label: "Physical Hardware Enclosure", value: "Life-Size 3D Hologram Box Enclosure or Ultra-Slim 6 cm Spatial Display Kiosk" },
       { label: "Operational Boundaries", value: "Provides administrative, navigational, and informational support only; does not provide medical diagnoses or clinical decisions" },
     ],
     metaTitle: "AI Digital Humans for Healthcare & Clinics | HS Global AI",
     metaDescription:
-      "Offline AI digital humans for hospital patient intake, wayfinding, and 29+ language outpatient guidance—100% on-device privacy with zero cloud leakage.",
+      "Offline AI digital humans for hospital patient intake, wayfinding, and 180+ language outpatient guidance—100% on-device privacy with zero cloud leakage.",
     infoDepth: {
       what: "An AI Digital Human in healthcare is an interactive, lifelike avatar rendered on 3D Hologram Boxes or Spatial Displays to assist patients, families, and visitors in physical healthcare environments.",
       why: "Healthcare facilities deploy AI Digital Humans to streamline front-desk operations, reduce patient waiting anxiety, overcome language barriers, and allow healthcare staff to focus on direct patient care.",
@@ -613,7 +613,7 @@ export const industriesData: Record<string, IndustryDetail> = {
       },
       {
         question: "Can the AI Digital Human support multiple languages?",
-        answer: "Yes. It supports 29+ Global Languages and 7 Specialized Indian Languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati), enabling clear communication with diverse patient and visitor populations.",
+        answer: "Yes. It supports 180+ Global Languages and 7 Specialized Indian Languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati), enabling clear communication with diverse patient and visitor populations.",
       },
       {
         question: "Can it help with patient navigation across complex hospital buildings?",
@@ -630,7 +630,7 @@ export const industriesData: Record<string, IndustryDetail> = {
     ],
     relatedResources: [
       { label: "On-Device Document Intelligence & Local RAG", href: "/products/ai-digital-human/document-intelligence", type: "Feature" },
-      { label: "Multilingual AI Avatar Software (29+ Languages)", href: "/products/ai-digital-human/multilingual-support", type: "Feature" },
+      { label: "Multilingual AI Avatar Software (180+ Languages)", href: "/products/ai-digital-human/multilingual-support", type: "Feature" },
       { label: "Guide: AI Patient Intake & Healthcare Guidance", href: "/blog/ai-patient-triage-healthcare-guidance", type: "Guide" },
       { label: "Guide: 100% Offline AI for Enterprise Security", href: "/blog/why-100-offline-ai", type: "Guide" },
     ],
@@ -647,12 +647,12 @@ export const industriesData: Record<string, IndustryDetail> = {
     description:
       "Deliver unforgettable visitor experiences using 3D hologram tour guides, multilingual information kiosks, exhibition storytelling avatars, and interactive museum docents powered by digital humans.",
     heroOverview:
-      "Delight visitors at museums, heritage sites, national landmarks, and international expos with interactive 3D hologram tour guides. Avatars speak 29+ global languages, including 7 specialized Indian languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, Gujarati), recite historical archives via local RAG, and bring cultural exhibits to life. DIHUAVA runs 100% offline on-device by default, with optional cloud-management configurations available.",
+      "Delight visitors at museums, heritage sites, national landmarks, and international expos with interactive 3D hologram tour guides. Avatars speak 180+ global languages, including 7 specialized Indian languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, Gujarati), recite historical archives via local RAG, and bring cultural exhibits to life. DIHUAVA runs 100% offline on-device by default, with optional cloud-management configurations available.",
     accentColor: "from-cyan-500/20 via-sky-500/10 to-transparent",
     accentGlow: "rgba(6, 182, 212, 0.3)",
     metrics: [
       { label: "Visitor Engagement Lift (Target Benchmark)", value: "4x" },
-      { label: "Spoken Global Languages", value: "29+" },
+      { label: "Spoken Global Languages", value: "180+" },
       { label: "Exhibit Satisfaction (Target Benchmark)", value: "95%" },
       { label: "Operating Hours", value: "24/7" },
     ],
@@ -702,7 +702,7 @@ export const industriesData: Record<string, IndustryDetail> = {
         category: "Exhibition AI",
         description:
           "Welcome global trade show attendees with multilingual digital human hosts explaining nation innovations and exhibits.",
-        highlight: "29+ Global Languages",
+        highlight: "180+ Global Languages",
       },
       {
         title: "City Visitor Information Center Kiosk",
@@ -728,9 +728,9 @@ export const industriesData: Record<string, IndustryDetail> = {
     ],
     techSpecs: [
       { label: "System Architecture", value: "DIHUAVA runs 100% offline on-device by default, with optional cloud-management configurations available" },
-      { label: "Multilingual Support", value: "29+ global languages, including 7 specialized Indian languages: Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati" },
+      { label: "Multilingual Support", value: "180+ global languages, including 7 specialized Indian languages: Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati" },
       { label: "Optics Technology", value: "Glasses-Free 3D Spatial Display & Holographic Glass" },
-      { label: "Speech Engine", value: "29+ Multilingual Speech Synthesis with Accent Adaptation" },
+      { label: "Speech Engine", value: "180+ Multilingual Speech Synthesis with Accent Adaptation" },
       { label: "Asset Pipeline", value: "Volumetric 3D Avatar Rendering & Lip-Sync Animation Engine" },
       { label: "Environment Rating", value: "High Ambient Light & Noise Resistant Commercial Hardware" },
       { label: "Operational Boundaries", value: "Provides historical, cultural, navigational, and administrative information support only; does not replace formal archaeological verification or museum-curation decisions" },
@@ -757,7 +757,7 @@ export const industriesData: Record<string, IndustryDetail> = {
       },
       {
         question: "Can DIHUAVA support multilingual tourism guidance?",
-        answer: "Yes. DIHUAVA features real-time speech recognition and voice synthesis supporting 29+ global languages, including 7 specialized Indian languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati), welcoming international tourists in their native language.",
+        answer: "Yes. DIHUAVA features real-time speech recognition and voice synthesis supporting 180+ global languages, including 7 specialized Indian languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati), welcoming international tourists in their native language.",
       },
       {
         question: "Can AI Digital Humans operate offline at remote heritage sites or museums?",
@@ -777,7 +777,7 @@ export const industriesData: Record<string, IndustryDetail> = {
       },
     ],
     relatedResources: [
-      { label: "Multilingual AI Avatar Software (29+ Languages)", href: "/products/ai-digital-human/multilingual-support", type: "Feature" },
+      { label: "Multilingual AI Avatar Software (180+ Languages)", href: "/products/ai-digital-human/multilingual-support", type: "Feature" },
       { label: "Custom AI Digital Human & Voice Cloning", href: "/products/ai-digital-human/avatar-customization", type: "Feature" },
       { label: "Events, Trade Shows & Exhibitions", href: "/events", type: "Guide" },
       { label: "Guide: Multilingual AI for Global Business", href: "/blog/multilingual-ai", type: "Guide" },
@@ -802,7 +802,7 @@ export const industriesData: Record<string, IndustryDetail> = {
       { label: "Student Engagement Lift (Target Benchmark)", value: "3.5x" },
       { label: "Positive Learning Feedback (Target Benchmark)", value: "92%" },
       { label: "Study Assistance Hours", value: "24/7" },
-      { label: "Languages Supported", value: "29+" },
+      { label: "Languages Supported", value: "180+" },
     ],
     capabilities: [
       {
@@ -814,7 +814,7 @@ export const industriesData: Record<string, IndustryDetail> = {
       {
         title: "Multilingual Language Practice",
         description:
-          "Provide students with infinite conversational practice across 29+ Global Languages with natural voice modulation.",
+          "Provide students with infinite conversational practice across 180+ Global Languages with natural voice modulation.",
         icon: "speech",
       },
       {
@@ -856,8 +856,8 @@ export const industriesData: Record<string, IndustryDetail> = {
         title: "Multilingual Language Practice Avatar",
         category: "Language Learning",
         description:
-          "Offer students unlimited conversational speech practice across 29+ Global Languages with instant feedback on pronunciation.",
-        highlight: "29+ Global Languages Speech Practice",
+          "Offer students unlimited conversational speech practice across 180+ Global Languages with instant feedback on pronunciation.",
+        highlight: "180+ Global Languages Speech Practice",
       },
       {
         title: "Corporate Academy Skills Training Kiosk",
@@ -902,7 +902,7 @@ export const industriesData: Record<string, IndustryDetail> = {
       },
       {
         question: "Can DIHUAVA provide multilingual educational assistance?",
-        answer: "Yes. DIHUAVA features real-time speech recognition and synthesis supporting 29+ Global Languages on-device, enabling international students and language learners to practice conversational speech and receive campus guidance in their native language.",
+        answer: "Yes. DIHUAVA features real-time speech recognition and synthesis supporting 180+ Global Languages on-device, enabling international students and language learners to practice conversational speech and receive campus guidance in their native language.",
       },
       {
         question: "How are holographic displays used in education and training?",
@@ -923,7 +923,7 @@ export const industriesData: Record<string, IndustryDetail> = {
     ],
     relatedResources: [
       { label: "On-Device Document Intelligence & Local RAG", href: "/products/ai-digital-human/document-intelligence", type: "Feature" },
-      { label: "Multilingual AI Avatar Software (29+ Languages)", href: "/products/ai-digital-human/multilingual-support", type: "Feature" },
+      { label: "Multilingual AI Avatar Software (180+ Languages)", href: "/products/ai-digital-human/multilingual-support", type: "Feature" },
       { label: "Guide: What Is a Digital Human Avatar?", href: "/blog/what-is-a-digital-human-avatar", type: "Guide" },
       { label: "Guide: 100% Offline AI for Enterprise Security", href: "/blog/why-100-offline-ai", type: "Guide" },
     ],

@@ -370,7 +370,7 @@ export function getCompanyKnowledgeResponse(
       return `**HS Global AI** maintains facilities including its Headquarters at Paya Lebar Square, Singapore, an Engineering Center in Vijayawada, India, and an Optical Hardware Lab in Shenzhen, China. For direct verified inquiries, please reach out via [sales@hsglobalai.com](mailto:sales@hsglobalai.com).`;
 
     case "languages":
-      return `**DIHUAVA** natively supports **29+ global languages** with real-time automatic language detection and dialect adaptation.`;
+      return `**DIHUAVA** natively supports **180+ global languages** with real-time automatic language detection and dialect adaptation.`;
 
     case "contact":
       return `You can connect with the HS Global AI team through our official email at [sales@hsglobalai.com](mailto:sales@hsglobalai.com) or visit our website at [https://www.hsglobalai.com](https://www.hsglobalai.com).`;

@@ -368,7 +368,7 @@ export default function RealtimeTalkingAvatars() {
             <div className="pt-3 border-t border-white/15 flex items-center justify-between text-xs text-gray-400">
               <div className="flex items-center gap-2">
                 <Globe className="h-4 w-4 text-cyan-400" />
-                <span className="text-gray-300">29+ Global Languages</span>
+                <span className="text-gray-300">180+ Global Languages</span>
               </div>
               <span className="text-cyan-400 font-semibold">● {av.autoCarousel}</span>
             </div>

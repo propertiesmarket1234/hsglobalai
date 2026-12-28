@@ -57,7 +57,7 @@ const LOCALIZED_PLATFORM: Record<Locale, PlatformSectionData> = {
         overlaySubBadge: "60 FPS Neural Rendering",
         highlights: [
           { label: "Rendering", detail: "Real-time 60 FPS 4K on-premise rendering" },
-          { label: "Voice", detail: "Bespoke corporate voice cloning in 29+ global languages" },
+          { label: "Voice", detail: "Bespoke corporate voice cloning in 180+ global languages" },
         ],
       },
       document: {
@@ -79,14 +79,14 @@ const LOCALIZED_PLATFORM: Record<Locale, PlatformSectionData> = {
       languages: {
         id: "languages",
         title: "Multilingual Engine",
-        subtitle: "29+ Global Languages",
+        subtitle: "180+ Global Languages",
         description:
           "Engage international shoppers and global tourists effortlessly. The platform detects the spoken language automatically and switches dialogue instantly without requiring manual touch input.",
-        tags: ["Auto Language Detection", "29+ Global Languages", "Native Accents", "Zero Lag TTS"],
-        stat: "29+ Global Languages",
+        tags: ["Auto Language Detection", "180+ Global Languages", "Native Accents", "Zero Lag TTS"],
+        stat: "180+ Global Languages",
         linkUrl: "/products/ai-digital-human",
         linkText: "Explore Multilingual Engine",
-        overlayBadge: "🌐 29+ Global Languages + 7 Indian Regional Models",
+        overlayBadge: "🌐 180+ Global Languages + 7 Indian Regional Models",
         overlaySubBadge: "Neural Speech Synthesis",
         highlights: [
           { label: "Coverage", detail: "Major European, Asian, and Middle Eastern languages" },
@@ -116,7 +116,7 @@ const LOCALIZED_PLATFORM: Record<Locale, PlatformSectionData> = {
         overlaySubBadge: "60 FPS 神经网络渲染",
         highlights: [
           { label: "渲染帧率", detail: "端侧本地 60 FPS 4K 高画质实时渲染" },
-          { label: "专属声音", detail: "支持 29+ 种全球语言的企业级品牌声音克隆" },
+          { label: "专属声音", detail: "支持 180+ 种全球语言的企业级品牌声音克隆" },
         ],
       },
       document: {
@@ -138,14 +138,14 @@ const LOCALIZED_PLATFORM: Record<Locale, PlatformSectionData> = {
       languages: {
         id: "languages",
         title: "全球多语言引擎",
-        subtitle: "29+ 种全球语言无缝交互",
+        subtitle: "180+ 种全球语言无缝交互",
         description:
           "轻松服务全球国际旅客与海内外客户。平台自动感知来访者所说语种，并在首句话即完成语音与方言切换，无需任何手动触控。",
-        tags: ["语种自动识别", "29+ 种全球语言", "地道母语口音", "低延迟端侧 TTS"],
-        stat: "29+ 种全球语言",
+        tags: ["语种自动识别", "180+ 种全球语言", "地道母语口音", "低延迟端侧 TTS"],
+        stat: "180+ 种全球语言",
         linkUrl: "/products/ai-digital-human",
         linkText: "探索多语言引擎详情",
-        overlayBadge: "🌐 29+ 种全球语言 + 7 种印度区域语言模型",
+        overlayBadge: "🌐 180+ 种全球语言 + 7 种印度区域语言模型",
         overlaySubBadge: "端侧神经网络语音合成",
         highlights: [
           { label: "语种覆盖", detail: "涵盖欧美主要语系、亚太主流语种及中东主要语言" },
@@ -175,7 +175,7 @@ const LOCALIZED_PLATFORM: Record<Locale, PlatformSectionData> = {
         overlaySubBadge: "Нейрорендеринг 60 FPS",
         highlights: [
           { label: "Рендеринг", detail: "Локальный рендеринг 4K при 60 FPS на устройстве" },
-          { label: "Голос", detail: "Клонирование корпоративного голоса на 29+ языках" },
+          { label: "Голос", detail: "Клонирование корпоративного голоса на 180+ языках" },
         ],
       },
       document: {
@@ -197,14 +197,14 @@ const LOCALIZED_PLATFORM: Record<Locale, PlatformSectionData> = {
       languages: {
         id: "languages",
         title: "Мультиязычный движок",
-        subtitle: "29+ мировых языков",
+        subtitle: "180+ мировых языков",
         description:
           "Легко общайтесь с международными клиентами и туристами. Платформа мгновенно распознает язык посетителя и переключает диалог на лету без ручного ввода.",
-        tags: ["Автоопределение языка", "29+ языков мира", "Нативные акценты", "Быстрый TTS"],
-        stat: "29+ Языков офлайн",
+        tags: ["Автоопределение языка", "180+ языков мира", "Нативные акценты", "Быстрый TTS"],
+        stat: "180+ Языков офлайн",
         linkUrl: "/products/ai-digital-human",
         linkText: "Подробнее о языковом движке",
-        overlayBadge: "🌐 29+ мировых языков + 7 индийских региональных",
+        overlayBadge: "🌐 180+ мировых языков + 7 индийских региональных",
         overlaySubBadge: "Нейросинтез речи",
         highlights: [
           { label: "Покрытие", detail: "Основные европейские, азиатские и ближневосточные языки" },
@@ -234,7 +234,7 @@ const LOCALIZED_PLATFORM: Record<Locale, PlatformSectionData> = {
         overlaySubBadge: "Renderizado neuronal a 60 FPS",
         highlights: [
           { label: "Renderizado", detail: "Renderizado 4K a 60 FPS en hardware local" },
-          { label: "Voz", detail: "Clonación de voz corporativa en más de 29 idiomas globales" },
+          { label: "Voz", detail: "Clonación de voz corporativa en más de 180 idiomas globales" },
         ],
       },
       document: {
@@ -256,14 +256,14 @@ const LOCALIZED_PLATFORM: Record<Locale, PlatformSectionData> = {
       languages: {
         id: "languages",
         title: "Motor Multilingüe",
-        subtitle: "Más de 29 Idiomas Globales",
+        subtitle: "Más de 180 Idiomas Globales",
         description:
           "Interactúe con clientes internacionales sin esfuerzo. La plataforma detecta automáticamente el idioma hablado y cambia el diálogo al instante sin necesidad de tocar la pantalla.",
-        tags: ["Detección Automática", "29+ Idiomas", "Acentos Nativos", "TTS de Baja Latencia"],
-        stat: "29+ Idiomas Offline",
+        tags: ["Detección Automática", "180+ Idiomas", "Acentos Nativos", "TTS de Baja Latencia"],
+        stat: "180+ Idiomas Offline",
         linkUrl: "/products/ai-digital-human",
         linkText: "Explorar Motor Multilingüe",
-        overlayBadge: "🌐 29+ Idiomas Globales + 7 Modelos Regionales de la India",
+        overlayBadge: "🌐 180+ Idiomas Globales + 7 Modelos Regionales de la India",
         overlaySubBadge: "Síntesis Neural de Voz",
         highlights: [
           { label: "Cobertura", detail: "Principales idiomas europeos, asiáticos y de Oriente Medio" },
@@ -293,7 +293,7 @@ const LOCALIZED_PLATFORM: Record<Locale, PlatformSectionData> = {
         overlaySubBadge: "Rendu neuronal 60 FPS",
         highlights: [
           { label: "Rendu", detail: "Rendu 4K à 60 FPS en direct sur matériel local" },
-          { label: "Voix", detail: "Clonage vocal sur mesure dans plus de 29 langues mondiales" },
+          { label: "Voix", detail: "Clonage vocal sur mesure dans plus de 180 langues mondiales" },
         ],
       },
       document: {
@@ -315,14 +315,14 @@ const LOCALIZED_PLATFORM: Record<Locale, PlatformSectionData> = {
       languages: {
         id: "languages",
         title: "Moteur Multilingue",
-        subtitle: "29+ Langues Mondiales",
+        subtitle: "180+ Langues Mondiales",
         description:
           "Accueillez visiteurs et clients internationaux en toute fluidité. La plateforme détecte automatiquement la langue parlée et adapte la conversation sans intervention tactile.",
-        tags: ["Détection Automatique", "29+ Langues Mondiales", "Accents Natifs", "TTS Ultra-Réactif"],
-        stat: "29+ Langues Hors Ligne",
+        tags: ["Détection Automatique", "180+ Langues Mondiales", "Accents Natifs", "TTS Ultra-Réactif"],
+        stat: "180+ Langues Hors Ligne",
         linkUrl: "/products/ai-digital-human",
         linkText: "Découvrir le Moteur Multilingue",
-        overlayBadge: "🌐 29+ Langues Mondiales + 7 Langues Régionales Indiennes",
+        overlayBadge: "🌐 180+ Langues Mondiales + 7 Langues Régionales Indiennes",
         overlaySubBadge: "Synthèse Vocale Neuronale",
         highlights: [
           { label: "Couverture", detail: "Principales langues européennes, asiatiques et moyen-orientales" },

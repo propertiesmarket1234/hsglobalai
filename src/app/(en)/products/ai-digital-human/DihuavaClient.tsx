@@ -107,11 +107,11 @@ const coreModules = [
   {
     id: "multilingual-voice",
     title: "Multilingual Engine & Voice Cloning",
-    subtitle: "29+ Global Languages & Brand Voice Matching",
+    subtitle: "180+ Global Languages & Brand Voice Matching",
     description:
-      "Full on-device speech recognition, voice synthesis, and translation across 29+ global languages, including regional accents and automatic per-persona voice cloning.",
+      "Full on-device speech recognition, voice synthesis, and translation across 180+ global languages, including regional accents and automatic per-persona voice cloning.",
     icon: Globe2,
-    badge: "29+ Global Languages",
+    badge: "180+ Global Languages",
     featureUrl: "/products/ai-digital-human/multilingual-support",
     featureCta: "Explore Multilingual & Voice Engine",
     highlights: [
@@ -165,8 +165,8 @@ const architecturalPillars = [
     icon: User,
   },
   {
-    title: "29+ Multilingual Speech Engine",
-    desc: "Real-time speech recognition & synthesis across 29+ global languages and 7 Indian regional languages with automatic detection.",
+    title: "180+ Multilingual Speech Engine",
+    desc: "Real-time speech recognition & synthesis across 180+ global languages and 7 Indian regional languages with automatic detection.",
     icon: Globe2,
   },
   {
@@ -242,7 +242,7 @@ const voiceCapabilities = [
     desc: "Optimized for natural customer service with audible warmth, realistic pauses, and fluid conversational cadence.",
   },
   {
-    name: "29+ Global Language Adaptation",
+    name: "180+ Global Language Adaptation",
     speed: "Localized Speech",
     desc: "Specialized neural models for international and regional accents with localized phrasing and numbering.",
   },
@@ -328,7 +328,7 @@ const productSpecs = [
   { label: "Network Connectivity Role", value: "Optional for daily interaction; utilized for initial setup, software updates, remote management, and optional mobile QR photo sharing" },
   { label: "Physical Display Outputs", value: "Interactive Touch Kiosks, 3D Hologram Boxes (55″–86″), Spatial Displays (32″–86″) via HDMI / DisplayPort" },
   { label: "Audio & Vision Peripherals", value: "Standard directional USB microphone arrays and HD / 4K optical webcams for face tracking" },
-  { label: "Multilingual Language Coverage", value: "29+ Global Languages plus 7 Indian Regional Languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, Gujarati) with on-device language detection" },
+  { label: "Multilingual Language Coverage", value: "180+ Global Languages plus 7 Indian Regional Languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, Gujarati) with on-device language detection" },
   { label: "Enterprise Knowledge Formats", value: "PDF, DOCX, CSV Product Catalogs, TXT, and Markdown ingested into local on-device RAG" },
 ];
 
@@ -347,7 +347,7 @@ const faqs = [
   },
   {
     q: "Which languages does DIHUAVA support for offline conversational interaction?",
-    a: "DIHUAVA supports real-time conversational interaction across 29+ global languages—including English, Mandarin, Spanish, French, German, Japanese, and Korean—as well as 7 Indian regional languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati). Spoken language detection executes on-device without external cloud translation APIs.",
+    a: "DIHUAVA supports real-time conversational interaction across 180+ global languages—including English, Mandarin, Spanish, French, German, Japanese, and Korean—as well as 7 Indian regional languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati). Spoken language detection executes on-device without external cloud translation APIs.",
   },
   {
     q: "How does DIHUAVA compare with cloud-based digital human platforms?",
@@ -436,7 +436,7 @@ const enterpriseUseCases = [
     challenge:
       "International travelers and tourists face unfamiliar transit layouts, tight connection schedules, and language barriers when seeking terminals, baggage claims, local transportation, or regional points of interest.",
     application:
-      "Positioned throughout airport terminals, transit concourses, and tourist information hubs, DIHUAVA delivers spoken and displayed directions across 29+ global languages, detecting and switching spoken languages automatically without requiring continuous cloud translation APIs.",
+      "Positioned throughout airport terminals, transit concourses, and tourist information hubs, DIHUAVA delivers spoken and displayed directions across 180+ global languages, detecting and switching spoken languages automatically without requiring continuous cloud translation APIs.",
     icon: Plane,
     href: "/industries/tourism",
     ctaText: "Explore Tourism & Transit Solutions",
@@ -448,7 +448,7 @@ const enterpriseUseCases = [
     challenge:
       "University campuses, school districts, and training academies handle high volumes of repetitive inquiries regarding course schedules, department offices, lab procedures, and campus navigation, stretching administrative staff.",
     application:
-      "Placed in student centers, libraries, and science foyers—or projected as life-size holographic teachers inside 3D hologram boxes—DIHUAVA assists students by answering curriculum and orientation questions, explaining lab guidelines via on-device RAG, and providing 29+ language practice 100% offline without exposing student data to public cloud servers.",
+      "Placed in student centers, libraries, and science foyers—or projected as life-size holographic teachers inside 3D hologram boxes—DIHUAVA assists students by answering curriculum and orientation questions, explaining lab guidelines via on-device RAG, and providing 180+ language practice 100% offline without exposing student data to public cloud servers.",
     icon: GraduationCap,
     href: "/industries/education",
     ctaText: "Explore Education & Campus Solutions",
@@ -549,7 +549,7 @@ export default function DihuavaClient() {
               <div className="mt-6 space-y-4 max-w-[60ch] text-[16px] leading-[1.7] text-[var(--lp-ink-2)] sm:text-[17px]">
                 <p>
                   {dPage.heroDescription ||
-                    "DIHUAVA is an offline digital human platform and on-device AI software system developed by HS Global AI. Operating 100% offline on-device by default—with optional network configurations for updates and centralized fleet management—it executes speech recognition, neural voice synthesis across 29+ global languages and 7 specialized Indian languages, and real-time 3D avatar lip-sync locally on venue hardware."}
+                    "DIHUAVA is an offline digital human platform and on-device AI software system developed by HS Global AI. Operating 100% offline on-device by default—with optional network configurations for updates and centralized fleet management—it executes speech recognition, neural voice synthesis across 180+ global languages and 7 specialized Indian languages, and real-time 3D avatar lip-sync locally on venue hardware."}
                 </p>
                 <p>
                   {dPage.heroSubDescription ||
@@ -584,7 +584,7 @@ export default function DihuavaClient() {
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--lp-line)] bg-[var(--lp-card)] px-3 py-1 text-xs font-medium text-[var(--lp-ink)] shadow-2xs">
                   <Globe2 className="h-3 w-3 text-[var(--lp-accent)]" />
-                  29+ Global Languages
+                  180+ Global Languages
                 </span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--lp-line)] bg-[var(--lp-card)] px-3 py-1 text-xs font-medium text-[var(--lp-ink)] shadow-2xs">
                   <Camera className="h-3 w-3 text-[var(--lp-ink)]" />
@@ -668,7 +668,7 @@ export default function DihuavaClient() {
         <div className="mx-auto max-w-4xl">
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 text-center">
             <div className="rounded-2xl border border-[var(--lp-line)] bg-[var(--lp-card)] p-5 shadow-2xs">
-              <p className="text-3xl font-extrabold text-[var(--lp-accent)]">29+</p>
+              <p className="text-3xl font-extrabold text-[var(--lp-accent)]">180+</p>
               <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-[var(--lp-muted)]">Global Languages</p>
             </div>
             <div className="rounded-2xl border border-[var(--lp-line)] bg-[var(--lp-card)] p-5 shadow-2xs">
@@ -950,7 +950,7 @@ export default function DihuavaClient() {
                   <h4 className="text-sm font-bold text-[var(--lp-ink)]">Touch &amp; Voice Dual Navigation</h4>
                 </div>
                 <p className="text-xs text-[var(--lp-ink-2)] leading-relaxed">
-                  Visitors can speak naturally or tap touchscreen menus to browse product catalogs, select from 29+ languages, and query local document knowledge bases.
+                  Visitors can speak naturally or tap touchscreen menus to browse product catalogs, select from 180+ languages, and query local document knowledge bases.
                 </p>
               </div>
 

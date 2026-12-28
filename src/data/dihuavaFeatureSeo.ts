@@ -81,12 +81,12 @@ export const DIHUAVA_FEATURE_SEO: Record<string, FeatureSeoConfig> = {
 
   "multilingual-support": {
     slug: "multilingual-support",
-    metaTitle: "Multilingual AI Avatar Software (29+ Languages) | DIHUAVA",
+    metaTitle: "Multilingual AI Avatar Software (180+ Languages) | DIHUAVA",
     metaDescription:
-      "Offline multilingual AI avatar software with automatic speech recognition and synthesis in 29+ global & 7 Indian languages—no cloud API fees. Book a demo.",
+      "Offline multilingual AI avatar software with automatic speech recognition and synthesis in 180+ global & 7 Indian languages—no cloud API fees. Book a demo.",
     softwareName: "DIHUAVA Multilingual AI Avatar & Speech Engine",
     featureList: [
-      "29+ Global Spoken Languages On-Device",
+      "180+ Global Spoken Languages On-Device",
       "7 Specialized Indian Regional Language Speech Models",
       "Real-Time Automatic Spoken Language Detection",
       "Per-Persona Neural Voice Clone Accent Preservation",

@@ -50,8 +50,8 @@ const fallbackImpacts = [
   },
   {
     title: "Multilingual Fluency",
-    description: "Engage visitors in 29+ global languages and regional dialects with automatic voice detection and lip sync.",
-    stat: "29+ Global Languages",
+    description: "Engage visitors in 180+ global languages and regional dialects with automatic voice detection and lip sync.",
+    stat: "180+ Global Languages",
   },
   {
     title: "Consistent Service Quality",

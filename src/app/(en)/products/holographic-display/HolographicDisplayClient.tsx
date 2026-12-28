@@ -112,7 +112,7 @@ const hologramApplications = [
   },
   {
     industry: "Museums, Heritage & Tourism",
-    desc: "Bring interactive docents, historical storytelling, and 29+ language visitor guidance to museums, airports, and cultural attractions.",
+    desc: "Bring interactive docents, historical storytelling, and 180+ language visitor guidance to museums, airports, and cultural attractions.",
     href: "/industries/tourism",
     cta: "Explore Tourism & Museum Solutions",
     icon: Plane,
@@ -163,7 +163,7 @@ const hologramFaqs = [
   },
   {
     q: "Does the AI Hologram Box support AI Digital Humans?",
-    a: "Yes. It is natively integrated with DIHUAVA AI Digital Human software, supporting life-size 1:1 digital avatars, 29+ global languages, custom voice cloning, and multimodal sensor interaction.",
+    a: "Yes. It is natively integrated with DIHUAVA AI Digital Human software, supporting life-size 1:1 digital avatars, 180+ global languages, custom voice cloning, and multimodal sensor interaction.",
   },
   {
     q: "How do I choose between 55-inch, 65-inch, 75-inch, and 86-inch AI Hologram Box sizes?",
@@ -279,7 +279,7 @@ export default function HolographicDisplayClient() {
 
               <p className="mt-5 text-[16px] leading-[1.65] text-[var(--lp-ink-2)] sm:text-[18px] max-w-2xl">
                 {hPage.heroDescription ||
-                  "Bring intelligent AI digital humans into physical environments through life-sized 1:1 scale 3D holographic showcases. Powered by on-premise industrial GPU hardware, directional audio, and 29+ global language speech recognition."}
+                  "Bring intelligent AI digital humans into physical environments through life-sized 1:1 scale 3D holographic showcases. Powered by on-premise industrial GPU hardware, directional audio, and 180+ global language speech recognition."}
               </p>
 
               {/* Size Selector Pills */}
@@ -409,7 +409,7 @@ export default function HolographicDisplayClient() {
                 >
                   DIHUAVA offline AI digital human platform
                 </Link>{" "}
-                locally—processing speech recognition across 29+ global languages, local document retrieval (RAG), custom voice synthesis, and real-time facial lip-sync without relying on continuous venue internet. For teams planning multi-site rollouts, explore our guide on{" "}
+                locally—processing speech recognition across 180+ global languages, local document retrieval (RAG), custom voice synthesis, and real-time facial lip-sync without relying on continuous venue internet. For teams planning multi-site rollouts, explore our guide on{" "}
                 <Link
                   href={lPath("/blog/ai-digital-human-fleet-management")}
                   className="text-[var(--lp-ink)] font-semibold underline decoration-[var(--lp-line)] underline-offset-4 hover:text-[var(--lp-accent)] transition-colors"

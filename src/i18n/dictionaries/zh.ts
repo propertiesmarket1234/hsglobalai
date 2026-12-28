@@ -117,7 +117,7 @@ export const zh: Dictionary = {
       metrics: {
         offlineTitle: "100%",
         offlineDesc: "离线 / 端侧 AI",
-        languagesTitle: "29+",
+        languagesTitle: "180+",
         languagesDesc: "全球语言",
         latencyTitle: "低延迟",
         latencyDesc: "端侧本地处理",
@@ -162,14 +162,14 @@ export const zh: Dictionary = {
           ]
         },
         language: {
-          title: "多语言支持 (29+ 种语言)",
-          subtitle: "29+ 种全球语言与 7 种印度语言",
-          description: "支持 29+ 种全球语言（包括 7 种专门的印度语言：印地语、泰米尔语、泰卢固语、卡纳达语、孟加拉语、马拉地语、古吉拉特语）的完全离线 ASR、翻译和神经语音合成，100% 在端侧运行。",
-          stat: "离线支持 29+ 种语言",
+          title: "多语言支持 (180+ 种语言)",
+          subtitle: "180+ 种全球语言与 7 种印度语言",
+          description: "支持 180+ 种全球语言（包括 7 种专门的印度语言：印地语、泰米尔语、泰卢固语、卡纳达语、孟加拉语、马拉地语、古吉拉特语）的完全离线 ASR、翻译和神经语音合成，100% 在端侧运行。",
+          stat: "离线支持 180+ 种语言",
           linkText: "了解更多关于多语言功能的信息 →",
-          tags: ["29+ 种全球语言", "7 种印度语言", "自动语言切换", "100% 离线 STT/TTS"],
+          tags: ["180+ 种全球语言", "7 种印度语言", "自动语言切换", "100% 离线 STT/TTS"],
           highlights: [
-            { label: "29+ 种全球语言", detail: "跨英语、西班牙语、中文、俄语、阿拉伯语等 24+ 种语言的原生离线语音处理。" },
+            { label: "180+ 种全球语言", detail: "跨英语、西班牙语、中文、俄语、阿拉伯语等 24+ 种语言的原生离线语音处理。" },
             { label: "7 种专门的印度语言", detail: "针对印地语、泰米尔语、泰卢固语、卡纳达语、孟加拉语、马拉地语和古吉拉特语打造的边缘模型。" },
             { label: "即时自动语言切换", detail: "即时检测来访者语言并动态调整语音合成。" },
           ]
@@ -224,18 +224,18 @@ export const zh: Dictionary = {
         badge: "博物馆与展览应用场景",
         titlePrefix: "会说话的 ",
         titleHighlight: "肖像与全息舱。",
-        description: "想象画廊墙上的画框或 3D 全息舱内的历史人物。当访客靠近时，历史人物开始开口说话。这不是预先录制的视频循环，而是真正的对话。全实时交互的数字人配合定制声音克隆，在博物馆开放的每一小时内提供 29+ 种语言的服务，无需工作人员或志愿者。",
+        description: "想象画廊墙上的画框或 3D 全息舱内的历史人物。当访客靠近时，历史人物开始开口说话。这不是预先录制的视频循环，而是真正的对话。全实时交互的数字人配合定制声音克隆，在博物馆开放的每一小时内提供 180+ 种语言的服务，无需工作人员或志愿者。",
         ctaPrimaryText: "打造您的展厅角色",
         ctaSecondaryText: "探索博物馆解决方案",
         capabilities: [
           "低延迟语音响应",
           "历史文档 RAG",
-          "29+ 种口语语言",
+          "180+ 种口语语言",
           "数字人与声音克隆 AI",
         ],
         metrics: [
           { label: "互动时间提升", value: "+65%" },
-          { label: "支持语言数量", value: "29+" },
+          { label: "支持语言数量", value: "180+" },
           { label: "运行在线率", value: "24/7" },
         ],
       },
@@ -288,7 +288,7 @@ export const zh: Dictionary = {
       avatarPresenter: "数字人演示者:",
       liveStreamBadge: "实时 AI 数字人流",
       autonomousStream: "自主神经视频流",
-      languagesEnabled: "已启用 29+ 种语言",
+      languagesEnabled: "已启用 180+ 种语言",
       avatarCapability: "数字人功能:",
       chatInterface: "对话界面",
       online: "在线",
@@ -319,7 +319,7 @@ export const zh: Dictionary = {
         capabilityTitle: "多语言低延迟语音",
         voiceProfileDesc: "澳音财富顾问女性语音（典雅且干练）",
         userPrompt: "语音延迟和语言覆盖率如何？",
-        botReply: "低延迟语音合成，支持 29+ 种口语语言以及针对每个角色的定制声音克隆。",
+        botReply: "低延迟语音合成，支持 180+ 种口语语言以及针对每个角色的定制声音克隆。",
       },
     },
     featuredProducts: {
@@ -444,7 +444,7 @@ export const zh: Dictionary = {
         },
         {
           capability: "全球口语支持",
-          dihuava: "29+ 种全球语言 (100% 端侧运行)",
+          dihuava: "180+ 种全球语言 (100% 端侧运行)",
           cloudApis: "因供应商而异，依赖云端",
           enterprisePlatforms: "因供应商而异 (云端订阅)",
           gpuBlueprints: "取决于配置的 NIM 模块",
@@ -600,7 +600,7 @@ export const zh: Dictionary = {
         {
           category: "功能与特性",
           question: "支持多少种语言和方言？",
-          answer: "HS Global AI 支持 29+ 种全球语言，包括 7 种专门的印度语言（印地语、泰米尔语、泰卢固语、卡纳达语、孟加拉语、马拉地语和古吉拉特语），支持定制声音克隆以及区域方言自适应，具备自动语言检测功能。",
+          answer: "HS Global AI 支持 180+ 种全球语言，包括 7 种专门的印度语言（印地语、泰米尔语、泰卢固语、卡纳达语、孟加拉语、马拉地语和古吉拉特语），支持定制声音克隆以及区域方言自适应，具备自动语言检测功能。",
         },
         {
           category: "功能与特性",
@@ -647,7 +647,7 @@ export const zh: Dictionary = {
     heroDescription: "探索 HS Global AI 产品：DIHUAVA AI 数字人平台、3D 全息显示盒与裸眼 3D 空间显示屏，专为 100% 离线企业部署打造。",
     heroSubDescription: "DIHUAVA 提供 AI 数字人软件层，为 HS Global AI 的全息与空间显示体验提供动力。",
     pills: {
-      languages: "29+ 种全球语言",
+      languages: "180+ 种全球语言",
       avatars: "数字人形象定制与声音克隆",
       offline: "100% 离线 AI 引擎",
       holographics: "3D 全息技术",
@@ -681,12 +681,12 @@ export const zh: Dictionary = {
     heroTitle: "AI 数字人 ",
     heroTitleHighlight: "核心软件层。",
     heroDescription: "DIHUAVA 是我们的自主研发 AI 数字人软件平台。它为交互终端、全息舱和空间显示屏提供实时数字人支持，具备 100% 离线端侧执行能力。",
-    heroSubDescription: "默认物理隔离，支持 29+ 种全球语言、文档 RAG 和自定义零样本声音克隆。",
+    heroSubDescription: "默认物理隔离，支持 180+ 种全球语言、文档 RAG 和自定义零样本声音克隆。",
     heroCtaPrimary: "预约实时演示",
     heroCtaSecondary: "下载平台技术规格 (PDF)",
     metadata: {
       title: "AI 数字人软件平台 | DIHUAVA",
-      description: "DIHUAVA 是 HS Global AI 推出的企业级 AI 数字人软件平台，具备 100% 端侧离线处理、29+ 种全球语言和文档智能 RAG 引擎。",
+      description: "DIHUAVA 是 HS Global AI 推出的企业级 AI 数字人软件平台，具备 100% 端侧离线处理、180+ 种全球语言和文档智能 RAG 引擎。",
     },
     modulesTitle: "平台核心子系统",
     modulesSubtitle: "7 大集成模块，驱动自主对话数字人与交互式终端。",
@@ -695,7 +695,7 @@ export const zh: Dictionary = {
     howItWorksTitle: "DIHUAVA 运行机制",
     howItWorksSubtitle: "从本地数据输入到交互式硬件驱动，仅需 4 个无缝步骤。",
     voiceTitle: "神经网络语音合成引擎",
-    voiceSubtitle: "29+ 种全球语言、区域口音与零样本品牌声音克隆。",
+    voiceSubtitle: "180+ 种全球语言、区域口音与零样本品牌声音克隆。",
     personaTitle: "预置垂直领域数字人角色",
     personaSubtitle: "适用于零售、医疗、金融和企业环境的零代码即插即用角色包。",
     customPersonaTitle: "定制 AI 角色蓝图",
@@ -744,11 +744,11 @@ export const zh: Dictionary = {
       {
         id: "multilingual-voice",
         title: "多语言引擎与声音克隆",
-        subtitle: "29+ 全球语言与品牌声音匹配",
-        description: "100% 本地语音识别、语音合成与翻译，覆盖 29+ 全球语言，包含区域口音与角色声音克隆。",
-        badge: "29+ 全球语言",
+        subtitle: "180+ 全球语言与品牌声音匹配",
+        description: "100% 本地语音识别、语音合成与翻译，覆盖 180+ 全球语言，包含区域口音与角色声音克隆。",
+        badge: "180+ 全球语言",
         featureUrl: "/products/ai-digital-human/multilingual-support",
-        highlights: ["100% 本地语音识别与 TTS", "实时 29+ 全球语言引擎", "自动角色声音克隆", "本地化货币与数字朗读"],
+        highlights: ["100% 本地语音识别与 TTS", "实时 180+ 全球语言引擎", "自动角色声音克隆", "本地化货币与数字朗读"],
       },
       {
         id: "brain-clone",
@@ -777,7 +777,7 @@ export const zh: Dictionary = {
     archPillars: [
       { title: "AI 引擎子系统", desc: "端侧对话 LLM、自动语音识别 (ASR)、机器翻译与语义推理 100% 在本地运行。" },
       { title: "数字人渲染器", desc: "3D 面部网格渲染、实时唇形同步、微表情、姿态控制与角色身份管理。" },
-      { title: "29+ 多语言语音引擎", desc: "覆盖 29+ 全球语言与 7+ 印地语种的实时语音识别与合成，支持即时无缝切换。" },
+      { title: "180+ 多语言语音引擎", desc: "覆盖 180+ 全球语言与 7+ 印地语种的实时语音识别与合成，支持即时无缝切换。" },
       { title: "知识库与目录 RAG 引擎", desc: "物理隔离本地向量索引器，具备交叉编码器重排序、多列 CSV 目录导入与词汇自动生成。" },
       { title: "低延迟边缘流水线", desc: "高速本地流式架构，提供低延迟的端到端对话响应，确保对话自然流畅。" },
       { title: "计算机视觉与面部追踪", desc: "高清广角摄像头面部追踪、视线方向感知、访客姿态追踪与人员存在感应。" },
@@ -793,7 +793,7 @@ export const zh: Dictionary = {
     voiceCapabilities: [
       { name: "表现力神经网络语音引擎", speed: "表现力合成", desc: "针对自然语音优化，具备笑声、亲和力与流畅对话节奏等表情化音效。" },
       { name: "区域口音与方言适配", speed: "本地化口音", desc: "针对全球与区域口音的专用神经网络模型，支持本地化货币、数字读法与语调节奏。" },
-      { name: "29+ 全球语言引擎", speed: "29+ 全球语言", desc: "涵盖英语、中文、印地语、西班牙语、阿拉伯语、法语、德语、日语、韩语、俄语及全球主要国际语言。" },
+      { name: "180+ 全球语言引擎", speed: "180+ 全球语言", desc: "涵盖英语、中文、印地语、西班牙语、阿拉伯语、法语、德语、日语、韩语、俄语及全球主要国际语言。" },
     ],
     personaProfiles: [
       { title: "零售销售大使", desc: "主动产品推荐、交叉销售、促销播报以及虚拟试穿辅助。", icon: "retail" },
@@ -811,14 +811,14 @@ export const zh: Dictionary = {
       { feature: "AI 计算处理", dihuava: "本地 / 端侧运行", cloud: "云端架构" },
       { feature: "网络连接依赖", dihuava: "专为离线运行设计", cloud: "通常需要持续网络连接" },
       { feature: "语音数据处理", dihuava: "本地芯片处理", cloud: "使用远程服务器处理" },
-      { feature: "语言支持", dihuava: "29+ 本地语言支持", cloud: "取决于云端服务商" },
+      { feature: "语言支持", dihuava: "180+ 本地语言支持", cloud: "取决于云端服务商" },
       { feature: "与数字人合影", dihuava: "本地实时图像合成", cloud: "依赖云端渲染流水线" },
       { feature: "实时卡通角色", dihuava: "摄像头实时面部追踪", cloud: "取决于具体实现" },
       { feature: "数据安全架构", dihuava: "边缘 / 物理隔离部署", cloud: "云端基础设施" },
     ],
     productSpecs: [
       { label: "核心 AI 架构", value: "完全本地端侧语音与对话平台" },
-      { label: "支持语言", value: "29+ 全球语言" },
+      { label: "支持语言", value: "180+ 全球语言" },
       { label: "语音与声音引擎", value: "语音识别、语音合成与声音克隆" },
       { label: "文档知识库 RAG", value: "PDF, TXT, CSV & Markdown" },
       { label: "产品目录系统", value: "商品推荐与屏幕同步讲解" },
@@ -831,7 +831,7 @@ export const zh: Dictionary = {
       },
       {
         q: "端侧支持多少种语言？",
-        a: "支持 29+ 种全球语言完全本地运行，包括英语、中文、印地语、西班牙语、阿拉伯语、法语、德语、日语、韩语、俄语等主要国际语言。",
+        a: "支持 180+ 种全球语言完全本地运行，包括英语、中文、印地语、西班牙语、阿拉伯语、法语、德语、日语、韩语、俄语等主要国际语言。",
       },
       {
         q: "访客的语音或对话数据会被传输到云端吗？",
@@ -886,9 +886,9 @@ export const zh: Dictionary = {
     "multilingual-support": {
       badge: "功能深度解析",
       title: "多语言引擎与语音合成",
-      subtitle: "原生支持 29+ 全球语言，自动语种识别与无缝切换",
-      description: "完全基于端侧的语音识别、神经网络语音合成与翻译，覆盖 29+ 全球语言。无需云端 API 延迟或持续的云端 API 调用费用，即可提供多语言对话。",
-      overviewHeading: "29+ 全球语言与端侧翻译流程",
+      subtitle: "原生支持 180+ 全球语言，自动语种识别与无缝切换",
+      description: "完全基于端侧的语音识别、神经网络语音合成与翻译，覆盖 180+ 全球语言。无需云端 API 延迟或持续的云端 API 调用费用，即可提供多语言对话。",
+      overviewHeading: "180+ 全球语言与端侧翻译流程",
       nextFeatureName: "Persona 角色管理与品牌安全",
     },
     "persona-management": {
@@ -1028,7 +1028,7 @@ export const zh: Dictionary = {
     heroTitle: "3D全息显示柜 ",
     heroTitleHighlight: "(Hologram Box)",
     heroSubtitle: "全息玻璃柜中的交互式3D AI数字人",
-    heroDescription: "通过3D全息显示屏将智能AI数字人引入物理空间，支持29+种全球语言、实时语音识别与自定义声音克隆。",
+    heroDescription: "通过3D全息显示屏将智能AI数字人引入物理空间，支持180+种全球语言、实时语音识别与自定义声音克隆。",
     ctaPrimary: "预约演示",
     ctaSecondary: "下载技术白皮书 (PDF)",
     featuresTitle: "光学玻璃与AI功能",
@@ -1181,7 +1181,7 @@ export const zh: Dictionary = {
     intelBullets: [
       "• AI 数字人阿凡达",
       "• 端侧语音识别与本地 RAG",
-      "• 29+ 全球多语言支持",
+      "• 180+ 全球多语言支持",
       "• 100% 离线 GPU 计算",
     ],
     techOverviewBadge: "技术概览",
@@ -1394,7 +1394,7 @@ export const zh: Dictionary = {
         },
         {
                 "title": "多语言语音 AI 与声音克隆",
-                "description": "通过实时神经语音合成与声音克隆，以 29+ 种语言与全球客户交流。"
+                "description": "通过实时神经语音合成与声音克隆，以 180+ 种语言与全球客户交流。"
         },
         {
                 "title": "交互式体验解决方案",
@@ -1435,7 +1435,7 @@ export const zh: Dictionary = {
         {
                 "number": "03",
                 "title": "多语言智能与声音克隆",
-                "description": "自然 AI 互动，旨在支持跨 29+ 种语言、声音克隆和区域方言的全球客户。"
+                "description": "自然 AI 互动，旨在支持跨 180+ 种语言、声音克隆和区域方言的全球客户。"
         },
         {
                 "number": "04",
@@ -1564,20 +1564,20 @@ export const zh: Dictionary = {
       "subtitle": "了解为什么众多领先企业信任 HS Global AI 部署离线3D数字人。",
       "secureOnDeviceTitle": "安全端侧 AI",
       "secureOnDeviceDesc": "100%本地计算，零云端数据传输。",
-      "multilingualTitle": "29+ 全球语言",
-      "multilingualDesc": "支持29+种全球语言的实时语音识别与合成。"
+      "multilingualTitle": "180+ 全球语言",
+      "multilingualDesc": "支持180+种全球语言的实时语音识别与合成。"
   },
   globalLanguagesSection: {
-    "badge": "29+ 种全球语言与神经语音引擎",
+    "badge": "180+ 种全球语言与神经语音引擎",
     "titlePrefix": "用 ",
-    "titleHighlight": "29+ 种全球语言自然交流",
+    "titleHighlight": "180+ 种全球语言自然交流",
     "description": "每个 HS Global AI 产品——从数字人到全息胶囊以及空间屏——都配备了实时多语言语音识别、声音克隆和即时语言切换功能。",
     "metricGlobalLanguages": "全球语言",
     "metricIndianLanguages": "印度语言",
     "metricRegionalAccents": "地方口音",
     "metricOnDeviceOffline": "端侧与离线运行",
     "supportedLanguagesHeading": "支持的语言和区域方言",
-    "supportedLanguagesBadge": "预装 29+ 种语言",
+    "supportedLanguagesBadge": "预装 180+ 种语言",
     "features": [
         {
             "title": "即时自动语言识别",
@@ -1585,7 +1585,7 @@ export const zh: Dictionary = {
         },
         {
             "title": "100% 端侧与离线 STT / TTS",
-            "description": "所有 29+ 种全球语音识别与合成模型均在边缘硬件上本地运行，零互联网依赖。"
+            "description": "所有 180+ 种全球语音识别与合成模型均在边缘硬件上本地运行，零互联网依赖。"
         },
         {
             "title": "单角色声音克隆",
@@ -1625,8 +1625,8 @@ export const zh: Dictionary = {
         },
         {
             "title": "多语言沟通",
-            "description": "通过自动语言检测和声音克隆，以 29+ 种全球语言吸引访客。",
-            "stat": "29+ 种全球语言"
+            "description": "通过自动语言检测和声音克隆，以 180+ 种全球语言吸引访客。",
+            "stat": "180+ 种全球语言"
         },
         {
             "title": "提升品牌形象",

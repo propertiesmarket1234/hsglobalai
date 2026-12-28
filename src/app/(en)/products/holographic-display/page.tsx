@@ -104,7 +104,7 @@ const faqJsonLd = {
       "name": "Does the AI Hologram Box support AI Digital Humans?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. It is natively integrated with DIHUAVA AI Digital Human software, supporting life-size 1:1 digital avatars, 29+ global languages, custom voice cloning, and multimodal sensor interaction."
+        "text": "Yes. It is natively integrated with DIHUAVA AI Digital Human software, supporting life-size 1:1 digital avatars, 180+ global languages, custom voice cloning, and multimodal sensor interaction."
       }
     },
     {

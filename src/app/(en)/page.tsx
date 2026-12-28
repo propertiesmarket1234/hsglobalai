@@ -48,7 +48,7 @@ const dihuavaSoftwareSchema = {
     "https://www.g2.com/products/dihuava/reviews"
   ],
   description:
-    "DIHUAVA is a proprietary AI Digital Human software platform running 100% offline on-device by default, featuring real-time talking avatars, multilingual speech synthesis across 29+ global languages and 7 Indian regional languages, and local document intelligence RAG.",
+    "DIHUAVA is a proprietary AI Digital Human software platform running 100% offline on-device by default, featuring real-time talking avatars, multilingual speech synthesis across 180+ global languages and 7 Indian regional languages, and local document intelligence RAG.",
   publisher: {
     "@type": "Organization",
     "@id": "https://www.hsglobalai.com/#organization",
@@ -57,7 +57,7 @@ const dihuavaSoftwareSchema = {
     "100% Offline On-Device Processing by Default",
     "Real-Time Lip-Sync & Conversational Avatars",
     "On-Device Document Intelligence RAG Engine",
-    "Multilingual Speech Recognition & Synthesis across 29+ Global Languages",
+    "Multilingual Speech Recognition & Synthesis across 180+ Global Languages",
     "7 Specialized Indian Regional Language Models",
     "CSV-Driven AI Product Catalogue & Interactive Cards",
     "Selfie With Avatar Photo Experience & QR Sharing",

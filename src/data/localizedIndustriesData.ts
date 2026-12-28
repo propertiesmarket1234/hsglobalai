@@ -38,7 +38,7 @@ export const localizedUI: Record<string, LocalizedUIStrings> = {
     coreAiArch: "Core AI Architecture",
     coreAiArchValue: "100% Offline GPU Inference & Local Document Intelligence RAG",
     statusReady: "STATUS: READY TO DEPLOY",
-    languages29: "29+ LANGUAGES",
+    languages29: "180+ LANGUAGES",
     tailoredCapabilitiesBadge: "Tailored Capabilities",
     tailoredCapabilitiesTitle: "Engineered specifically for {title}.",
     tailoredCapabilitiesDesc: "Our digital human platform integrates with existing enterprise systems to automate operations while preserving data privacy.",
@@ -64,7 +64,7 @@ export const localizedUI: Record<string, LocalizedUIStrings> = {
     coreAiArch: "核心 AI 架构",
     coreAiArchValue: "100% 离线 GPU 推理及本地文档智能 RAG",
     statusReady: "状态：随时可部署",
-    languages29: "29+ 语言支持",
+    languages29: "180+ 语言支持",
     tailoredCapabilitiesBadge: "定制化核心功能",
     tailoredCapabilitiesTitle: "专为 {title} 量身打造。",
     tailoredCapabilitiesDesc: "我们的数字人平台无缝集成企业现有系统，在保护数据隐私的同时实现自动化高效运营。",
@@ -90,7 +90,7 @@ export const localizedUI: Record<string, LocalizedUIStrings> = {
     coreAiArch: "Архитектура ИИ",
     coreAiArchValue: "100% автономный GPU-инференс и локальный RAG",
     statusReady: "СТАТУС: ГОТОВО К РАЗВЕРТЫВАНИЮ",
-    languages29: "29+ ЯЗЫКОВ",
+    languages29: "180+ ЯЗЫКОВ",
     tailoredCapabilitiesBadge: "Специализированные возможности",
     tailoredCapabilitiesTitle: "Разработано специально для {title}.",
     tailoredCapabilitiesDesc: "Наша платформа цифровых аватаров интегрируется с инфраструктурой предприятия, обеспечивая приватность данных.",
@@ -116,7 +116,7 @@ export const localizedUI: Record<string, LocalizedUIStrings> = {
     coreAiArch: "Arquitectura IA",
     coreAiArchValue: "Inferencia GPU 100% offline y RAG de documentos local",
     statusReady: "ESTADO: LISTO PARA DESPLEGAR",
-    languages29: "29+ IDIOMAS",
+    languages29: "180+ IDIOMAS",
     tailoredCapabilitiesBadge: "Capacidades adaptadas",
     tailoredCapabilitiesTitle: "Diseñado específicamente para {title}.",
     tailoredCapabilitiesDesc: "Nuestra plataforma de humanos digitales se integra con los sistemas empresariales garantizando la privacidad de los datos.",
@@ -142,7 +142,7 @@ export const localizedUI: Record<string, LocalizedUIStrings> = {
     coreAiArch: "Architecture IA",
     coreAiArchValue: "Inférence GPU 100% hors ligne & RAG documentaire local",
     statusReady: "STATUT : PRÊT À DÉPLOYER",
-    languages29: "29+ LANGUES",
+    languages29: "180+ LANGUES",
     tailoredCapabilitiesBadge: "Fonctionnalités sur mesure",
     tailoredCapabilitiesTitle: "Conçu spécifiquement pour {title}.",
     tailoredCapabilitiesDesc: "Notre plateforme d'humains virtuels s'intègre aux systèmes d'entreprise existants tout en préservant la confidentialité des données.",
@@ -175,7 +175,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         { label: "本地设备计算处理", value: "100%" },
         { label: "网点客户互动提升", value: "3.2倍" },
         { label: "排队等候时间缩短", value: "40%" },
-        { label: "支持全球语言", value: "29+" },
+        { label: "支持全球语言", value: "180+" },
       ],
       capabilities: [
         {
@@ -193,7 +193,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         {
           title: "多语言金融理财顾问",
           description:
-            "支持 29+ 种全球语言及方言的实时自动识别与自然语音交互，具备专业金融语调。",
+            "支持 180+ 种全球语言及方言的实时自动识别与自然语音交互，具备专业金融语调。",
           icon: "globe",
         },
         {
@@ -237,8 +237,8 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         {
           title: "多语言外币与跨境服务",
           category: "全球化服务",
-          description: "以 29+ 种全球语言为国际客户及外籍人士提供本地化的金融术语解答与服务。",
-          highlight: "本地运行 29+ 语言",
+          description: "以 180+ 种全球语言为国际客户及外籍人士提供本地化的金融术语解答与服务。",
+          highlight: "本地运行 180+ 语言",
         },
       ],
       techSpecs: [
@@ -259,7 +259,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
       description:
         "通过全息品牌形象大使、智能产品讲解员、Virtual Try-On 试衣镜及互动营销大屏吸引顾客，显著提升店内客流与结账转化率。",
       heroOverview:
-        "将传统橱窗和奢侈品展厅升级为互动式 3D 购物体验。全息数字人形象大使亲切迎宾，展示名表、珠宝、服装及电子产品，用 29+ 种语言解答规格，并提供实时虚拟试衣体验。",
+        "将传统橱窗和奢侈品展厅升级为互动式 3D 购物体验。全息数字人形象大使亲切迎宾，展示名表、珠宝、服装及电子产品，用 180+ 种语言解答规格，并提供实时虚拟试衣体验。",
       metrics: [
         { label: "销售转化率提升", value: "2.8倍" },
         { label: "顾客驻足时间增加", value: "+65%" },
@@ -316,8 +316,8 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         {
           title: "商场多语言导览服务",
           category: "商场导览",
-          description: "使用 29+ 种全球语言接待国际游客，提供商铺地图与导览帮助。",
-          highlight: "支持 29+ 语言",
+          description: "使用 180+ 种全球语言接待国际游客，提供商铺地图与导览帮助。",
+          highlight: "支持 180+ 语言",
         },
         {
           title: "品牌数字人合影拍照终端",
@@ -369,7 +369,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         },
         {
           title: "多语言企业通讯录查阅",
-          description: "使用 29+ 种全球语言协助全球分公司访客快速对接各部门负责人。",
+          description: "使用 180+ 种全球语言协助全球分公司访客快速对接各部门负责人。",
           icon: "globe",
         },
       ],
@@ -407,8 +407,8 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         {
           title: "多语言企业通讯录查询",
           category: "全球通讯录",
-          description: "用 29+ 种语言协助海外来访客户与跨国团队高效对接。",
-          highlight: "支持 29+ 全球语言",
+          description: "用 180+ 种语言协助海外来访客户与跨国团队高效对接。",
+          highlight: "支持 180+ 全球语言",
         },
       ],
       techSpecs: [
@@ -432,7 +432,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         "在医院大厅、诊所及医疗中心为患者和家属提供富有同理心的数字人助手。提供即时医院导航、预检分诊辅助、预约查询及多语言就医说明。基于 DIHUAVA 平台，所有交互默认 100% 离线运行，严防健康数据泄露。",
       metrics: [
         { label: "患者隐私保护", value: "100%" },
-        { label: "支持全球语言", value: "29+" },
+        { label: "支持全球语言", value: "180+" },
         { label: "特色方言支持", value: "7种" },
         { label: "系统可用性", value: "24/7" },
       ],
@@ -498,8 +498,8 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         {
           title: "多语言就医无障碍沟通",
           category: "无障碍医疗",
-          description: "流畅使用 29+ 种全球语言及方言与多元化患者群体沟通。",
-          highlight: "支持 29+ 语言",
+          description: "流畅使用 180+ 种全球语言及方言与多元化患者群体沟通。",
+          highlight: "支持 180+ 语言",
         },
         {
           title: "医护前台减负助手",
@@ -511,7 +511,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
       techSpecs: [
         { label: "数据安全与隐私保护", value: "100% 本地离线推理（支持 HIPAA / GDPR 隐私原则）" },
         { label: "系统架构说明", value: "默认 100% 离线运行，可选云端管理模块" },
-        { label: "语言支持范围", value: "29+ 全球语言及多地区方言" },
+        { label: "语言支持范围", value: "180+ 全球语言及多地区方言" },
         { label: "硬件终端形态", value: "1:1 比例 3D 全息舱或 6 cm 超薄 Spatial Display" },
         { label: "业务边界声明", value: "仅提供导诊及行政信息指引，不提供医疗诊断与临床决策" },
       ],
@@ -527,10 +527,10 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
       description:
         "通过 3D 全息导游、多语言咨询终端、展品讲解数字人及互动博物馆讲解员打造令人难忘的参观体验。",
       heroOverview:
-        "在博物馆、遗迹景区、展览馆及世博展厅部署 3D 全息导游。数字人支持 29+ 种语言，借助本地 RAG 讲述历史典故，让文化遗产焕发活力。",
+        "在博物馆、遗迹景区、展览馆及世博展厅部署 3D 全息导游。数字人支持 180+ 种语言，借助本地 RAG 讲述历史典故，让文化遗产焕发活力。",
       metrics: [
         { label: "游客互动体验提升 (目标基准)", value: "4倍" },
-        { label: "支持全球语言", value: "29+" },
+        { label: "支持全球语言", value: "180+" },
         { label: "展览满意度 (目标基准)", value: "95%" },
         { label: "运行服务时间", value: "24/7" },
       ],
@@ -573,7 +573,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
           title: "国际展会国家馆导览员",
           category: "会展服务",
           description: "以多语言接待全球参展嘉宾，详细讲解展馆亮点与科技成果。",
-          highlight: "支持 29+ 语言",
+          highlight: "支持 180+ 语言",
         },
         {
           title: "城市游客中心 24H 咨询终端",
@@ -596,7 +596,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
       ],
       techSpecs: [
         { label: "光学透视技术", value: "高透光率立体全息成像玻璃" },
-        { label: "语音合成引擎", value: "29+ 全球语言合成与口音自适应" },
+        { label: "语音合成引擎", value: "180+ 全球语言合成与口音自适应" },
         { label: "数字人动画管线", value: "立体 3D 渲染与实时口型同步" },
         { label: "环境适应能力", value: "抗强光、防高噪音工业级硬件" },
       ],
@@ -617,7 +617,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         { label: "学生课堂专注度提升 (目标基准)", value: "3.5倍" },
         { label: "教学反馈满意度 (目标基准)", value: "92%" },
         { label: "学习辅导可用时间", value: "24/7" },
-        { label: "支持语言种类", value: "29+" },
+        { label: "支持语言种类", value: "180+" },
       ],
       capabilities: [
         {
@@ -627,7 +627,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         },
         {
           title: "多语言外语口语对练",
-          description: "提供 29+ 种语言的无尽口语对话练习，配备自然发音纠正。",
+          description: "提供 180+ 种语言的无尽口语对话练习，配备自然发音纠正。",
           icon: "speech",
         },
         {
@@ -663,8 +663,8 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         {
           title: "多语言外语口语练习伙伴",
           category: "语言教学",
-          description: "提供 29+ 语言的实时对话练习，即时反馈发音与语法纠正。",
-          highlight: "支持 29+ 语言口语对练",
+          description: "提供 180+ 语言的实时对话练习，即时反馈发音与语法纠正。",
+          highlight: "支持 180+ 语言口语对练",
         },
         {
           title: "企业培训技能实操终端",
@@ -704,7 +704,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         { label: "Локальная обработка", value: "100%" },
         { label: "Рост вовлеченности", value: "3.2x" },
         { label: "Сокращение очередей", value: "40%" },
-        { label: "Поддержка языков", value: "29+" },
+        { label: "Поддержка языков", value: "180+" },
       ],
       capabilities: [
         {
@@ -719,7 +719,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         },
         {
           title: "Многоязычные финансовые консультации",
-          description: "Распознавание и поддержка 29+ языков в реальном времени с естественнои интонацией.",
+          description: "Распознавание и поддержка 180+ языков в реальном времени с естественнои интонацией.",
           icon: "globe",
         },
         {
@@ -762,8 +762,8 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         {
           title: "Многоязычный банковский ассистент",
           category: "Международный сервис",
-          description: "Обслуживание иностранных клиентов на 29+ языках с локальной терминологией.",
-          highlight: "29+ языков локально",
+          description: "Обслуживание иностранных клиентов на 180+ языках с локальной терминологией.",
+          highlight: "180+ языков локально",
         },
       ],
       techSpecs: [
@@ -784,7 +784,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
       description:
         "Привлекайте покупателей голографическими амбассадорами бренда, виртуальной примеркой Virtual Try-On и интерактивными дисплеями.",
       heroOverview:
-        "Превратите витрины и торговые залы в интерактивное 3D-пространство. Голографические аватары демонстрируют товары, отвечают на вопросы на 29+ языках и поддерживают примерку.",
+        "Превратите витрины и торговые залы в интерактивное 3D-пространство. Голографические аватары демонстрируют товары, отвечают на вопросы на 180+ языках и поддерживают примерку.",
       metrics: [
         { label: "Рост конверсии продаж", value: "2.8x" },
         { label: "Увеличение времени контакта", value: "+65%" },
@@ -841,8 +841,8 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         {
           title: "Навигация в торговом центре",
           category: "Консьерж ТРЦ",
-          description: "Помощь туристам на 29+ языках с картой магазинов и схемой проезда.",
-          highlight: "29+ языков",
+          description: "Помощь туристам на 180+ языках с картой магазинов и схемой проезда.",
+          highlight: "180+ языков",
         },
         {
           title: "Фотозоны с аватаром бренда",
@@ -894,7 +894,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         },
         {
           title: "Многоязычный справочник",
-          description: "Соединение иностранных гостей с руководителями отделов на 29+ языках.",
+          description: "Соединение иностранных гостей с руководителями отделов на 180+ языках.",
           icon: "globe",
         },
       ],
@@ -932,8 +932,8 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         {
           title: "Международный корпоративный справочник",
           category: "Глобальный справочник",
-          description: "Помощь зарубежным коллегам в поиске контактов на 29+ языках.",
-          highlight: "Поддержка 29+ языков",
+          description: "Помощь зарубежным коллегам в поиске контактов на 180+ языках.",
+          highlight: "Поддержка 180+ языков",
         },
       ],
       techSpecs: [
@@ -957,7 +957,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         "Помогайте пациентам и посетителям в медицинских центрах. Мгновенная навигация, помощь в маршрутизации и многоязычные инструкции. Работает 100% оффлайн по умолчанию.",
       metrics: [
         { label: "Приватность данных", value: "100%" },
-        { label: "Мировые языки", value: "29+" },
+        { label: "Мировые языки", value: "180+" },
         { label: "Специальные языки", value: "7" },
         { label: "Доступность", value: "24/7" },
       ],
@@ -1023,8 +1023,8 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         {
           title: "Многоязычное общение с пациентами",
           category: "Международный сервис",
-          description: "Свободное общение на 29+ языках с иностранными пациентами.",
-          highlight: "29+ языков",
+          description: "Свободное общение на 180+ языках с иностранными пациентами.",
+          highlight: "180+ языков",
         },
         {
           title: "Снижение нагрузки на медперсонал",
@@ -1036,7 +1036,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
       techSpecs: [
         { label: "Защита данных", value: "100% Локальный ИИ (Поддержка принципов приватности HIPAA и GDPR)" },
         { label: "Архитектура", value: "100% Автономная работа по умолчанию" },
-        { label: "Языки", value: "29+ Мировых языков" },
+        { label: "Языки", value: "180+ Мировых языков" },
         { label: "Форм-фактор", value: "3D-Голографический куб или тонкая стойка 6 см" },
         { label: "Ограничения", value: "Только справочные функции; не ставит диагнозов и не лечит" },
       ],
@@ -1052,10 +1052,10 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
       description:
         "Запоминающиеся экскурсии с 3D-голографическими гидами, экспозиционными гидами и интерактивными стендами.",
       heroOverview:
-        "Удивляйте посетителей музеев и выставок 3D-голографическими гидами. Аватары говорят на 29+ языках и рассказывают историю экспонатов.",
+        "Удивляйте посетителей музеев и выставок 3D-голографическими гидами. Аватары говорят на 180+ языках и рассказывают историю экспонатов.",
       metrics: [
         { label: "Рост вовлеченности (Целевой показатель)", value: "4x" },
-        { label: "Поддержка языков", value: "29+" },
+        { label: "Поддержка языков", value: "180+" },
         { label: "Удовлетворенность (Целевой показатель)", value: "95%" },
         { label: "Часы работы", value: "24/7" },
       ],
@@ -1098,7 +1098,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
           title: "Гид стенда на международных выставках",
           category: "Выставки",
           description: "Встреча гостей экспозиций и презентация достижений на разных языках.",
-          highlight: "29+ языков",
+          highlight: "180+ языков",
         },
         {
           title: "Информационный туристический киоск",
@@ -1121,7 +1121,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
       ],
       techSpecs: [
         { label: "Оптические технологии", value: "3D-Голографическое стекло с высокой прозрачностью" },
-        { label: "Речевой движок", value: "Синтез речи на 29+ языках с интонациями" },
+        { label: "Речевой движок", value: "Синтез речи на 180+ языках с интонациями" },
         { label: "Анимация", value: "Объемный рендеринг 3D-аватара и синхронизация губ" },
         { label: "Устойчивость", value: "Оборудование защищено от внешнего освещения и шума" },
       ],
@@ -1142,7 +1142,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         { label: "Рост вовлеченности", value: "3.5x" },
         { label: "Положительные отзывы", value: "92%" },
         { label: "Часы поддержки", value: "24/7" },
-        { label: "Поддержка языков", value: "29+" },
+        { label: "Поддержка языков", value: "180+" },
       ],
       capabilities: [
         {
@@ -1152,7 +1152,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         },
         {
           title: "Языковая практика",
-          description: "Разговорная практика на 29+ языках с коррекцией произношения.",
+          description: "Разговорная практика на 180+ языках с коррекцией произношения.",
           icon: "speech",
         },
         {
@@ -1188,8 +1188,8 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         {
           title: "Разговорный тренажер иностранных языков",
           category: "Изучение языков",
-          description: "Практика устной речи на 29+ языках с мгновенным обратным ответом.",
-          highlight: "29+ языков практики",
+          description: "Практика устной речи на 180+ языках с мгновенным обратным ответом.",
+          highlight: "180+ языков практики",
         },
         {
           title: "Тренинг навыков для сотрудников",
@@ -1229,7 +1229,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         { label: "Procesamiento local", value: "100%" },
         { label: "Aumento de interacción", value: "3.2x" },
         { label: "Reducción de colas", value: "40%" },
-        { label: "Idiomas soportados", value: "29+" },
+        { label: "Idiomas soportados", value: "180+" },
       ],
       capabilities: [
         {
@@ -1244,7 +1244,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         },
         {
           title: "Asesoramiento Financiero Multilingüe",
-          description: "Detección de idioma en tiempo real en más de 29 idiomas con entonación natural.",
+          description: "Detección de idioma en tiempo real en más de 180 idiomas con entonación natural.",
           icon: "globe",
         },
         {
@@ -1287,8 +1287,8 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         {
           title: "Asistente Bancario Multilingüe",
           category: "Servicio Global",
-          description: "Atención a clientes internacionales en más de 29 idiomas.",
-          highlight: "29+ Idiomas en local",
+          description: "Atención a clientes internacionales en más de 180 idiomas.",
+          highlight: "180+ Idiomas en local",
         },
       ],
       techSpecs: [
@@ -1309,7 +1309,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
       description:
         "Atraiga a los compradores con embajadores de marca holográficos, probadores virtuales y pantallas interactivas.",
       heroOverview:
-        "Transforme escaparates y tiendas de lujo en experiencias 3D. Avatares holográficos presentan productos, responden dudas en 29+ idiomas y ofrecen Virtual Try-On.",
+        "Transforme escaparates y tiendas de lujo en experiencias 3D. Avatares holográficos presentan productos, responden dudas en 180+ idiomas y ofrecen Virtual Try-On.",
       metrics: [
         { label: "Aumento de conversión", value: "2.8x" },
         { label: "Tiempo de permanencia", value: "+65%" },
@@ -1366,8 +1366,8 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         {
           title: "Conserje Multilingüe de Centro Comercial",
           category: "Orientación",
-          description: "Guíe a turistas internacionales en 29+ idiomas con planos y directorios.",
-          highlight: "29+ Idiomas",
+          description: "Guíe a turistas internacionales en 180+ idiomas con planos y directorios.",
+          highlight: "180+ Idiomas",
         },
         {
           title: "Quiosco Foto con Avatar",
@@ -1419,7 +1419,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         },
         {
           title: "Directorio Corporativo Multilingüe",
-          description: "Conecte a visitantes con ejecutivos de departamento en más de 29 idiomas.",
+          description: "Conecte a visitantes con ejecutivos de departamento en más de 180 idiomas.",
           icon: "globe",
         },
       ],
@@ -1457,8 +1457,8 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         {
           title: "Directorio Empresarial Multilingüe",
           category: "Directorio",
-          description: "Asistencia a socios internacionales en 29+ idiomas.",
-          highlight: "29+ Idiomas Soporte",
+          description: "Asistencia a socios internacionales en 180+ idiomas.",
+          highlight: "180+ Idiomas Soporte",
         },
       ],
       techSpecs: [
@@ -1482,7 +1482,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         "Apoye a pacientes y familias en centros médicos con asistentes empáticos. Orientación en hospital, triaje administrativo e instrucciones multilingües 100% offline.",
       metrics: [
         { label: "Privacidad de datos", value: "100%" },
-        { label: "Idiomas globales", value: "29+" },
+        { label: "Idiomas globales", value: "180+" },
         { label: "Idiomas regionales", value: "7" },
         { label: "Disponibilidad", value: "24/7" },
       ],
@@ -1548,8 +1548,8 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         {
           title: "Atención Multilingüe a Pacientes",
           category: "Salud Global",
-          description: "Comunicación fluida en más de 29 idiomas globales.",
-          highlight: "29+ Idiomas",
+          description: "Comunicación fluida en más de 180 idiomas globales.",
+          highlight: "180+ Idiomas",
         },
         {
           title: "Apoyo al Personal Sanitario",
@@ -1561,7 +1561,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
       techSpecs: [
         { label: "Protección de datos", value: "Procesamiento 100% local (Compatible con principios HIPAA y GDPR)" },
         { label: "Arquitectura", value: "Funcionamiento 100% offline por defecto" },
-        { label: "Idiomas", value: "29+ Idiomas globales" },
+        { label: "Idiomas", value: "180+ Idiomas globales" },
         { label: "Hardware", value: "Caja holográfica 3D a tamaño real o pantalla spatial 6 cm" },
         { label: "Límites", value: "Solo asistencia informativa y de orientación; no emite diagnósticos" },
       ],
@@ -1577,10 +1577,10 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
       description:
         "Experiencias inolvidables con guías holográficos 3D, puntos de información multilingües y docentes virtuales.",
       heroOverview:
-        "Deleite a los visitantes de museos y exposiciones con guías holográficos 3D. Hablan más de 29 idiomas y narran la historia a través de RAG local.",
+        "Deleite a los visitantes de museos y exposiciones con guías holográficos 3D. Hablan más de 180 idiomas y narran la historia a través de RAG local.",
       metrics: [
         { label: "Interacción de visitantes (Benchmark Target)", value: "4x" },
-        { label: "Idiomas soportados", value: "29+" },
+        { label: "Idiomas soportados", value: "180+" },
         { label: "Satisfacción en visitas (Benchmark Target)", value: "95%" },
         { label: "Horas de servicio", value: "24/7" },
       ],
@@ -1623,7 +1623,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
           title: "Guía en Pabellones de Exposiciones",
           category: "Ferias",
           description: "Bienvenida a asistentes internacionales explicando pabellones.",
-          highlight: "29+ Idiomas",
+          highlight: "180+ Idiomas",
         },
         {
           title: "Quiosco 24/7 de Centro de Visitantes",
@@ -1646,7 +1646,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
       ],
       techSpecs: [
         { label: "Óptica", value: "Cristal holográfico 3D de alta transmitancia" },
-        { label: "Síntesis de voz", value: "Síntesis de voz en 29+ idiomas con acentos" },
+        { label: "Síntesis de voz", value: "Síntesis de voz en 180+ idiomas con acentos" },
         { label: "Animación", value: "Renderizado 3D volumétrico y sincronización labial" },
         { label: "Resistencia", value: "Hardware comercial resistente a luz ambiental y ruido" },
       ],
@@ -1667,7 +1667,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         { label: "Aumento de atención", value: "3.5x" },
         { label: "Feedback positivo", value: "92%" },
         { label: "Horas de asistencia", value: "24/7" },
-        { label: "Idiomas soportados", value: "29+" },
+        { label: "Idiomas soportados", value: "180+" },
       ],
       capabilities: [
         {
@@ -1677,7 +1677,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         },
         {
           title: "Práctica de Idiomas Multilingüe",
-          description: "Práctica conversacional en más de 29 idiomas con corrección de pronunciación.",
+          description: "Práctica conversacional en más de 180 idiomas con corrección de pronunciación.",
           icon: "speech",
         },
         {
@@ -1713,8 +1713,8 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         {
           title: "Avatar para Práctica de Idiomas",
           category: "Idiomas",
-          description: "Conversación fluida en 29+ idiomas con respuesta inmediata.",
-          highlight: "Práctica en 29+ Idiomas",
+          description: "Conversación fluida en 180+ idiomas con respuesta inmediata.",
+          highlight: "Práctica en 180+ Idiomas",
         },
         {
           title: "Quiosco de Formación Corporativa",
@@ -1754,7 +1754,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         { label: "Traitement local", value: "100%" },
         { label: "Hausses d'interaction", value: "3.2x" },
         { label: "Réduction des files", value: "40%" },
-        { label: "Langues prises en charge", value: "29+" },
+        { label: "Langues prises en charge", value: "180+" },
       ],
       capabilities: [
         {
@@ -1769,7 +1769,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         },
         {
           title: "Conseil Financier Multilingue",
-          description: "Détection automatique de la langue parmi plus de 29 langues en temps réel.",
+          description: "Détection automatique de la langue parmi plus de 180 langues en temps réel.",
           icon: "globe",
         },
         {
@@ -1812,8 +1812,8 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         {
           title: "Assistant Bancaire Multilingue",
           category: "Service International",
-          description: "Accueil des clients internationaux dans plus de 29 langues sur matériel local.",
-          highlight: "29+ Langues en local",
+          description: "Accueil des clients internationaux dans plus de 180 langues sur matériel local.",
+          highlight: "180+ Langues en local",
         },
       ],
       techSpecs: [
@@ -1834,7 +1834,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
       description:
         "Captez l'attention des acheteurs avec des ambassadeurs holographiques, l'essayage virtuel Virtual Try-On et des vitrines interactives.",
       heroOverview:
-        "Transformez les vitrines et magasins en expériences 3D. Des avatars holographiques présentent vos produits, répondent en 29+ langues et intègrent l'essayage virtuel.",
+        "Transformez les vitrines et magasins en expériences 3D. Des avatars holographiques présentent vos produits, répondent en 180+ langues et intègrent l'essayage virtuel.",
       metrics: [
         { label: "Hausse de conversion", value: "2.8x" },
         { label: "Temps d'attention", value: "+65%" },
@@ -1891,8 +1891,8 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         {
           title: "Concierge Multilingue de Centre Commercial",
           category: "Orientation",
-          description: "Orientation des visiteurs en 29+ langues avec cartes et plan des boutiques.",
-          highlight: "29+ Langues",
+          description: "Orientation des visiteurs en 180+ langues avec cartes et plan des boutiques.",
+          highlight: "180+ Langues",
         },
         {
           title: "Borne Photo avec Avatar",
@@ -1944,7 +1944,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         },
         {
           title: "Annuaire Corporatif Multilingue",
-          description: "Mise en relation des visiteurs internationaux avec les responsables en 29+ langues.",
+          description: "Mise en relation des visiteurs internationaux avec les responsables en 180+ langues.",
           icon: "globe",
         },
       ],
@@ -1982,8 +1982,8 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         {
           title: "Annuaire d'Entreprise Multilingue",
           category: "Annuaire Global",
-          description: "Assistance aux équipes et partenaires internationaux en 29+ langues.",
-          highlight: "Support 29+ Langues",
+          description: "Assistance aux équipes et partenaires internationaux en 180+ langues.",
+          highlight: "Support 180+ Langues",
         },
       ],
       techSpecs: [
@@ -2007,7 +2007,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         "Accompagnez les patients et visiteurs dans les établissements de santé. Guidance immédiate, aide au triage administratif et consignes multilingues 100% hors ligne.",
       metrics: [
         { label: "Confidentialité données", value: "100%" },
-        { label: "Langues mondiales", value: "29+" },
+        { label: "Langues mondiales", value: "180+" },
         { label: "Langues régionales", value: "7" },
         { label: "Disponibilité", value: "24/7" },
       ],
@@ -2073,8 +2073,8 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         {
           title: "Échanges Multilingues avec les Patients",
           category: "Santé Globale",
-          description: "Communication fluide dans plus de 29 langues mondiales.",
-          highlight: "29+ Langues",
+          description: "Communication fluide dans plus de 180 langues mondiales.",
+          highlight: "180+ Langues",
         },
         {
           title: "Soutien au Personnel Soignant",
@@ -2086,7 +2086,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
       techSpecs: [
         { label: "Protection des données", value: "Traitement 100% local (Compatible avec les principes HIPAA et RGPD)" },
         { label: "Architecture", value: "Fonctionnement 100% hors ligne par défaut" },
-        { label: "Langues", value: "29+ Langues mondiales" },
+        { label: "Langues", value: "180+ Langues mondiales" },
         { label: "Matériel", value: "Boîtier holographique 3D taille réelle ou borne spatial 6 cm" },
         { label: "Limites", value: "Soutien informatif et d'orientation uniquement ; aucun diagnostic médical" },
       ],
@@ -2102,10 +2102,10 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
       description:
         "Des visites inoubliables grâce à des guides holographiques 3D, bornes d'information et guides virtuels.",
       heroOverview:
-        "Émerveillez les visiteurs des musées et expositions avec des guides holographiques 3D. Ils parlent 29+ langues et racontent l'histoire via RAG local.",
+        "Émerveillez les visiteurs des musées et expositions avec des guides holographiques 3D. Ils parlent 180+ langues et racontent l'histoire via RAG local.",
       metrics: [
         { label: "Hausse d'engagement (Cible Benchmark)", value: "4x" },
-        { label: "Langues prises en charge", value: "29+" },
+        { label: "Langues prises en charge", value: "180+" },
         { label: "Satisfaction visites (Cible Benchmark)", value: "95%" },
         { label: "Horaires de service", value: "24/7" },
       ],
@@ -2148,7 +2148,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
           title: "Guide de Pavillon d'Exposition",
           category: "Salons",
           description: "Accueil des visiteurs internationaux et présentation des innovations.",
-          highlight: "29+ Langues",
+          highlight: "180+ Langues",
         },
         {
           title: "Borne 24/7 d'Office de Tourisme",
@@ -2171,7 +2171,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
       ],
       techSpecs: [
         { label: "Optique", value: "Verre holographique 3D à haute transparence" },
-        { label: "Synthèse vocale", value: "Synthèse vocale dans 29+ langues avec accents" },
+        { label: "Synthèse vocale", value: "Synthèse vocale dans 180+ langues avec accents" },
         { label: "Animation", value: "Rendu 3D volumétrique et synchronisation labiale" },
         { label: "Résistance", value: "Matériel commercial résistant à la lumière et au bruit" },
       ],
@@ -2192,7 +2192,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         { label: "Hausse d'attention", value: "3.5x" },
         { label: "Retours positifs", value: "92%" },
         { label: "Disponibilité", value: "24/7" },
-        { label: "Langues prises en charge", value: "29+" },
+        { label: "Langues prises en charge", value: "180+" },
       ],
       capabilities: [
         {
@@ -2202,7 +2202,7 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         },
         {
           title: "Pratique des Langues Multilingue",
-          description: "Pratique conversationnelle dans plus de 29 langues avec retours sur la prononciation.",
+          description: "Pratique conversationnelle dans plus de 180 langues avec retours sur la prononciation.",
           icon: "speech",
         },
         {
@@ -2238,8 +2238,8 @@ export const localizedIndustriesData: Record<string, Record<string, IndustryDeta
         {
           title: "Avatar pour l'Apprentissage des Langues",
           category: "Apprentissage Langues",
-          description: "Pratique orale dans 29+ langues avec retour immédiat.",
-          highlight: "Pratique en 29+ Langues",
+          description: "Pratique orale dans 180+ langues avec retour immédiat.",
+          highlight: "Pratique en 180+ Langues",
         },
         {
           title: "Borne de Formation en Entreprise",

@@ -92,7 +92,7 @@ export const platformData: Record<string, PlatformPageData> = {
     overviewHeading: "Photoreal Persona & Zero-Shot Voice Synthesis Pipeline",
     overviewParagraphs: [
       "As part of the DIHUAVA [offline AI digital human software](/products/ai-digital-human) platform developed by HS Global AI, visual avatar rendering and neural voice cloning operate as two distinct, deterministic engineering pipelines. The visual avatar displays seamless state transitions (idle, listening, thinking, speaking, and selfie pose) with smooth cross-fades so state changes never show jarring video cuts.",
-      "The voice engine uses zero-shot neural cloning. By uploading a single 5 to 30 second clean audio clip (WAV or MP3), the system normalizes the audio to 24kHz mono and pre-encodes the voice profile once at upload. From then on, the avatar speaks any sentence in any of our 29+ supported languages in your authentic voice synthesized 100% on-device without recurring cloud API usage charges.",
+      "The voice engine uses zero-shot neural cloning. By uploading a single 5 to 30 second clean audio clip (WAV or MP3), the system normalizes the audio to 24kHz mono and pre-encodes the voice profile once at upload. From then on, the avatar speaks any sentence in any of our 180+ supported languages in your authentic voice synthesized 100% on-device without recurring cloud API usage charges.",
     ],
     specs: [
       { label: "Lip-Sync Latency", value: "Low Latency On-Device" },
@@ -372,24 +372,24 @@ export const platformData: Record<string, PlatformPageData> = {
       },
     ],
     nextFeatureSlug: "multilingual-support",
-    nextFeatureName: "Multilingual Support (29+ Languages)",
+    nextFeatureName: "Multilingual Support (180+ Languages)",
   },
 
   "multilingual-support": {
     slug: "multilingual-support",
     badge: "FEATURE DEEP DIVE",
     title: "Multilingual AI Avatar Software & Speech Synthesis",
-    subtitle: "29+ Spoken Global Languages Running 100% On-Device",
+    subtitle: "180+ Spoken Global Languages Running 100% On-Device",
     description:
-      "Enterprise multilingual AI avatar software delivering on-device speech recognition, neural voice synthesis, and real-time translation across 29+ global languages and 7 Indian regional languages without recurring cloud API fees.",
+      "Enterprise multilingual AI avatar software delivering on-device speech recognition, neural voice synthesis, and real-time translation across 180+ global languages and 7 Indian regional languages without recurring cloud API fees.",
     icon: Globe,
-    overviewHeading: "29+ Shipping Languages with Purpose-Built Regional Speech Models",
+    overviewHeading: "180+ Shipping Languages with Purpose-Built Regional Speech Models",
     overviewParagraphs: [
-      "Engineered by HS Global AI, the DIHUAVA [enterprise digital human software](/products/ai-digital-human) platform delivers native, accent-accurate communication across 29+ spoken global languages running on local edge hardware without recurring cloud API usage charges.",
+      "Engineered by HS Global AI, the DIHUAVA [enterprise digital human software](/products/ai-digital-human) platform delivers native, accent-accurate communication across 180+ spoken global languages running on local edge hardware without recurring cloud API usage charges.",
       "A major breakthrough is our dedicated support for 7 Indian regional languages: Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati. Standard cloud speech vendors struggle with non-Latin script phonemes on local hardware. We built specialized speech recognition and synthesis models specifically trained for these regional scripts, delivering fluid, natural conversations at international airports, retail malls, and government venues.",
     ],
     specs: [
-      { label: "Languages Supported", value: "29+ Global Languages" },
+      { label: "Languages Supported", value: "180+ Global Languages" },
       { label: "Regional Models", value: "7 Indian Languages" },
       { label: "Auto-Switch Performance", value: "Automatic Detection" },
       { label: "Cloud API Usage Charges", value: "Avoided via Local Deployment" },
@@ -422,7 +422,7 @@ export const platformData: Record<string, PlatformPageData> = {
     ],
     microFeatures: [
       {
-        title: "29+ Global Spoken Languages",
+        title: "180+ Global Spoken Languages",
         desc: "Native offline speech processing across English, Spanish, Mandarin, Japanese, Korean, Arabic, Russian, French, German, and 20+ additional languages.",
       },
       {
@@ -439,7 +439,7 @@ export const platformData: Record<string, PlatformPageData> = {
       },
       {
         title: "Voice Clone Accent Preservation",
-        desc: "Maintains your brand avatar's custom neural voice profile across all 29+ supported languages with natural accent inflections.",
+        desc: "Maintains your brand avatar's custom neural voice profile across all 180+ supported languages with natural accent inflections.",
       },
       {
         title: "Sticky Language Selection",
@@ -458,7 +458,7 @@ export const platformData: Record<string, PlatformPageData> = {
       {
         step: "01",
         title: "Visitor Speaks in Any Language",
-        desc: "A visitor approaches the kiosk and speaks naturally in English, Hindi, Spanish, Arabic, or any of the 29+ supported languages.",
+        desc: "A visitor approaches the kiosk and speaks naturally in English, Hindi, Spanish, Arabic, or any of the 180+ supported languages.",
       },
       {
         step: "02",
@@ -477,7 +477,7 @@ export const platformData: Record<string, PlatformPageData> = {
       },
     ],
     inputChecklist: [
-      { item: "Language Registry", spec: "29+ pre-installed offline language models" },
+      { item: "Language Registry", spec: "180+ pre-installed offline language models" },
       { item: "Indian Language Models", spec: "7 specialized STT/TTS weights pre-loaded (~2.1GB)" },
       { item: "Custom Vocabulary List", spec: "CSV list of brand names, product titles, and regional terms" },
       { item: "Default Language Config", spec: "Configurable default language with auto-detect fallback" },

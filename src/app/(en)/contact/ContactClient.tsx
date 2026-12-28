@@ -6,6 +6,11 @@ import { usePathname } from "next/navigation";
 import { getDictionary } from "@/i18n/getDictionary";
 import { Locale, nonDefaultLocales, getLocalizedPath, getLocaleFromPathname } from "@/i18n/config";
 import { pushLeadPersistedEvent } from "@/lib/analytics";
+import {
+  POPULAR_COUNTRY_CODES,
+  OTHER_COUNTRY_CODES,
+  getDialCodeByIso,
+} from "@/data/countryCodes";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CTA from "@/components/CTA";
@@ -41,28 +46,8 @@ const downloadItems: DownloadItem[] = [
   { title: "86 Inch SPATIAL DISPLAY Data Sheet", filename: "86_Inch_Spatial_Display_Data_Sheet.pdf" },
   { title: "32 Inch SPATIAL DISPLAY Data Sheet", filename: "32_Inch_Spatial_Display_Data_Sheet.pdf" },
   { title: "43 Inch LED Display Data Sheet", filename: "43_Inch_LED_Display_Data_Sheet.pdf" },
-  { title: "DIHUAVA Platform Brochure", filename: "Dihuava_Brochure_Overview.pdf" },
+  { title: "Dihuava Digital Human Avatar Brochure", filename: "Dihuava_Brochure_Overview.pdf" },
   { title: "Dihuava AI Education Brochure", filename: "HS_Global_AI_Education_Brochure.pdf" },
-];
-
-export interface CountryCodeItem {
-  code: string;
-  country: string;
-  iso: string;
-}
-
-const countryCodes: CountryCodeItem[] = [
-  { code: "+65", country: "Singapore", iso: "SG" },
-  { code: "+91", country: "India", iso: "IN" },
-  { code: "+86", country: "China", iso: "CN" },
-  { code: "+1", country: "United States / Canada", iso: "US" },
-  { code: "+44", country: "United Kingdom", iso: "GB" },
-  { code: "+971", country: "United Arab Emirates", iso: "AE" },
-  { code: "+61", country: "Australia", iso: "AU" },
-  { code: "+49", country: "Germany", iso: "DE" },
-  { code: "+33", country: "France", iso: "FR" },
-  { code: "+81", country: "Japan", iso: "JP" },
-  { code: "+82", country: "South Korea", iso: "KR" },
 ];
 
 export interface FacilityLocation {
@@ -577,8 +562,14 @@ export default function ContactClient({
 } = {}) {
   const [activeTab, setActiveTab] = useState<"contact" | "downloads">(defaultTab);
   const [activeLocationMap, setActiveLocationMap] = useState<"singapore" | "india" | "china">("singapore");
-  const [selectedCountryCode, setSelectedCountryCode] = useState("+65");
+  const [selectedCountryIso, setSelectedCountryIso] = useState("SG");
+  const [customCountryCode, setCustomCountryCode] = useState("+");
   const [copiedAddress, setCopiedAddress] = useState(false);
+
+  const effectiveCountryCode =
+    selectedCountryIso === "OTHER"
+      ? customCountryCode.trim()
+      : getDialCodeByIso(selectedCountryIso);
 
   const availableDownloads = downloadItems.filter((item) => availablePdfFilenames.includes(item.filename));
   const activeFacility = FACILITY_LOCATIONS.find((f) => f.id === activeLocationMap) || FACILITY_LOCATIONS[0];
@@ -669,8 +660,12 @@ export default function ContactClient({
     if (!formData.company.trim()) {
       errors.company = t.errCompany;
     }
-    if (formData.phone.trim() && formData.phone.replace(/\D/g, "").length < 6) {
-      errors.phone = t.errPhone;
+    if (formData.phone.trim()) {
+      if (selectedCountryIso === "OTHER" && !/^\+[0-9]{1,4}$/.test(customCountryCode.trim())) {
+        errors.phone = t.errPhone;
+      } else if (formData.phone.replace(/\D/g, "").length < 6) {
+        errors.phone = t.errPhone;
+      }
     }
     if (!formData.message.trim() || formData.message.trim().length < 10) {
       errors.message = t.errMessage;
@@ -733,7 +728,7 @@ export default function ContactClient({
           name: fullName,
           email: formData.email.trim(),
           company: formData.company.trim(),
-          countryCode: selectedCountryCode,
+          countryCode: effectiveCountryCode,
           phone: formData.phone.trim(),
           industry: submittedIndustry,
           message: formData.message.trim(),
@@ -1312,19 +1307,66 @@ export default function ContactClient({
                           <label htmlFor="contact-phone" className="block text-xs font-semibold text-[var(--lp-ink)] uppercase tracking-wider mb-1.5">
                             {t.phone}
                           </label>
-                          <div className="flex gap-2">
+                          <div className="flex flex-wrap sm:flex-nowrap gap-2">
                             <select
                               aria-label="Country code"
-                              value={selectedCountryCode}
-                              onChange={(e) => setSelectedCountryCode(e.target.value)}
-                              className="rounded-xl border border-[var(--lp-line)] bg-[var(--lp-tile)] px-3 py-3 text-sm text-[var(--lp-ink)] focus:border-[var(--lp-accent)] focus:outline-none"
+                              value={selectedCountryIso}
+                              onChange={(e) => {
+                                setSelectedCountryIso(e.target.value);
+                                if (fieldErrors.phone) {
+                                  setFieldErrors((prev) => {
+                                    const next = { ...prev };
+                                    delete next.phone;
+                                    return next;
+                                  });
+                                }
+                              }}
+                              className="w-[155px] sm:w-[175px] shrink-0 rounded-xl border border-[var(--lp-line)] bg-[var(--lp-tile)] px-3 py-3 text-sm text-[var(--lp-ink)] focus:border-[var(--lp-accent)] focus:outline-none"
                             >
-                              {countryCodes.map((c) => (
-                                <option key={c.country} value={c.code}>
-                                  {c.iso} ({c.code})
-                                </option>
-                              ))}
+                              <optgroup label="Popular">
+                                {POPULAR_COUNTRY_CODES.map((c) => (
+                                  <option key={c.iso} value={c.iso}>
+                                    {c.iso} ({c.code}) — {c.country}
+                                  </option>
+                                ))}
+                              </optgroup>
+                              <optgroup label="All Countries (A–Z)">
+                                {OTHER_COUNTRY_CODES.map((c) => (
+                                  <option key={c.iso} value={c.iso}>
+                                    {c.iso} ({c.code}) — {c.country}
+                                  </option>
+                                ))}
+                              </optgroup>
+                              <optgroup label="Other">
+                                <option value="OTHER">Other (Custom +)</option>
+                              </optgroup>
                             </select>
+                            {selectedCountryIso === "OTHER" && (
+                              <input
+                                type="tel"
+                                aria-label="Custom country dialing code"
+                                inputMode="tel"
+                                maxLength={5}
+                                value={customCountryCode}
+                                onChange={(e) => {
+                                  const digits = e.target.value.replace(/[^0-9]/g, "").slice(0, 4);
+                                  setCustomCountryCode(`+${digits}`);
+                                  if (fieldErrors.phone) {
+                                    setFieldErrors((prev) => {
+                                      const next = { ...prev };
+                                      delete next.phone;
+                                      return next;
+                                    });
+                                  }
+                                }}
+                                placeholder="+123"
+                                className={`w-20 shrink-0 rounded-xl border bg-[var(--lp-tile)] px-3 py-3 text-sm text-[var(--lp-ink)] placeholder-[var(--lp-muted)] focus:outline-none ${
+                                  fieldErrors.phone
+                                    ? "border-red-400 focus:border-red-500"
+                                    : "border-[var(--lp-line)] focus:border-[var(--lp-accent)]"
+                                }`}
+                              />
+                            )}
                             <input
                               id="contact-phone"
                               name="phone"

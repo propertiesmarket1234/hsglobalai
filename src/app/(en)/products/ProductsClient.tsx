@@ -37,7 +37,7 @@ const LOCALIZED_PRODUCTS_PAGE: Record<Locale, {
     heroTitle: "Physical hardware & software for the ",
     heroTitleHighlight: "digital workforce.",
     heroDescription: "From proprietary on-premise AI software (DIHUAVA) to life-sized 3D Hologram Cabinets and glasses-free Spatial Displays. Engineered for retail flagships, hospitals, and defence installations.",
-    pills: ["29+ Global Languages", "100% Offline Edge AI", "3D Volumetric Displays"],
+    pills: ["180+ Global Languages", "100% Offline Edge AI", "3D Volumetric Displays"],
     ctaBtn: "Download Engineering Datasheets",
     taxonomy: {
       layer1: "Software Layer",
@@ -55,7 +55,7 @@ const LOCALIZED_PRODUCTS_PAGE: Record<Locale, {
     heroTitle: "为真实场景打造的 ",
     heroTitleHighlight: "AI 智能体验。",
     heroDescription: "从自主研发的端侧 AI 软件平台（DIHUAVA）到 1:1 等身 3D 全息显示舱及裸眼 3D 空间显示屏。专为零售旗舰店、医院门诊和高安全级企业打造。",
-    pills: ["29+ 种全球语言", "100% 离线端侧 AI", "3D 空间立体显示"],
+    pills: ["180+ 种全球语言", "100% 离线端侧 AI", "3D 空间立体显示"],
     ctaBtn: "下载工程规格表",
     taxonomy: {
       layer1: "核心软件层",
@@ -73,7 +73,7 @@ const LOCALIZED_PRODUCTS_PAGE: Record<Locale, {
     heroTitle: "Аппаратные и программные комплексы для ",
     heroTitleHighlight: "цифровых сотрудников.",
     heroDescription: "От собственного автономного ПО (DIHUAVA) до полноростовых 3D-голографических боксов и безочковых пространственных дисплеев для ритейла, больниц и закрытых объектов.",
-    pills: ["29+ мировых языков", "100% локальный Edge AI", "3D-пространственные экраны"],
+    pills: ["180+ мировых языков", "100% локальный Edge AI", "3D-пространственные экраны"],
     ctaBtn: "Скачать инженерные спецификации",
     taxonomy: {
       layer1: "Программный уровень",
@@ -91,7 +91,7 @@ const LOCALIZED_PRODUCTS_PAGE: Record<Locale, {
     heroTitle: "Hardware y software para la ",
     heroTitleHighlight: "fuerza laboral digital.",
     heroDescription: "Desde software local propietario (DIHUAVA) hasta vitrinas holográficas 3D a escala real y pantallas espaciales sin gafas para tiendas insignia, hospitales y centros corporativos.",
-    pills: ["Más de 29 idiomas", "IA 100% local sin nube", "Pantallas volumétricas 3D"],
+    pills: ["Más de 180 idiomas", "IA 100% local sin nube", "Pantallas volumétricas 3D"],
     ctaBtn: "Descargar fichas técnicas",
     taxonomy: {
       layer1: "Capa de software",
@@ -109,7 +109,7 @@ const LOCALIZED_PRODUCTS_PAGE: Record<Locale, {
     heroTitle: "Matériel et logiciel pour la ",
     heroTitleHighlight: "main-d'œuvre numérique.",
     heroDescription: "Du logiciel IA propriétaire sur site (DIHUAVA) aux vitrines holographiques 3D grandeur nature et écrans spatiaux sans lunettes pour le retail, les hôpitaux et les installations sécurisées.",
-    pills: ["29+ langues mondiales", "IA 100% hors-ligne", "Affichages volumétriques 3D"],
+    pills: ["180+ langues mondiales", "IA 100% hors-ligne", "Affichages volumétriques 3D"],
     ctaBtn: "Télécharger les fiches techniques",
     taxonomy: {
       layer1: "Couche logicielle",
@@ -238,7 +238,7 @@ export default function ProductsClient() {
       {/* PRODUCT SHOWCASE */}
       <ProductShowcase />
 
-      {/* DEDICATED 29+ GLOBAL LANGUAGES SECTION */}
+      {/* DEDICATED 180+ GLOBAL LANGUAGES SECTION */}
       <GlobalLanguagesSection />
 
       {/* DIHUAVA SOFTWARE PLATFORM INTELLIGENCE */}

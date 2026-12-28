@@ -104,7 +104,7 @@ Deploying AI business automation yields measurable operational benefits:
 
 - **60% Workload Reduction (Target Benchmark):** Automates routine front-desk inquiries, freeing staff for high-value client advising.
 - **3x Customer Dwell Time (Target Benchmark):** Visually captivating 3D hologram avatars attract and retain visitor attention.
-- **Zero Language Friction:** Supports real-time spoken conversation across 29+ global languages (including 7 specialized Indian languages: Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati), voice cloning, and regional dialects.
+- **Zero Language Friction:** Supports real-time spoken conversation across 180+ global languages (including 7 specialized Indian languages: Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati), voice cloning, and regional dialects.
 
 ### How AI Automation Improves Business Agility
 
@@ -263,7 +263,7 @@ On-device DIHUAVA installations run on Windows 11 or Ubuntu 22.04 LTS edge works
         content: `> - **Spatial Customer Attraction:** 3D Holographic AI Digital Humans capture visitor attention in physical lobbies and retail showrooms.
 > - **Autonomous Concierge & Navigation:** Guides arriving guests, manages visitor registration, and provides step-by-step physical wayfinding.
 > - **On-Device Data Sovereignty:** DIHUAVA runs 100% offline on-device by default, preserving 100% visitor privacy without cloud data transmission.
-> - **Multilingual In-Person Engagement:** Communicates fluently across 29+ global languages, removing language barriers in high-traffic physical venues.
+> - **Multilingual In-Person Engagement:** Communicates fluently across 180+ global languages, removing language barriers in high-traffic physical venues.
 
 ## What is AI Customer Experience (CX) Transformation in Physical Spaces?
 
@@ -301,7 +301,7 @@ Humans are biologically wired for visual, non-verbal, and facial communication. 
 | **Physical Attraction** | Zero physical presence | Passive screen display | 3D Holographic presence attracting visitor foot traffic |
 | **Processing Location** | Cloud-dependent APIs | Static local apps | 100% On-Device Edge GPU processing (Air-Gapped) |
 | **Document Intelligence** | Basic cloud search | Hardcoded button paths | Real-time local PDF / RAG knowledge retrieval |
-| **Multilingual Support** | Standard web translation | Pre-configured menu options | 29+ Global Languages with automatic accent detection |
+| **Multilingual Support** | Standard web translation | Pre-configured menu options | 180+ Global Languages with automatic accent detection |
 
 ---
 
@@ -338,7 +338,7 @@ Yes. DIHUAVA runs 100% offline on-device by default, with optional cloud-managem
 Web chatbots operate as text-only widgets inside browsers. AI Digital Humans are embodied physical installations utilizing 3D hologram boxes or spatial displays to engage visitors face-to-face with natural voice, eye contact, and neural facial expressions—explore [how an AI digital human avatar differs from a web chatbot](/blog/what-is-a-digital-human-avatar) in detail.
 
 ### How does multilingual AI work for physical customer reception?
-DIHUAVA automatically detects the visitor's spoken language and accent, switching seamlessly across 29+ global languages (including 7 specialized Indian languages: Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati) locally on-device.
+DIHUAVA automatically detects the visitor's spoken language and accent, switching seamlessly across 180+ global languages (including 7 specialized Indian languages: Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati) locally on-device.
 
 ### How do physical venues evaluate readiness for an AI Digital Human kiosk?
 Venue teams should assess three practical factors before installation: clear foot-traffic placement with accessible power, ambient noise levels (pairing directional microphone arrays and soundbar audio in busy lobbies), and up-to-date internal PDFs, FAQs, or product CSVs ready for local on-device indexing.`,
@@ -383,7 +383,7 @@ The **[AI Product Catalog sales engine](/products/ai-digital-human/ai-product-ca
 
 1. **Interactive Visual & 3D Product Showcasing:** Customers can inspect high-definition product imagery, demo videos, and spatial displays while asking follow-up questions in natural speech.
 2. **Intelligent Cross-Selling & Recommendations:** As the visitor discusses their preferences with the DIHUAVA AI Digital Human avatar, the underlying recommendation engine suggests complementary items and highlights current promotions.
-3. **Multi-Language Customer Conversions:** International shoppers can converse with the avatar in their native language across 29+ global languages (including 7 specialized Indian languages), removing sales barriers in [smart retail display environments](/industries/retail).
+3. **Multi-Language Customer Conversions:** International shoppers can converse with the avatar in their native language across 180+ global languages (including 7 specialized Indian languages), removing sales barriers in [smart retail display environments](/industries/retail).
 
 ---
 
@@ -396,7 +396,7 @@ Retailers evaluating showroom modernization often compare interactive AI catalog
 | **Interaction** | Manual page flipping | Passive looping video slides | Two-way natural spoken dialogue + visual product cards |
 | **Product Search** | Slow manual browsing | None; shoppers wait for the right slide | Instant filtering by category, budget, material, or specification |
 | **Price & Spec Accuracy** | Outdated immediately upon price changes | Requires manual video re-rendering | Grounded directly in your structured product CSV and catalog data |
-| **Multilingual Support** | Separate print runs per language | Fixed single-language or alternating slides | Real-time conversation across 29+ global & 7 Indian regional languages |
+| **Multilingual Support** | Separate print runs per language | Fixed single-language or alternating slides | Real-time conversation across 180+ global & 7 Indian regional languages |
 | **Update Workflow** | Expensive reprinting and store distribution | Graphic design & media-player redeployment | Fast spreadsheet upload with synchronized images and MP4 demos |
 
 ---
@@ -433,7 +433,7 @@ Traditional digital signage displays looping non-interactive video ads. An AI pr
 AI product catalogues run seamlessly on glasses-free **Spatial Displays** (32" to 86" ultra-slim 4K panels), 1:1 scale **3D Hologram Boxes** (55" to 86"), and heavy-duty interactive retail kiosks.
 
 ### Can international shoppers interact with the product catalogue in their native language?
-Yes. Powered by DIHUAVA's multilingual speech engine, avatars detect spoken languages automatically and respond in real-time across 29+ global languages and 7 specialized Indian languages.
+Yes. Powered by DIHUAVA's multilingual speech engine, avatars detect spoken languages automatically and respond in real-time across 180+ global languages and 7 specialized Indian languages.
 
 ### How does an AI product catalogue prevent incorrect product prices from being quoted?
 All item prices, specifications, and feature descriptions are retrieved directly from the retailer's structured 9-column CSV catalog using on-device grounding controls, ensuring the avatar quotes only verified catalog values rather than guessing or inventing figures.
@@ -450,7 +450,7 @@ No. Retailers can launch immediately using standard high-resolution product phot
         date: "April 21, 2026",
         readTime: "7 min read",
         snippet:
-            "Serving international customers with 29+ global languages, voice cloning, and automatic accent recognition using neural speech synthesis on edge hardware.",
+            "Serving international customers with 180+ global languages, voice cloning, and automatic accent recognition using neural speech synthesis on edge hardware.",
         author: "HS Global AI Voice Engineering",
         featured: false,
         bannerImage: "/images/blog/multilingual_ai_global_business.jpg",
@@ -460,7 +460,7 @@ No. Retailers can launch immediately using standard high-resolution product phot
         tags: ["Multilingual", "Voice AI", "Global Business", "Localization"],
         content: `Global commerce, international travel, and multicultural urban hubs require businesses to serve visitors in dozens of different languages. Hiring bilingual staff for every shift and language dialect is economically impractical.
 
-> - **29+ Global Languages Supported:** Native offline speech recognition and neural voice synthesis across major global languages.
+> - **180+ Global Languages Supported:** Native offline speech recognition and neural voice synthesis across major global languages.
 > - **7 Specialized Indian Languages:** Real-time processing for Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati.
 > - **100% On-Device AI Execution:** DIHUAVA runs 100% offline on-device by default, with optional cloud-management configurations available.
 
@@ -493,11 +493,11 @@ When deploying multilingual voice displays across busy lobbies, airports, or ret
 | **Connectivity Dependency** | Fails or degrades whenever venue Wi-Fi or WAN links fluctuate | Operates 100% offline on-device by default during internet outages |
 | **Per-Minute API Charges** | Metered billing per character, audio minute, and API call across high foot traffic | On-premise deployment avoids recurring per-minute cloud API usage fees |
 | **Data Privacy** | Streams customer voice recordings to external cloud servers | Keeps all spoken audio and visitor queries strictly inside physical hardware |
-| **Regional Script & Accent Accuracy** | Often tuned primarily for major Western languages with generic voice tones | Tuned for 29+ global languages and 7 Indian regional languages with natural inflection |
+| **Regional Script & Accent Accuracy** | Often tuned primarily for major Western languages with generic voice tones | Tuned for 180+ global languages and 7 Indian regional languages with natural inflection |
 
 ---
 
-## Supporting 29+ Global & 7 Indian Regional Languages On-Device
+## Supporting 180+ Global & 7 Indian Regional Languages On-Device
 
 Enterprises operating across Asia-Pacific, Europe, the Middle East, and the Americas face two simultaneous language requirements: serving international visitors in global business languages while welcoming local communities in regional tongues.
 
@@ -532,7 +532,7 @@ Medical centers and clinics serving diverse regional populations use multilingua
 ## Frequently Asked Questions (FAQ) About Multilingual AI
 
 ### How many languages does DIHUAVA support on local edge hardware?
-DIHUAVA supports 29+ global languages natively, including 7 specialized Indian languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati), running 100% on local edge GPU hardware.
+DIHUAVA supports 180+ global languages natively, including 7 specialized Indian languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati), running 100% on local edge GPU hardware.
 
 ### Does multilingual AI voice interaction require active cloud connectivity?
 No. DIHUAVA runs 100% offline on-device by default, with optional cloud-management configurations available. Speech-to-text, language processing, and text-to-speech models run locally without cloud latency or recurring cloud API usage charges.
@@ -618,7 +618,7 @@ Digital human avatars act as customer engagement AI tools that:
 | **Interaction** | Manual touch tapping | Voice + Visual gestures |
 | **Engagement** | Static & passive | High interactive attraction |
 | **Personalization** | Generic fixed catalog | Adaptive AI recommendations |
-| **Multilingual** | Limited language options | 29+ global languages in real time |
+| **Multilingual** | Limited language options | 180+ global languages in real time |
 
 ---
 
@@ -629,7 +629,7 @@ To understand how conversational retail automation works on the store floor, fol
 1. **Proximity Greeting:** As a shopper approaches a showroom entrance or flagship aisle, the life-size avatar greets them warmly with expressive eye contact and natural posture—drawing visual interest that passive signage cannot replicate.
 2. **Spoken Voice Discovery:** Instead of navigating deep touchscreen menus, the visitor simply asks for what they need—such as comparing product categories, checking gift ideas within a budget, or asking about store promotions.
 3. **Synchronized Visual Product Cards:** While answering verbally, the display surfaces synchronized product imagery, specification summaries, and side-by-side comparison cards so the shopper can evaluate options immediately.
-4. **Seamless Multilingual Assistance:** If an international visitor or regional shopper speaks in another language, automatic language detection responds fluently across 29+ global and 7 Indian regional languages before handing off ready-to-buy shoppers to human sales associates.
+4. **Seamless Multilingual Assistance:** If an international visitor or regional shopper speaks in another language, automatic language detection responds fluently across 180+ global and 7 Indian regional languages before handing off ready-to-buy shoppers to human sales associates.
 
 ---
 
@@ -664,7 +664,7 @@ Personalized product suggestions, 3D spatial displays, and VIP customer greeting
 - **Improved customer engagement (Target Benchmark):** Designed to capture up to 3x higher visitor attention.
 - **Increased sales conversions:** Guides shoppers smoothly to checkout.
 - **Reduced manpower dependency:** Automates routine informational inquiries.
-- **Multilingual support:** Serves diverse international shoppers effortlessly across 29+ global languages.
+- **Multilingual support:** Serves diverse international shoppers effortlessly across 180+ global languages.
 - **Consistent brand experience:** Delivers uniform messaging across all store branches.
 
 ---
@@ -684,7 +684,7 @@ Yes. DIHUAVA runs 100% offline on-device by default, with optional cloud-managem
 Retail installations combine directional microphone arrays, ambient noise suppression, and integrated soundbar audio tuning to isolate the active shopper's voice from ambient mall chatter and background music, paired with optional touch interaction when preferred.
 
 ### What is the difference between a touchscreen retail kiosk and an AI digital human sales assistant?
-A standard touchscreen kiosk requires shoppers to tap through static menus to find information manually. An AI digital human sales assistant combines 3D visual presence with real-time spoken dialogue, automatically understanding open-ended product questions, recommending items, and answering in 29+ languages.
+A standard touchscreen kiosk requires shoppers to tap through static menus to find information manually. An AI digital human sales assistant combines 3D visual presence with real-time spoken dialogue, automatically understanding open-ended product questions, recommending items, and answering in 180+ languages.
 
 ---
 
@@ -885,7 +885,7 @@ Built for high-trust customer and visitor engagement, enterprise digital human a
 
 ### Key Capabilities:
 - Speak naturally using human-like voices via [zero-shot voice cloning and avatar customization](/products/ai-digital-human/avatar-customization)
-- Understand user queries through voice or text in 29+ global languages (including 7 specialized Indian languages: Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati)
+- Understand user queries through voice or text in 180+ global languages (including 7 specialized Indian languages: Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati)
 - Respond intelligently using AI and local document intelligence
 - Display natural facial expressions, lip-sync, and attentive eye contact during spoken conversation
 
@@ -929,7 +929,7 @@ Delivers approved, brand-safe responses drawn directly from verified internal ma
 Handles routine visitor questions so human sales specialists, receptionists, and advisors can focus on complex client relationships.
 
 #### Multilingual Support
-Engages visitors across 29+ global languages and 7 Indian regional languages without requiring multilingual staffing at every desk.
+Engages visitors across 180+ global languages and 7 Indian regional languages without requiring multilingual staffing at every desk.
 
 ---
 
@@ -1010,7 +1010,7 @@ Avatars are deployed in high-traffic physical areas such as corporate reception 
 DIHUAVA utilizes an on-device Retrieval-Augmented Generation (RAG) vector engine that indexes company PDFs, SOPs, and product catalogues locally on physical edge GPU hardware.
 
 ### Can a digital human avatar speak multiple languages offline?
-Yes. DIHUAVA runs 100% offline on-device by default and supports real-time spoken conversation across 29+ global languages—including 7 specialized Indian regional languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati)—with automatic language detection and no cloud translation APIs.
+Yes. DIHUAVA runs 100% offline on-device by default and supports real-time spoken conversation across 180+ global languages—including 7 specialized Indian regional languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati)—with automatic language detection and no cloud translation APIs.
 
 ### What display hardware is needed to run a digital human avatar in a physical venue?
 Organizations can deploy digital human avatars on standard commercial touch kiosks, glasses-free 4K Spatial Displays (available in 32" to 86" formats with an ultra-slim 6 cm profile), or life-size 3D Hologram Box enclosures (55", 65", 75", and 86" models) paired with an edge GPU workstation.
@@ -1041,7 +1041,7 @@ Want to see how a digital human avatar can work for your business?
         title: "AI Patient Triage: How AI Digital Humans Can Support Healthcare Intake & Guidance",
         metaTitle: "AI Patient Intake & Healthcare Guidance",
         metaDescription:
-            "See how 100% offline AI Digital Humans support non-clinical hospital patient intake, check-in, wayfinding, and 29+ language guidance with full privacy.",
+            "See how 100% offline AI Digital Humans support non-clinical hospital patient intake, check-in, wayfinding, and 180+ language guidance with full privacy.",
         category: "Healthcare AI",
         date: "September 4, 2026",
         readTime: "9 min read",
@@ -1056,7 +1056,7 @@ Want to see how a digital human avatar can work for your business?
         tags: ["Healthcare AI", "Patient Intake", "DIHUAVA", "Offline AI", "Patient Guidance"],
         content: `> - **Empathetic Patient Intake Support:** Automates preliminary visitor check-in, initial administrative information collection, and service desk direction.
 > - **100% Patient Data Privacy:** Speech recognition, document intelligence, and avatar rendering execute locally on physical hardware with zero cloud data leakage.
-> - **Multilingual Accessibility:** Communicates fluently across 29+ Global Languages and 7 Specialized Indian Languages (*Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, Gujarati*).
+> - **Multilingual Accessibility:** Communicates fluently across 180+ Global Languages and 7 Specialized Indian Languages (*Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, Gujarati*).
 > - **Nursing Staff Workload Relief:** Reduces reception desk congestion so clinical staff can focus on direct patient care.
 
 ## What Is AI Patient Triage Support? (Administrative vs. Clinical)
@@ -1096,7 +1096,7 @@ Using [on-device hospital document intelligence (RAG)](/products/ai-digital-huma
 
 Language barriers in healthcare can lead to delayed check-ins, miscommunication, and heightened patient stress. 
 
-AI Digital Humans overcome these challenges with automatic real-time language detection and natural speech synthesis across **29+ Global Languages** and **7 Specialized Indian Languages**:
+AI Digital Humans overcome these challenges with automatic real-time language detection and natural speech synthesis across **180+ Global Languages** and **7 Specialized Indian Languages**:
 
 - **Hindi**
 - **Tamil**
@@ -1207,7 +1207,7 @@ Yes. DIHUAVA runs 100% offline on-device by default, with optional cloud-managem
 All voice recognition, document retrieval, and avatar interaction logic execute entirely on local GPU hardware inside the facility without transmitting data over external cloud networks.
 
 ### How many languages can the healthcare AI support?
-The system supports 29+ Global Languages and 7 Specialized Indian Languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati).
+The system supports 180+ Global Languages and 7 Specialized Indian Languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati).
 
 ### Can an AI Digital Human replace hospital reception staff?
 No. It acts as an administrative support and queue relief layer to assist front-desk staff, allowing personnel to focus on complex patient needs.
@@ -1225,7 +1225,7 @@ No. Clinical decisions and treatment recommendations remain strictly under the a
 Hospitals and outpatient clinics deploy DIHUAVA Offline AI Digital Human Software to assist patients across high-traffic facilities. Operating 100% offline on local physical hardware, DIHUAVA supports essential non-clinical reception workflows:
 
 - **Hospital Information & Policy Inquiries:** Answering routine questions regarding visiting hours, parking, admissions, and departmental procedures via local document RAG.
-- **Visual & Spoken Wayfinding:** Guiding visitors step-by-step through multi-building campuses, diagnostic labs, and radiology suites in 29+ languages.
+- **Visual & Spoken Wayfinding:** Guiding visitors step-by-step through multi-building campuses, diagnostic labs, and radiology suites in 180+ languages.
 - **Appointment Assistance & Reception Routing:** Helping arriving patients check appointment counters and directing queues to the correct administrative desk.
 - **Non-Clinical Intake Support:** Streamlining preliminary administrative registration and intake paperwork without collecting clinical triage determinations.
 
@@ -1351,7 +1351,7 @@ In an integrated retail deployment, a DIHUAVA AI Digital Human can complement Vi
 - Greeting arriving shoppers with spoken welcome messages.
 - Answering questions about product specifications, pricing, and availability.
 - Recommending complementary items and matching accessories.
-- Guiding customers through interactive touch options in **29+ Global Languages**.
+- Guiding customers through interactive touch options in **180+ Global Languages**.
 
 ---
 
@@ -1414,7 +1414,7 @@ Virtual Try-On for garment fitting is part of HS Global AI's active development 
 Current documented capabilities focus on visual product representation and interactive product discovery rather than automated body sizing or fitting guarantees.
 
 ### Can Virtual Try-On work alongside DIHUAVA AI Digital Humans?
-Yes. An AI Digital Human avatar powered by the DIHUAVA platform can greet shoppers, explain product details in 29+ Global Languages, and guide customers through interactive product displays.
+Yes. An AI Digital Human avatar powered by the DIHUAVA platform can greet shoppers, explain product details in 180+ Global Languages, and guide customers through interactive product displays.
 
 ### Can Virtual Try-On be deployed on Spatial Displays or Hologram Boxes?
 Yes. HS Global AI's hardware architecture—including ultra-slim Spatial Displays and 3D Hologram Boxes—is designed to host 3D digital product models and interactive retail avatars.
@@ -1459,7 +1459,7 @@ Explore how AI Digital Humans, interactive spatial displays, and 3D hologram sho
         ],
         content: `> - **Multi-Location Governance:** Centralize AI persona guardrails, brand standards, and core knowledge bases while delegating location-specific content to individual branches.
 > - **On-Device Edge Architecture:** DIHUAVA runs 100% offline on-device by default, with optional cloud-management configurations available for remote dashboard updates.
-> - **Native Multilingual Capability:** Process 29+ global languages including 7 specialized Indian languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, Gujarati) running 100% on-device.
+> - **Native Multilingual Capability:** Process 180+ global languages including 7 specialized Indian languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, Gujarati) running 100% on-device.
 > - **Enterprise Hardware Versatility:** Deploy AI Digital Humans across 3D Hologram Boxes, Spatial Displays, and interactive kiosks across retail, banking, healthcare, and hospitality.
 
 ---
@@ -1607,7 +1607,7 @@ Across university campuses and educational institutions, AI Digital Humans assis
 
 Operating physical AI displays across international or demographically diverse regions requires robust, offline multilingual capabilities:
 
-- **29+ Global Languages**: DIHUAVA processes native offline speech ASR, translation, and neural speech synthesis across English, Spanish, Mandarin, Arabic, Japanese, French, German, Russian, and 21+ additional global languages.
+- **180+ Global Languages**: DIHUAVA processes native offline speech ASR, translation, and neural speech synthesis across English, Spanish, Mandarin, Arabic, Japanese, French, German, Russian, and 21+ additional global languages.
 - **7 Specialized Indian Languages**: Native edge AI speech processing across **Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, and Gujarati** running 100% on-device.
 
 Because speech recognition, translation, and voice synthesis execute locally on the built-in edge GPU workstation, multi-location deployments eliminate per-interaction cloud translation API fees and prevent language processing latency during customer interactions.
@@ -1662,7 +1662,7 @@ Replacing or augmenting traditional digital signage with conversational AI Digit
 | :--- | :--- | :--- |
 | **Media Format** | Passive looping video / static graphics | Interactive 3D Digital Human Avatar |
 | **Engagement Model** | One-way visual broadcast | Real-time two-way natural voice conversation |
-| **Language Capability** | Fixed subtitles or pre-shot video clips | Instant dynamic switching across 29+ languages |
+| **Language Capability** | Fixed subtitles or pre-shot video clips | Instant dynamic switching across 180+ languages |
 | **Knowledge Depth** | Limited to visual text on screen | Ingests complex PDFs, manuals, & catalogs via local RAG |
 | **Customer Guidance** | Static floor maps / directional arrows | Interactive visual and vocal step-by-step guidance |
 | **Data Privacy Model** | Non-interactive visual display | 100% offline edge processing with zero cloud data leakage |
@@ -1678,7 +1678,7 @@ Enterprise project teams preparing to roll out multi-location AI Digital Humans 
 - [ ] **Select Hardware Display Form Factors**: Choose between 3D Hologram Boxes, Spatial Displays, or interactive kiosks based on venue space.
 - [ ] **Configure AI Avatar Persona**: Establish visual appearance, corporate attire, brand logos, voice cadence, and personality guardrails.
 - [ ] **Ingest Local Knowledge**: Upload enterprise PDFs, product catalogs, FAQs, and service manuals into the local RAG engine.
-- [ ] **Configure Language Registry**: Select required language models from the 29+ global and 7 specialized Indian language options.
+- [ ] **Configure Language Registry**: Select required language models from the 180+ global and 7 specialized Indian language options.
 - [ ] **Perform Site Environment Audit**: Verify physical mounting space, power stability, lighting conditions, and ambient noise levels.
 - [ ] **Establish Privacy Architecture**: Confirm air-gapped standalone mode or hybrid cloud-management configuration.
 - [ ] **Execute Pilot Evaluation (POC)**: Deploy 1–2 test units for a 2–4 week pilot validation prior to full rollout.
@@ -1703,7 +1703,7 @@ No. DIHUAVA runs 100% offline on-device by default, with optional cloud-manageme
 Yes. Content and AI knowledge bases can be customized per location or pushed remotely across all deployed devices through the central DIHUAVA dashboard without disrupting active operations.
 
 ### Can AI Digital Humans support multiple languages across different branches?
-Yes. HS Global AI supports 29+ global languages including 7 specialized Indian languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, Gujarati) running 100% on-device.
+Yes. HS Global AI supports 180+ global languages including 7 specialized Indian languages (Hindi, Tamil, Telugu, Kannada, Bengali, Marathi, Gujarati) running 100% on-device.
 
 ### Can DIHUAVA work with Hologram Boxes?
 Yes. DIHUAVA integrates directly with 3D Holographic Display hardware powered by built-in industrial edge AI workstations.
